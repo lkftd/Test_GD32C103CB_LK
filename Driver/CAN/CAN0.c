@@ -46,8 +46,6 @@ void can0_gpio_config(void)
 void can0_config(void)
 {
     can_parameter_struct can_parameter;
-    can_fdframe_struct can_fd_parameter;
-    can_fd_tdc_struct can_fd_tdc_parameter;
     can_struct_para_init(CAN_INIT_STRUCT, &can_parameter);
     /* initialize CAN register */
     can_deinit(CAN0);
