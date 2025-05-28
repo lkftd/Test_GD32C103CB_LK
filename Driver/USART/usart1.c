@@ -1,24 +1,37 @@
 /******************************************************************************
-    ÎÄ¼şÃû:   uart2.c
-    °æ±¾ :   v1.0
-    ×÷Õß  :   °²Åµ¿Æ¼¼ 
-    ĞŞ¸ÄÈÕÆÚ£º20290608
-    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
+    ï¿½Ä¼ï¿½ï¿½ï¿½:   uart2.c
+    ï¿½æ±¾ :   v1.0
+    ï¿½ï¿½ï¿½ï¿½  :   ï¿½ï¿½Åµï¿½Æ¼ï¿½ 
+    ï¿½Ş¸ï¿½ï¿½ï¿½ï¿½Ú£ï¿½20290608
+    ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó£ï¿½https://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
-uint8_t u8Uart1TxBuffer[DF_UART1_REC_BUF_LEN];      //´®¿Ú2·¢ËÍ»º³åÇø
-uint8_t u8Uart1RxBuffer[DF_UART1_REC_BUF_LEN];      //´®¿Ú2½ÓÊÕ»º³åÇø
+uint8_t u8Uart1TxBuffer[DF_UART1_REC_BUF_LEN];      //ï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½ï¿½Í»ï¿½ï¿½ï¿½ï¿½ï¿½
+uint8_t u8Uart1RxBuffer[DF_UART1_REC_BUF_LEN];      //ï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½ï¿½Õ»ï¿½ï¿½ï¿½ï¿½ï¿½
 void Uart1DmaRxInit(void);
 void Uart1DmaTxInit(void);
 uint8_t u8Uart1SendFinish = 0;
 uint8_t u8Uart1SendFinishFlag=0;
-uint8_t u8Uart1SendOverTimeCount=0;          //·¢ËÍ³¬Ê±¼ÆÊ±
+uint8_t u8Uart1SendOverTimeCount=0;          //ï¿½ï¿½ï¿½Í³ï¿½Ê±ï¿½ï¿½Ê±
 #define USART1_DATA_ADDRESS    ((uint32_t)&USART_DATA(USART1))
   uint8_t uart1_tx_flag = 0x00;
 uint8_t uart1_wait_tx_flag = 0x00;
 
+// åœ¨usart1.cä¸­æ·»åŠ åˆ†æ®µå‘é€ç›¸å…³å®šä¹‰
+#define CAN_STD_DATA_LEN    7    // æ ‡å‡†CANæ•°æ®é•¿åº¦
+#define CANFD_DATA_LEN      63   // CANFDæ•°æ®é•¿åº¦
+#define SEGMENT_FLAG_BIT    7    // åˆ†æ®µæ ‡è®°ä½
+#define SEGMENT_TYPE_BITS   5    // åˆ†æ®µç±»å‹èµ·å§‹ä½
+#define SEGMENT_COUNT_BITS  0    // åˆ†æ®µè®¡æ•°å™¨èµ·å§‹ä½
+
+// åˆ†æ®µç±»å‹å®šä¹‰
+#define SEGMENT_TYPE_FIRST  0x00  // ç¬¬ä¸€æ®µ
+#define SEGMENT_TYPE_MIDDLE 0x01  // ä¸­é—´æ®µ
+#define SEGMENT_TYPE_LAST   0x02  // æœ€åä¸€æ®µ
+#define SEGMENT_TYPE_SINGLE 0x03  // å•ç‹¬æŠ¥æ–‡
+
 //-----------------------------------------------------------
-//Description    : Uart2³õÊ¼»¯ÅäÖÃ
+//Description    : Uart2Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -26,40 +39,40 @@ uint8_t uart1_wait_tx_flag = 0x00;
 //-----------------------------------------------------------
 void Uart1Init(uint32_t u32baud)
 {
-   rcu_periph_clock_enable(RCU_GPIOA);    // Ê¹ÄÜGPIOÊ±ÖÓ
-    rcu_periph_clock_enable(RCU_USART1);   // Ê¹ÄÜ´®¿ÚÊ±ÖÓ
+   rcu_periph_clock_enable(RCU_GPIOA);    // Ê¹ï¿½ï¿½GPIOÊ±ï¿½ï¿½
+    rcu_periph_clock_enable(RCU_USART1);   // Ê¹ï¿½Ü´ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
 	rcu_periph_clock_enable(RCU_AF);
-    gpio_init(GPIOA, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_2);  			// ·¢ËÍÒı½Å³õÊ¼»¯ TX
-    gpio_init(GPIOA, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, GPIO_PIN_3);  	// ½ÓÊÕÒı½Å³õÊ¼»¯  RX
-    usart_deinit(USART1);    												// ´®¿Ú¸´Î»
-    usart_word_length_set(USART1, USART_WL_8BIT);  	// ×Ö³¤
+    gpio_init(GPIOA, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_2);  			// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å³ï¿½Ê¼ï¿½ï¿½ TX
+    gpio_init(GPIOA, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, GPIO_PIN_3);  	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å³ï¿½Ê¼ï¿½ï¿½  RX
+    usart_deinit(USART1);    												// ï¿½ï¿½ï¿½Ú¸ï¿½Î»
+    usart_word_length_set(USART1, USART_WL_8BIT);  	// ï¿½Ö³ï¿½
     usart_stop_bit_set(USART1, USART_STB_1BIT);    	// Í£Ö¹Î»
     usart_parity_config(USART1, USART_PM_NONE);
-    usart_baudrate_set(USART1, u32baud);     				// ²¨ÌØÂÊ
+    usart_baudrate_set(USART1, u32baud);     				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
     usart_hardware_flow_rts_config(USART1, USART_RTS_DISABLE);
     usart_hardware_flow_cts_config(USART1, USART_CTS_DISABLE);
 
-    usart_receive_config(USART1, USART_RECEIVE_ENABLE);     // ½ÓÊÕÊ¹ÄÜ
-    usart_transmit_config(USART1, USART_TRANSMIT_ENABLE);   // ·¢ËÍÊ¹ÄÜ
+    usart_receive_config(USART1, USART_RECEIVE_ENABLE);     // ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½
+    usart_transmit_config(USART1, USART_TRANSMIT_ENABLE);   // ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½
 
     usart_dma_receive_config(USART1, USART_RECEIVE_DMA_ENABLE);
     usart_dma_transmit_config(USART1, USART_TRANSMIT_DMA_ENABLE);
 	usart_interrupt_disable(USART1, USART_INT_RBNE);
 
-    usart_enable(USART1);           								//´®¿ÚÊ¹ÄÜ
-    nvic_irq_enable(USART1_IRQn, 6, 0);	   				 	//´®¿ÚÖĞ¶ÏÅäÖÃ
-    usart_interrupt_enable(USART1, USART_INT_IDLE);	//´®¿Ú½Ó¿ÕÏĞÖĞ¶Ï
+    usart_enable(USART1);           								//ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½
+    nvic_irq_enable(USART1_IRQn, 6, 0);	   				 	//ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¶ï¿½ï¿½ï¿½ï¿½ï¿½
+    usart_interrupt_enable(USART1, USART_INT_IDLE);	//ï¿½ï¿½ï¿½Ú½Ó¿ï¿½ï¿½ï¿½ï¿½Ğ¶ï¿½
 	usart_interrupt_enable(USART1, USART_INT_TC);
 	usart_enable(USART1);       
-//    //DMAÊÕ·¢³õÊ¼ÅäÖÃ
+//    //DMAï¿½Õ·ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½
     Uart1DmaRxInit();
     Uart1DmaTxInit();
 	RS485B_RX_ENABLE();
 
 }
 //-----------------------------------------------------------
-//Description    : Uart2 DMA½ÓÊÕ³õÊ¼»¯ÅäÖÃ
+//Description    : Uart2 DMAï¿½ï¿½ï¿½Õ³ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -83,12 +96,12 @@ void Uart1DmaRxInit(void)
 	dma_init(DMA0, DMA_CH5, &dma_init_struct);
 	dma_channel_enable(DMA0, DMA_CH5);
 	
-	dma_circulation_disable(DMA0, DMA_CH5);           						/* ¹Ø±ÕDMAÑ­»·Ä£Ê½ */
-    dma_memory_to_memory_disable(DMA0, DMA_CH5);    						/* DMAÄÚ´æµ½ÄÚ´æÄ£Ê½²»¿ªÆô */
+	dma_circulation_disable(DMA0, DMA_CH5);           						/* ï¿½Ø±ï¿½DMAÑ­ï¿½ï¿½Ä£Ê½ */
+    dma_memory_to_memory_disable(DMA0, DMA_CH5);    						/* DMAï¿½Ú´æµ½ï¿½Ú´ï¿½Ä£Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
     usart_dma_receive_config(USART1, USART_CTL2_DENR);    
 }
 //-----------------------------------------------------------
-//Description    : Uart2 DMA·¢ËÍ³õÊ¼»¯ÅäÖÃ
+//Description    : Uart2 DMAï¿½ï¿½ï¿½Í³ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -111,14 +124,14 @@ void Uart1DmaRxInit(void)
 	dma_circulation_disable(DMA0, DMA_CH6);
 	dma_channel_enable(DMA0, DMA_CH6);	
 	
-	dma_circulation_disable(DMA0, DMA_CH6);					//Ñ­»·Ä£Ê½½ûÓÃ
-    dma_memory_to_memory_disable(DMA0, DMA_CH6);				//Í¨µÀ3   USART0_TX
+	dma_circulation_disable(DMA0, DMA_CH6);					//Ñ­ï¿½ï¿½Ä£Ê½ï¿½ï¿½ï¿½ï¿½
+    dma_memory_to_memory_disable(DMA0, DMA_CH6);				//Í¨ï¿½ï¿½3   USART0_TX
 	
-	dma_interrupt_enable(DMA0, DMA_CH6, DMA_CHXCTL_FTFIE);		//Ê¹ÓÃÈ«´«ÊäÍê³ÉÖĞ¶Ï
-	nvic_irq_enable(DMA0_Channel6_IRQn, 2, 0);            	//ÉèÖÃÖĞ¶ÏÓÅÏÈ¼¶
+	dma_interrupt_enable(DMA0, DMA_CH6, DMA_CHXCTL_FTFIE);		//Ê¹ï¿½ï¿½È«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¶ï¿½
+	nvic_irq_enable(DMA0_Channel6_IRQn, 2, 0);            	//ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¶ï¿½ï¿½ï¿½ï¿½È¼ï¿½
 }
 //-----------------------------------------------------------
-//Description    : Uart2 DMA·¢ËÍº¯Êı
+//Description    : Uart2 DMAï¿½ï¿½ï¿½Íºï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -129,22 +142,22 @@ void Uart1DMASendFunction(uint8_t *u8buf, uint16_t u16Len)
     uint8_t wait_uart1_tx_finsh_count = 0x00;
 	RS485B_TX_ENABLE();
 	__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();
-	while(uart1_wait_tx_flag == 0x01 && wait_uart1_tx_finsh_count < 10)								//µÈ´ı·¢ËÍÍê³É³¬Ê±ÅĞ¶Ï
+	while(uart1_wait_tx_flag == 0x01 && wait_uart1_tx_finsh_count < 10)								//ï¿½È´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É³ï¿½Ê±ï¿½Ğ¶ï¿½
 	{
 		wait_uart1_tx_finsh_count ++;
 		__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();
 	}
 	dma_channel_disable(DMA0, DMA_CH6);
 	dma_flag_clear(DMA0, DMA_CH6, DMA_FLAG_FTF);
-	memcpy(u8Uart1TxBuffer, u8buf, u16Len);      														//½«´ı·¢ËÍÊı¾İ¿½±´µ½·¢ËÍ»º³åÇø	
-	dma_memory_address_config(DMA0, DMA_CH6,(uint32_t)u8Uart1TxBuffer);	    //ÉèÖÃÒª·¢ËÍÊı¾İµÄÄÚ´æµØÖ·
-	dma_transfer_number_config(DMA0, DMA_CH6, u16Len);						//·¢ËÍÊı¾İ³¤¶È
+	memcpy(u8Uart1TxBuffer, u8buf, u16Len);      														//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İ¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í»ï¿½ï¿½ï¿½ï¿½ï¿½	
+	dma_memory_address_config(DMA0, DMA_CH6,(uint32_t)u8Uart1TxBuffer);	    //ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İµï¿½ï¿½Ú´ï¿½ï¿½Ö·
+	dma_transfer_number_config(DMA0, DMA_CH6, u16Len);						//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İ³ï¿½ï¿½ï¿½
 	dma_channel_enable(DMA0, DMA_CH6);
 	usart_dma_transmit_config(USART1, USART_TRANSMIT_DMA_ENABLE);
 	uart1_wait_tx_flag = 0x01;     	 
 }
 //-----------------------------------------------------------
-//Description    : Uart2 DMA·¢ËÍÖĞ·şÎñ³ÌĞò
+//Description    : Uart2 DMAï¿½ï¿½ï¿½ï¿½ï¿½Ğ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -153,18 +166,18 @@ void Uart1DMASendFunction(uint8_t *u8buf, uint16_t u16Len)
 void DMA0_Channel6_IRQHandler(void)  
 {  
     //uint32_t ulReturn;
-	if(dma_interrupt_flag_get(DMA0, DMA_CH6, DMA_INT_FLAG_FTF))  			//»ñÈ¡´«ÊäÍê³É±êÖ¾Î»
+	if(dma_interrupt_flag_get(DMA0, DMA_CH6, DMA_INT_FLAG_FTF))  			//ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É±ï¿½Ö¾Î»
 	{     
-		dma_interrupt_flag_clear(DMA0, DMA_CH6, DMA_FLAG_FTF);   			//ÇåÖĞ¶Ï±êÖ¾Î»
-		uart1_tx_flag = 0x01;	                                     								//·¢ËÍÍê³É±êÖ¾£¬Æô¶¯ÑÓÊ±×ª»»RS485½ÓÊÕÄ£Ê½
-		uart1_wait_tx_flag = 0x00;                                 									//·¢ËÍÍê³É£¬µÈ´ı±êÖ¾Î»ÇåÁã
+		dma_interrupt_flag_clear(DMA0, DMA_CH6, DMA_FLAG_FTF);   			//ï¿½ï¿½ï¿½Ğ¶Ï±ï¿½Ö¾Î»
+		uart1_tx_flag = 0x01;	                                     								//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É±ï¿½Ö¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±×ªï¿½ï¿½RS485ï¿½ï¿½ï¿½ï¿½Ä£Ê½
+		uart1_wait_tx_flag = 0x00;                                 									//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É£ï¿½ï¿½È´ï¿½ï¿½ï¿½Ö¾Î»ï¿½ï¿½ï¿½ï¿½
 	}
-    //ÔÊĞíÔÙ´Î·¢ËÍ  
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Ù´Î·ï¿½ï¿½ï¿½  
     u8Uart1SendFinish = 0;
     u8Uart1SendFinishFlag=1;
 }
 //-----------------------------------------------------------
-//Description    : Uart2 ½ÓÊÕÖĞ¶Ï·şÎñ³ÌĞò
+//Description    : Uart2 ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¶Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -172,26 +185,104 @@ void DMA0_Channel6_IRQHandler(void)
 //-----------------------------------------------------------
 void USART1_IRQHandler(void)
 {
-    
     uint16_t u16RceLen = 0;
+    uint16_t i = 0;
+    can_trasnmit_message_struct transmit_message;
+    uint8_t segment_count = 0;
+    uint8_t segment_type;
+    uint8_t max_data_len;
+    
+    // å¤„ç†ç©ºé—²ä¸­æ–­
     if(RESET != usart_interrupt_flag_get(USART1, USART_INT_FLAG_IDLE))
-	{					
-		usart_interrupt_flag_clear(USART1,USART_INT_FLAG_IDLE);    		/* Çå³ı¿ÕÏĞÖĞ¶Ï±êÖ¾Î» */
-        usart_data_receive(USART1);                                		/* Çå³ı½ÓÊÕÍê³É±êÖ¾Î» */
+    {					
+        // æ¸…é™¤ç©ºé—²ä¸­æ–­æ ‡å¿—ä½
+        usart_interrupt_flag_clear(USART1,USART_INT_FLAG_IDLE);    		
+        // æ¸…é™¤æ¥æ”¶å®Œæˆæ ‡å¿—ä½
+        usart_data_receive(USART1);                                		
+        // ç¦ç”¨DMAæ¥æ”¶é€šé“
         dma_channel_disable(DMA0, DMA_CH5);  
-		u16RceLen = DF_UART1_REC_BUF_LEN - dma_transfer_number_get(DMA0, DMA_CH5);
-		
-		Uart1DMASendFunction(u8Uart1RxBuffer,u16RceLen);
-		
-		dma_memory_address_config(DMA0, DMA_CH5,(uint32_t)u8Uart1RxBuffer);
-		dma_transfer_number_config(DMA0,DMA_CH5,sizeof(u8Uart1RxBuffer));
-		dma_flag_clear(DMA0, DMA_CH5, DMA_FLAG_FTF);
-		dma_channel_enable(DMA0, DMA_CH5);	
-	}
-    if(RESET != usart_interrupt_flag_get(USART1, USART_INT_FLAG_TC))									//·¢ËÍÍê³ÉÖĞ¶Ï	
-	{
-		RS485B_RX_ENABLE();
-		usart_interrupt_flag_clear(USART1,USART_INT_FLAG_TC);    										// Çå³ı·¢ËÍÍê³ÉÖĞ¶Ï±êÖ¾Î» */									
-	}
+        // è®¡ç®—æ¥æ”¶åˆ°çš„æ•°æ®é•¿åº¦
+        u16RceLen = DF_UART1_REC_BUF_LEN - dma_transfer_number_get(DMA0, DMA_CH5);
+        u16RceLen = u16RceLen - 2 ;//2ä¸ªå­—èŠ‚çš„CRC16ä¸åœ¨CANæ€»çº¿ä¸Šå‘é€
+        // è·å–CANæ¨¡å¼
+        if(can0_get_fd_flag() == 0)  // æ ‡å‡†CANæ¨¡å¼
+        {
+            max_data_len = CAN_STD_DATA_LEN;
+        }
+        else  // CANFDæ¨¡å¼
+        {
+            max_data_len = CANFD_DATA_LEN;
+        }
+        
+        // è®¡ç®—éœ€è¦å‘é€çš„å¸§æ•°
+        uint16_t total_frames = (u16RceLen + max_data_len - 2) / (max_data_len - 1);
+        
+        // åˆ†æ®µå‘é€æ•°æ®
+        for(i = 0; i < u16RceLen; i += (max_data_len - 1))
+        {
+            // è®¡ç®—å½“å‰å¸§çš„æ•°æ®é•¿åº¦
+            uint8_t current_len = ((u16RceLen - i) >= (max_data_len - 1)) ? 
+                                 (max_data_len - 1) : (u16RceLen - i);
+            
+            // é…ç½®å‘é€æ¶ˆæ¯
+            transmit_message.tx_ff = CAN_FF_STANDARD;  // æ ‡å‡†å¸§
+            transmit_message.tx_ft = CAN_FT_DATA;      // æ•°æ®å¸§
+            transmit_message.tx_dlen = current_len + 1; // æ•°æ®é•¿åº¦+1ï¼ˆåŒ…å«åˆ†æ®µä¿¡æ¯ï¼‰
+            transmit_message.fd_flag = can0_get_fd_flag();
+            transmit_message.fd_brs = transmit_message.fd_flag;
+            transmit_message.fd_esi = 0;
+            
+            // è®¾ç½®åˆ†æ®µä¿¡æ¯
+            if(total_frames == 1)  // å•ç‹¬æŠ¥æ–‡
+            {
+                segment_type = SEGMENT_TYPE_SINGLE;
+                transmit_message.tx_data[0] = 0x00;  // éåˆ†æ®µæŠ¥æ–‡
+            }
+            else  // åˆ†æ®µæŠ¥æ–‡
+            {
+                if(i == 0)  // ç¬¬ä¸€æ®µ
+                {
+                    segment_type = SEGMENT_TYPE_FIRST;
+                }
+                else if(i + current_len >= u16RceLen)  // æœ€åä¸€æ®µ
+                {
+                    segment_type = SEGMENT_TYPE_LAST;
+                }
+                else  // ä¸­é—´æ®µ
+                {
+                    segment_type = SEGMENT_TYPE_MIDDLE;
+                }
+                
+                // è®¾ç½®åˆ†æ®µæ ‡è®°å’Œç±»å‹
+                transmit_message.tx_data[0] = (1 << SEGMENT_FLAG_BIT) |  // åˆ†æ®µæ ‡è®°
+                                            (segment_type << SEGMENT_TYPE_BITS) |  // åˆ†æ®µç±»å‹
+                                            (segment_count << SEGMENT_COUNT_BITS);  // åˆ†æ®µè®¡æ•°
+            }
+            
+            // å¤åˆ¶æ•°æ®ï¼ˆä»æ•°æ®2å¼€å§‹ï¼‰
+            memcpy(&transmit_message.tx_data[1], &u8Uart1RxBuffer[i], current_len);
+            
+            // å°†æ•°æ®æ”¾å…¥å‘é€é˜Ÿåˆ—
+            Can0TxInsQueue(transmit_message);
+            
+            // æ›´æ–°åˆ†æ®µè®¡æ•°å™¨
+            segment_count = (segment_count + 1) & 0x1F;  // ä¿æŒ5ä½èŒƒå›´
+        }
+        
+        // é‡æ–°é…ç½®DMAæ¥æ”¶
+        dma_memory_address_config(DMA0, DMA_CH5,(uint32_t)u8Uart1RxBuffer);
+        dma_transfer_number_config(DMA0,DMA_CH5,sizeof(u8Uart1RxBuffer));
+        dma_flag_clear(DMA0, DMA_CH5, DMA_FLAG_FTF);
+        dma_channel_enable(DMA0, DMA_CH5);	
+    }
+
+    // å¤„ç†å‘é€å®Œæˆä¸­æ–­
+    if(RESET != usart_interrupt_flag_get(USART1, USART_INT_FLAG_TC))									
+    {
+        // åˆ‡æ¢RS485ä¸ºæ¥æ”¶æ¨¡å¼
+        RS485B_RX_ENABLE();
+        // æ¸…é™¤å‘é€å®Œæˆä¸­æ–­æ ‡å¿—ä½
+        usart_interrupt_flag_clear(USART1,USART_INT_FLAG_TC);    										
+    }
 }
 
