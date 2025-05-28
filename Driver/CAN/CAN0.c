@@ -1,13 +1,29 @@
 /******************************************************************************
-    文件名:   CAN1.c
-    版本 :   v1.0
-    作者  :   安诺科技 
-    修改日期：20290608
-    淘宝店连接：https://shop252056293.taobao.com/
+    锟侥硷拷锟斤拷:   CAN1.c
+    锟芥本 :   v1.0
+    锟斤拷锟斤拷  :   锟斤拷诺锟狡硷拷 
+    锟睫革拷锟斤拷锟节ｏ拷20290608
+    锟皆憋拷锟斤拷锟斤拷锟接ｏ拷https://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
 #define DEV_CAN0_ID          0xaabb
 #define DEV_CAN0_MASK        0x0000
+// 绉佹湁鍙橀噺
+static uint8_t fd_flag = 0;  // 榛樿鏍囧噯CAN妯″紡
+
+// 璁剧疆fd_flag
+void can0_set_fd_flag(uint8_t flag)
+{
+    fd_flag = flag;
+    // 閲嶆柊閰嶇疆CAN
+    can0_config();
+}
+
+// 鑾峰彇fd_flag
+uint8_t can0_get_fd_flag(void)
+{
+    return fd_flag;
+}
 
 void can0_gpio_config(void)
 {
