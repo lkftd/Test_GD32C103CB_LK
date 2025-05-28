@@ -1,0 +1,75 @@
+/******************************************************************************
+    文件名:   main.c
+    版本 :   v1.0
+    作者  :   安诺科技 
+    修改日期：20290608
+    淘宝店连接：https://shop252056293.taobao.com/
+******************************************************************************/
+#include "main.h"
+uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM]={DF_TASK1_TIMER,DF_TASK2_TIMER,DF_TASK3_TIMER,DF_TASK4_TIMER,DF_TASK5_TIMER,DF_TASK6_TIMER};	 //分时处理定时  分成5个任务 5ms 10ms 25ms 50ms 100ms执行一次的时间
+uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM]={0x01,0x01,0x01,0x01,0x01}; 
+
+const uint32_t u32TestTab[18900];
+uint32_t u32GetTest = 0;
+
+int main(void)
+{	
+	systick_config();
+	Exterl_Dev_GPIO_Config();
+	Uart0Init(DF_UART0_BAUD_RARE); 
+	Uart2Init(DF_UART2_BAUD_RARE);  
+	Uart1Init(DF_UART1_BAUD_RARE);  
+	Can0RecvQueueInit(&StCan0RxQueueMsg);
+    Can0SendQueueInit(&StCan0TxQueueMsg);
+	can0_gpio_config();
+	can0_config();	
+	KeyInit();
+	TIM3_Init(10,12000);									//定时器3初始化 分频数12000 计数10  定时1ms
+	
+	while(1)
+	{
+		 CanRxTxMsgProTask();
+        /***********************************************************************************
+        ***********************************************************************************/
+        if(u8Gu8TaskDelayRunTab[0])  	 							    //1ms
+        {
+            Timer1msProFunction();	 
+            u8Gu8TaskDelayRunTab[0] = 0x00;
+            u8Gu8TaskDelayTimeTab[0] = DF_TASK1_TIMER;                  //运行完一次，重新计时  1*1ms=5ms
+        }
+        if(u8Gu8TaskDelayRunTab[1])   							        //5ms
+        {
+			KeyScan();
+            Timer5msProFunction();
+            u8Gu8TaskDelayRunTab[1] = 0x00;
+            u8Gu8TaskDelayTimeTab[1] = DF_TASK2_TIMER;                  //运行完一次，重新计时 5*1ms=5ms
+        }					
+        if(u8Gu8TaskDelayRunTab[2])   							        //10ms
+        {
+            Timer10msProFunction();
+            u8Gu8TaskDelayRunTab[2] = 0x00;
+            u8Gu8TaskDelayTimeTab[2] = DF_TASK3_TIMER;                  //运行完一次，重新计时   10*1ms=10ms		 
+        }
+        if(u8Gu8TaskDelayRunTab[3])   							        //25ms
+        {			   
+            Timer25msProFunction();
+            u8Gu8TaskDelayRunTab[3] = 0x00;
+            u8Gu8TaskDelayTimeTab[3] = DF_TASK4_TIMER;                  //运行完一次，重新计时     25*1ms=25ms		 
+        }
+        if(u8Gu8TaskDelayRunTab[4])   							        //50ms
+        {   
+            Timer50msProFunction();
+            u8Gu8TaskDelayRunTab[4] = 0x00;
+            u8Gu8TaskDelayTimeTab[4] = DF_TASK5_TIMER;                  //运行完一次，重新计时      50*1ms=50ms 
+        }
+        if(u8Gu8TaskDelayRunTab[5])   							        //100ms
+        {   
+            Timer100msProFunction();		
+            u8Gu8TaskDelayRunTab[5] = 0x00;
+            u8Gu8TaskDelayTimeTab[5] = DF_TASK6_TIMER;                  //运行完一次，重新计时       100*1ms=100ms 	   
+        }
+	}
+}
+
+
+/****************************End*****************************/
