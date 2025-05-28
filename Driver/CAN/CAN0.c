@@ -69,23 +69,32 @@ void can0_config(void)
     can_init(CAN0, &can_parameter);
 
 
-    can_struct_para_init(CAN_FD_FRAME_STRUCT, &can_fd_parameter);
-    can_fd_parameter.fd_frame = ENABLE;
-    can_fd_parameter.excp_event_detect = ENABLE;
-    can_fd_parameter.delay_compensation = ENABLE;
-    can_fd_tdc_parameter.tdc_filter = 0x04;
-    can_fd_tdc_parameter.tdc_mode = CAN_TDCMOD_CALC_AND_OFFSET;
-    can_fd_tdc_parameter.tdc_offset = 0x04;
-    can_fd_parameter.p_delay_compensation = &can_fd_tdc_parameter;
-    can_fd_parameter.iso_bosch = CAN_FDMOD_ISO;
-    can_fd_parameter.esi_mode = CAN_ESIMOD_HARDWARE;
-    /* FD mode data baudrate 2Mbps, sample piont at 80% */
-    can_fd_parameter.data_resync_jump_width = CAN_BT_SJW_1TQ;
-    can_fd_parameter.data_time_segment_1 = CAN_BT_BS1_3TQ;
-    can_fd_parameter.data_time_segment_2 = CAN_BT_BS2_1TQ;
-    /* CAN-FD data segement prescaler should be the same as non-data segement prescaler */
-    can_fd_parameter.data_prescaler = 6;
-    can_fd_init(CAN0, &can_fd_parameter);
+      if(fd_flag == 1)
+			{		
+				can_fdframe_struct can_fd_parameter;
+        can_fd_tdc_struct can_fd_tdc_parameter;
+        can_struct_para_init(CAN_FD_FRAME_STRUCT, &can_fd_parameter);
+        can_fd_parameter.fd_frame = ENABLE;
+        can_fd_parameter.excp_event_detect = ENABLE;
+        can_fd_parameter.delay_compensation = ENABLE;
+        can_fd_tdc_parameter.tdc_filter = 0x04;
+        can_fd_tdc_parameter.tdc_mode = CAN_TDCMOD_CALC_AND_OFFSET;
+        can_fd_tdc_parameter.tdc_offset = 0x04;
+        can_fd_parameter.p_delay_compensation = &can_fd_tdc_parameter;
+        can_fd_parameter.iso_bosch = CAN_FDMOD_ISO;
+        can_fd_parameter.esi_mode = CAN_ESIMOD_HARDWARE;
+        /* FD mode data baudrate 2Mbps, sample piont at 80% */
+        can_fd_parameter.data_resync_jump_width = CAN_BT_SJW_1TQ;
+        can_fd_parameter.data_time_segment_1 = CAN_BT_BS1_3TQ;
+        can_fd_parameter.data_time_segment_2 = CAN_BT_BS2_1TQ;
+        /* CAN-FD data segement prescaler should be the same as non-data segement prescaler */
+        can_fd_parameter.data_prescaler = 6;
+        can_fd_init(CAN0, &can_fd_parameter);
+    }
+    else
+    {
+        ;
+    }
 
     /* initialize filter */
     can_filter_mask_mode_init(DEV_CAN0_ID, DEV_CAN0_MASK, CAN_EXTENDED_FIFO0, 0);
