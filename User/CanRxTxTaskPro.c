@@ -9,7 +9,7 @@
 uint8_t u8CanTxTimerFlag = 0;
 
 // 在CanRxTxTaskPro.c中添加相关定义
-#define CAN_STD_DATA_LEN    7    // 标准CAN数据长度
+#define CAN_STD_DATA_LEN    8    // 标准CAN数据长度
 #define CANFD_DATA_LEN      63   // CANFD数据长度
 #define SEGMENT_FLAG_BIT    7    // 分段标记位
 #define SEGMENT_TYPE_BITS   5    // 分段类型起始位
@@ -122,9 +122,9 @@ void CanRxTxMsgProTask(void)
 	
 	
     
-    if(u8CanTxTimerFlag == 1)
-    {
-        u8CanTxTimerFlag = 0;
+    // if(u8CanTxTimerFlag == 1)
+    // {
+    //     u8CanTxTimerFlag = 0;
         if(E_QUEUE_NULL != Can0TxFlagQueue())				//��ȡ��ǰ����״̬
         {
             transmit_message = GetCan0TxQueueMsg();		    //�Ӷ����л�ȡ��
@@ -132,5 +132,5 @@ void CanRxTxMsgProTask(void)
 			can_message_transmit(CAN0, &transmit_message);
         }
 		
-    }    
+    // }    
 }

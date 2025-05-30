@@ -18,8 +18,8 @@ uint8_t u8Uart1SendOverTimeCount=0;          //���ͳ�ʱ��ʱ
 uint8_t uart1_wait_tx_flag = 0x00;
 
 // 在usart1.c中添加分段发送相关定义
-#define CAN_STD_DATA_LEN    7    // 标准CAN数据长度
-#define CANFD_DATA_LEN      63   // CANFD数据长度
+#define CAN_STD_DATA_LEN    8    // 标准CAN数据长度
+#define CANFD_DATA_LEN      64   // CANFD数据长度
 #define SEGMENT_FLAG_BIT    7    // 分段标记位
 #define SEGMENT_TYPE_BITS   5    // 分段类型起始位
 #define SEGMENT_COUNT_BITS  0    // 分段计数器起始位
@@ -227,7 +227,7 @@ void USART1_IRQHandler(void)
             // 配置发送消息
             transmit_message.tx_ff = CAN_FF_STANDARD;  // 标准帧
             transmit_message.tx_ft = CAN_FT_DATA;      // 数据帧
-            transmit_message.tx_dlen = current_len + 1; // 数据长度+1（包含分段信息）
+            transmit_message.tx_dlen = current_len + 1;   // 使用最大数据长度8字节
             transmit_message.fd_flag = can0_get_fd_flag();
             transmit_message.fd_brs = transmit_message.fd_flag;
             transmit_message.fd_esi = 0;
@@ -261,7 +261,15 @@ void USART1_IRQHandler(void)
             
             // 复制数据（从数据2开始）
             memcpy(&transmit_message.tx_data[1], &u8Uart1RxBuffer[i], current_len);
-            
+            //LK 解决CAN 发送ID经常发送变化的问题
+            // transmit_message.tx_efid = 12345;											//��չIDʶ��
+            // transmit_message.tx_ff= CAN_FF_EXTENDED;											//��չID����
+            // transmit_message.tx_ft = CAN_FT_DATA;												//����֡
+            // transmit_message.tx_dlen = FDCAN_DLC_BYTES_64;                      				 //���ݳ���
+            // transmit_message.fd_esi = 0;            
+            // transmit_message.fd_brs = 1;                  										//���������л�
+            // transmit_message.fd_flag= 1;  
+
             // 将数据放入发送队列
             Can0TxInsQueue(transmit_message);
             

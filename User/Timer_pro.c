@@ -1,14 +1,14 @@
 /******************************************************************************
-    ÎÄ¼þÃû:   Timer_pro.c
-    °æ±¾ :   v1.0
-    ×÷Õß  :   °²Åµ¿Æ¼¼ 
-    ÐÞ¸ÄÈÕÆÚ£º20290608
-    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
+    ï¿½Ä¼ï¿½ï¿½ï¿½:   Timer_pro.c
+    ï¿½æ±¾ :   v1.0
+    ï¿½ï¿½ï¿½ï¿½  :   ï¿½ï¿½Åµï¿½Æ¼ï¿½ 
+    ï¿½Þ¸ï¿½ï¿½ï¿½ï¿½Ú£ï¿½20290608
+    ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó£ï¿½https://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
 
 //-----------------------------------------------------------
-//Description    : ¶¨Ê±1ms´¦ÀíÈÎÎñ
+//Description    : ï¿½ï¿½Ê±1msï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -19,14 +19,14 @@ void Timer1msProFunction(void)
     static uint8_t u8delayCanTxCnt = 0;
     
     
-    if(++ u8delayCanTxCnt > 1)                                              //¶¨Ê±2ms¼ì²éCAN·¢ËÍ¶ÓÁÐ
+    if(++ u8delayCanTxCnt > 1)                                              //ï¿½ï¿½Ê±2msï¿½ï¿½ï¿½CANï¿½ï¿½ï¿½Í¶ï¿½ï¿½ï¿½
     {
         u8delayCanTxCnt = 0;
         u8CanTxTimerFlag = 1;
     } 
 }
 //-----------------------------------------------------------
-//Description    : ¶¨Ê±5ms´¦ÀíÈÎÎñ
+//Description    : ï¿½ï¿½Ê±5msï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -37,7 +37,7 @@ void Timer5msProFunction(void)
   
 }
 //-----------------------------------------------------------
-//Description    : ¶¨Ê±10ms´¦ÀíÈÎÎñ
+//Description    : ï¿½ï¿½Ê±10msï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -48,7 +48,7 @@ void Timer10msProFunction(void)
    
 }
 //-----------------------------------------------------------
-//Description    : ¶¨Ê±25ms´¦ÀíÈÎÎñ
+//Description    : ï¿½ï¿½Ê±25msï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -59,7 +59,7 @@ void Timer25msProFunction(void)
   
 }   
 //-----------------------------------------------------------
-//Description    : ¶¨Ê±50ms´¦ÀíÈÎÎñ
+//Description    : ï¿½ï¿½Ê±50msï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -72,7 +72,7 @@ void Timer50msProFunction(void)
     if(++ u8DelayCnt > 19)
     {
         u8DelayCnt = 0;
-        printf("GD32C103_³ÌÐòÔËÐÐÖÐ-----------------%d\r\n",u32SysRunCnt++);
+        //printf("GD32C103_ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-----------------%d\r\n",u32SysRunCnt++);
         if(gpio_input_bit_get(GPIOA,GPIO_PIN_9))
         {
             gpio_bit_reset(GPIOA,GPIO_PIN_9);
@@ -81,11 +81,11 @@ void Timer50msProFunction(void)
         {
             gpio_bit_set(GPIOA,GPIO_PIN_9);     
         } 
-        CanTestMsg();		
+       // CanTestMsg();		
     }     
 }
 //-----------------------------------------------------------
-//Description    : ¶¨Ê±100ms´¦ÀíÈÎÎñ
+//Description    : ï¿½ï¿½Ê±100msï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
