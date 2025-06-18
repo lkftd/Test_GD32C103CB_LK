@@ -67,7 +67,7 @@ void ProcessCanData(can_receive_message_struct *can_msg)
 				// 分段计数不连续，重置接收
 				u16ReceiveIndex = 0;
 				u8LastSegmentCount = 0;
-				u8ExpectSegmentCount = 0;
+				u8ExpectSegmentCount = 1;
 				return;
 		}
 
@@ -99,7 +99,7 @@ void ProcessCanData(can_receive_message_struct *can_msg)
         // 重置接收状态
         u16ReceiveIndex = 0;
         u8LastSegmentCount = 0;
-        u8ExpectSegmentCount = 0;
+        u8ExpectSegmentCount = 1;
     }
 }
   
