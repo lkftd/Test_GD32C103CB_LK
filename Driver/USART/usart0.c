@@ -118,7 +118,7 @@ void Uart0DmaRxInit(void)
 	dma_init_struct.direction = DMA_MEMORY_TO_PERIPHERAL;
 	dma_init_struct.memory_addr = (uint32_t)u8Uart0TxBuffer;
 	dma_init_struct.memory_inc = DMA_MEMORY_INCREASE_ENABLE;
-	dma_init_struct.memory_width = DMA_MEMORY_WIDTH_8BIT;
+	//dma_init_struct.memory_width = DMA_MEMORY_WIDTH_8BIT;
 	dma_init_struct.number = DF_UART0_REC_BUF_LEN;
 	dma_init_struct.periph_addr = USART0_DATA_ADDRESS;
 	dma_init_struct.periph_inc = DMA_PERIPH_INCREASE_DISABLE;
@@ -192,7 +192,7 @@ void USART0_IRQHandler(void)
     uint16_t u16RceLen = 0;
     uint16_t i = 0;
     can_trasnmit_message_struct transmit_message;
-    uint8_t segment_count = 0;
+    uint8_t segment_count = 1;
     uint8_t segment_type;
     uint8_t max_data_len;
     

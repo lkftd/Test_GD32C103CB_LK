@@ -26,7 +26,7 @@ uint8_t u8CanTxTimerFlag = 0;
 static uint8_t u8ReceiveBuffer[MAX_RECEIVE_LEN];  // 接收缓冲区
 static uint16_t u16ReceiveIndex = 0;              // 接收索引
 static uint8_t u8LastSegmentCount = 0;            // 上一段的分段计数
-static uint8_t u8ExpectSegmentCount = 0;          // 期望的分段计数
+static uint8_t u8ExpectSegmentCount = 1;          // 期望的分段计数
 
 // CRC16计算函数
 uint16_t CalculateCRC16(uint8_t *data, uint16_t length)
@@ -61,14 +61,16 @@ void ProcessCanData(can_receive_message_struct *can_msg)
     uint8_t data_len = can_msg->rx_dlen - 1;  // 减去分段信息字节
     
     // 检查分段计数是否连续
-    if(segment_flag && segment_count != u8ExpectSegmentCount)
-    {
-        // 分段计数不连续，重置接收
-        u16ReceiveIndex = 0;
-        u8LastSegmentCount = 0;
-        u8ExpectSegmentCount = 0;
-        return;
-    }
+
+		if(segment_flag && (segment_count != u8ExpectSegmentCount))
+		{
+				// 分段计数不连续，重置接收
+				u16ReceiveIndex = 0;
+				u8LastSegmentCount = 0;
+				u8ExpectSegmentCount = 0;
+				return;
+		}
+
     
     // 复制有效数据到接收缓冲区
     if(u16ReceiveIndex + data_len <= MAX_RECEIVE_LEN)
@@ -82,7 +84,7 @@ void ProcessCanData(can_receive_message_struct *can_msg)
     u8ExpectSegmentCount = (segment_count + 1) & 0x1F;
 
       // 检查是否是最后一段或单独报文
-    if(!segment_flag || segment_type == SEGMENT_TYPE_LAST)
+    if(!segment_flag || (segment_type == SEGMENT_TYPE_LAST))
     {
         // 计算CRC16
         uint16_t crc = CalculateCRC16(u8ReceiveBuffer, u16ReceiveIndex);
@@ -112,6 +114,7 @@ void CanRxTxMsgProTask(void)
 {
     can_receive_message_struct can_receive_message;
     can_trasnmit_message_struct transmit_message;
+	uint8_t mailbox_status; // 用于存储can_message_transmit的返回值
     if(E_QUEUE_NULL != Can0RxFlagQueue())				    //��ȡ��ǰ����״̬
     {
         can_receive_message = GetCan0RxQueueMsg();		    //�Ӷ����л�ȡ��

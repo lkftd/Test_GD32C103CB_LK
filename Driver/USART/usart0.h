@@ -1,17 +1,17 @@
 /******************************************************************************
-    ÎÄ¼þÃû:   uart2.c
-    °æ±¾ :   v1.0
-    ×÷Õß  :   °²Åµ¿Æ¼¼ 
-    ÐÞ¸ÄÈÕÆÚ£º20290608
-    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
+    ï¿½Ä¼ï¿½ï¿½ï¿½:   uart2.c
+    ï¿½æ±¾ :   v1.0
+    ï¿½ï¿½ï¿½ï¿½  :   ï¿½ï¿½Åµï¿½Æ¼ï¿½ 
+    ï¿½Þ¸ï¿½ï¿½ï¿½ï¿½Ú£ï¿½20290608
+    ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó£ï¿½https://shop252056293.taobao.com/
 ******************************************************************************/
-#ifndef _USART1_H
-#define _USART1_H
+#ifndef _USART0_H
+#define _USART0_H
 #include "main.h"
-#define DF_UART1_BAUD_RARE   115200                  //´®¿Ú2²¨ÌØÂÊ
-#define DF_UART1_REC_BUF_LEN 1048                     //´®¿Ú2ÊÕ·¢»º³åÇø³¤¶È
-void Uart1Init(uint32_t baud);
-void Uart1DMASendFunction(uint8_t *u8buf, uint16_t u16Len);
+#define DF_UART0_BAUD_RARE   115200                  //ï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+#define DF_UART0_REC_BUF_LEN 1048                     //ï¿½ï¿½ï¿½ï¿½2ï¿½Õ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+void Uart0Init(uint32_t baud);
+void Uart0DMASendFunction(uint8_t *u8buf, uint16_t u16Len);
 extern uint8_t  u8Uart1SendFinishFlag;
-extern uint8_t  u8Uart1SendOverTimeCount;          //·¢ËÍ³¬Ê±¼Æ
+extern uint8_t  u8Uart0SendOverTimeCount;          //ï¿½ï¿½ï¿½Í³ï¿½Ê±ï¿½ï¿½
 #endif 
