@@ -235,6 +235,7 @@ void USART0_IRQHandler(void)
             transmit_message.fd_flag = can0_get_fd_flag();
             transmit_message.fd_brs = transmit_message.fd_flag;
             transmit_message.fd_esi = 0;
+            transmit_message.tx_sfid = 0x123456;
             
             // 设置分段信息
             if(total_frames == 1)  // 单独报文
