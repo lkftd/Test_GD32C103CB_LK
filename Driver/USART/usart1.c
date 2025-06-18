@@ -1,78 +1,98 @@
 /******************************************************************************
-    �ļ���:   uart2.c
-    �汾 :   v1.0
-    ����  :   ��ŵ�Ƽ� 
-    �޸����ڣ�20290608
-    �Ա������ӣ�https://shop252056293.taobao.com/
+    ÎÄ¼þÃû:   uart1.c
+    °æ±¾ :   v1.0
+    ×÷Õß  :   °²Åµ¿Æ¼¼ 
+    ÐÞ¸ÄÈÕÆÚ£º20290608
+    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
-uint8_t u8Uart1TxBuffer[DF_UART1_REC_BUF_LEN];      //����2���ͻ�����
-uint8_t u8Uart1RxBuffer[DF_UART1_REC_BUF_LEN];      //����2���ջ�����
+uint8_t  u8Uart1TxBuffer[DF_UART1_REC_BUF_LEN];      //´®¿Ú0·¢ËÍ»º³åÇø
+uint8_t  u8Uart1RxBuffer[DF_UART1_REC_BUF_LEN];      //´®¿Ú0½ÓÊÕ»º³åÇø
 void Uart1DmaRxInit(void);
 void Uart1DmaTxInit(void);
-uint8_t u8Uart1SendFinish = 0;
-uint8_t u8Uart1SendFinishFlag=0;
-uint8_t u8Uart1SendOverTimeCount=0;          //���ͳ�ʱ��ʱ
+//uint8_t u8Uart0SendFinish = 0;
+//uint8_t u8Uart0SendFinishFlag=0;
+uint8_t u8Uart1SendOverTimeCount=0;                       //·¢ËÍ³¬Ê±¼ÆÊ±
+
 #define USART1_DATA_ADDRESS    ((uint32_t)&USART_DATA(USART1))
   uint8_t uart1_tx_flag = 0x00;
 uint8_t uart1_wait_tx_flag = 0x00;
+#if 1
+#pragma import(__use_no_semihosting)             
+//��׼����Ҫ��֧�ֺ���                 
+struct __FILE 
+{ 
+	int handle; 
+}; 
 
-// 在usart1.c中添加分段发送相关定义
-#define CAN_STD_DATA_LEN    8    // 标准CAN数据长度
-#define CANFD_DATA_LEN      64   // CANFD数据长度
-#define SEGMENT_FLAG_BIT    7    // 分段标记位
-#define SEGMENT_TYPE_BITS   5    // 分段类型起始位
-#define SEGMENT_COUNT_BITS  0    // 分段计数器起始位
-
-// 分段类型定义
-#define SEGMENT_TYPE_FIRST  0x00  // 第一段
-#define SEGMENT_TYPE_MIDDLE 0x01  // 中间段
-#define SEGMENT_TYPE_LAST   0x02  // 最后一段
-#define SEGMENT_TYPE_SINGLE 0x03  // 单独报文
-
+FILE __stdout;       
+//����_sys_exit()�Ա���ʹ�ð�����ģʽ    
+void _sys_exit(int x) 
+{ 
+	x = x; 
+} 
+void _ttywrch(int ch)
+{
+	ch = ch;
+} 
+int fputc(int ch, FILE *f)
+{
+    usart_data_transmit(USART1, (uint8_t)ch);
+    while(RESET == usart_flag_get(USART1, USART_FLAG_TC));
+    return ch;
+}
+int fgetc(FILE *f)
+{
+	while(usart_flag_get(USART1, USART_FLAG_RBNE) == RESET);
+	/* Read one byte from the receive data register */
+	return (int)usart_data_receive(USART1);	
+}
+#endif 
 //-----------------------------------------------------------
-//Description    : Uart2ʼ������
+//Description    : Uart1³õÊ¼»¯ÅäÖÃ
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
 //Note(s)        : None
 //-----------------------------------------------------------
-void Uart1Init(uint32_t u32baud)
-{
-   rcu_periph_clock_enable(RCU_GPIOA);    // ʹ��GPIOʱ��
-    rcu_periph_clock_enable(RCU_USART1);   // ʹ�ܴ���ʱ��
-	rcu_periph_clock_enable(RCU_AF);
+void Uart1Init(uint32_t u32bound)
+{ 
+    rcu_periph_clock_enable(RCU_GPIOA);    										// Ê¹ÄÜGPIOÊ±ÖÓ
+    rcu_periph_clock_enable(RCU_USART1);   										// Ê¹ÄÜ´®¿ÚÊ±ÖÓ
+	//rcu_periph_clock_enable(RCU_AF);
+	
     gpio_init(GPIOA, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_2);  			// �������ų�ʼ�� TX
     gpio_init(GPIOA, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, GPIO_PIN_3);  	// �������ų�ʼ��  RX
-    usart_deinit(USART1);    												// ���ڸ�λ
-    usart_word_length_set(USART1, USART_WL_8BIT);  	// �ֳ�
-    usart_stop_bit_set(USART1, USART_STB_1BIT);    	// ֹͣλ
+   
+    usart_deinit(USART1);    													// ´®¿Ú¸´Î»
+    usart_word_length_set(USART1, USART_WL_8BIT);  								// ×Ö³¤
+    usart_stop_bit_set(USART1, USART_STB_1BIT);    								// Í£Ö¹Î»
     usart_parity_config(USART1, USART_PM_NONE);
-    usart_baudrate_set(USART1, u32baud);     				// ������
+    usart_baudrate_set(USART1, u32bound);     									// ²¨ÌØÂÊ
 
     usart_hardware_flow_rts_config(USART1, USART_RTS_DISABLE);
     usart_hardware_flow_cts_config(USART1, USART_CTS_DISABLE);
 
-    usart_receive_config(USART1, USART_RECEIVE_ENABLE);     // ����ʹ��
-    usart_transmit_config(USART1, USART_TRANSMIT_ENABLE);   // ����ʹ��
+    usart_receive_config(USART1, USART_RECEIVE_ENABLE);     					// ½ÓÊÕÊ¹ÄÜ
+    usart_transmit_config(USART1, USART_TRANSMIT_ENABLE);   					// ·¢ËÍÊ¹ÄÜ
 
     usart_dma_receive_config(USART1, USART_RECEIVE_DMA_ENABLE);
     usart_dma_transmit_config(USART1, USART_TRANSMIT_DMA_ENABLE);
-	usart_interrupt_disable(USART1, USART_INT_RBNE);
 
-    usart_enable(USART1);           								//����ʹ��
-    nvic_irq_enable(USART1_IRQn, 6, 0);	   				 	//�����ж�����
-    usart_interrupt_enable(USART1, USART_INT_IDLE);	//���ڽӿ����ж�
-	usart_interrupt_enable(USART1, USART_INT_TC);
-	usart_enable(USART1);       
-//    //DMA�շ���ʼ����
-    Uart1DmaRxInit();
-    Uart1DmaTxInit();
-	RS485B_RX_ENABLE();
+    usart_enable(USART1);           											//´®¿ÚÊ¹ÄÜ
+    nvic_irq_enable(USART1_IRQn, 6, 0);	   				 						//´®¿ÚÖÐ¶ÏÅäÖÃ
+    usart_interrupt_enable(USART1, USART_INT_IDLE);								//´®¿Ú½Ó¿ÕÏÐÖÐ¶Ï
+	usart_interrupt_enable(USART1, USART_INT_TC);								//´®¿Ú½Ó¿ÕÏÐÖÐ¶Ï
+	usart_interrupt_disable(USART1, USART_INT_TC);    
+	usart_interrupt_disable(USART1, USART_INT_RBNE);
+    //DMAÊÕ·¢³õÊ¼ÅäÖÃ
+    Uart1DmaRxInit();              				                                //´®¿Ú1DMA½ÓÊÕ³õÊ¼»¯
+    Uart1DmaTxInit();                                                           //´®¿Ú1DMA·¢ËÍ³õÊ¼»¯
+	//RS485A_RX_ENABLE();
 
 }
 //-----------------------------------------------------------
-//Description    : Uart2 DMA���ճ�ʼ������
+//Description    : Uart1 DMA½ÓÊÕ³õÊ¼»¯ÅäÖÃ
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -96,12 +116,12 @@ void Uart1DmaRxInit(void)
 	dma_init(DMA0, DMA_CH5, &dma_init_struct);
 	dma_channel_enable(DMA0, DMA_CH5);
 	
-	dma_circulation_disable(DMA0, DMA_CH5);           						/* �ر�DMAѭ��ģʽ */
-    dma_memory_to_memory_disable(DMA0, DMA_CH5);    						/* DMA�ڴ浽�ڴ�ģʽ������ */
+	dma_circulation_disable(DMA0, DMA_CH5);           						/* ¹Ø±ÕDMAÑ­»·Ä£Ê½ */
+    dma_memory_to_memory_disable(DMA0, DMA_CH5);    						/* DMAÄÚ´æµ½ÄÚ´æÄ£Ê½²»¿ªÆô */
     usart_dma_receive_config(USART1, USART_CTL2_DENR);    
 }
 //-----------------------------------------------------------
-//Description    : Uart2 DMA���ͳ�ʼ������
+//Description    : Uart1 DMA·¢ËÍ³õÊ¼»¯ÅäÖÃ
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -113,8 +133,9 @@ void Uart1DmaRxInit(void)
 	rcu_periph_clock_enable(RCU_DMA0);
 	dma_deinit(DMA0, DMA_CH6);
 	dma_init_struct.direction = DMA_MEMORY_TO_PERIPHERAL;
-	dma_init_struct.memory_addr = (uint32_t)u8Uart1TxBuffer;;
+	dma_init_struct.memory_addr = (uint32_t)u8Uart1TxBuffer;
 	dma_init_struct.memory_inc = DMA_MEMORY_INCREASE_ENABLE;
+	dma_init_struct.memory_width = DMA_MEMORY_WIDTH_8BIT;
 	dma_init_struct.number = DF_UART1_REC_BUF_LEN;
 	dma_init_struct.periph_addr = USART1_DATA_ADDRESS;
 	dma_init_struct.periph_inc = DMA_PERIPH_INCREASE_DISABLE;
@@ -124,14 +145,15 @@ void Uart1DmaRxInit(void)
 	dma_circulation_disable(DMA0, DMA_CH6);
 	dma_channel_enable(DMA0, DMA_CH6);	
 	
-	dma_circulation_disable(DMA0, DMA_CH6);					//ѭ��ģʽ����
-    dma_memory_to_memory_disable(DMA0, DMA_CH6);				//ͨ��3   USART0_TX
+	dma_circulation_disable(DMA0, DMA_CH6);					//Ñ­»·Ä£Ê½½ûÓÃ
+    dma_memory_to_memory_disable(DMA0, DMA_CH6);				//Í¨µÀ3   USART0_TX
 	
-	dma_interrupt_enable(DMA0, DMA_CH6, DMA_CHXCTL_FTFIE);		//ʹ��ȫ��������ж�
-	nvic_irq_enable(DMA0_Channel6_IRQn, 2, 0);            	//�����ж����ȼ�
+	dma_interrupt_enable(DMA0, DMA_CH6, DMA_CHXCTL_FTFIE);		//Ê¹ÓÃÈ«´«ÊäÍê³ÉÖÐ¶Ï
+	nvic_irq_enable(DMA0_Channel6_IRQn, 2, 0);            	//ÉèÖÃÖÐ¶ÏÓÅÏÈ¼¶
 }
+
 //-----------------------------------------------------------
-//Description    : Uart2 DMA���ͺ���
+//Description    : Uart1 DMA·¢ËÍº¯Êý
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -140,157 +162,70 @@ void Uart1DmaRxInit(void)
 void Uart1DMASendFunction(uint8_t *u8buf, uint16_t u16Len)
 {
     uint8_t wait_uart1_tx_finsh_count = 0x00;
-	RS485B_TX_ENABLE();
+	//RS485A_TX_ENABLE();
 	__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();
-	while(uart1_wait_tx_flag == 0x01 && wait_uart1_tx_finsh_count < 10)								//�ȴ�������ɳ�ʱ�ж�
+	while(uart1_wait_tx_flag == 0x01 && wait_uart1_tx_finsh_count < 10)								//µÈ´ý·¢ËÍÍê³É³¬Ê±ÅÐ¶Ï
 	{
 		wait_uart1_tx_finsh_count ++;
 		__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();__NOP();
 	}
 	dma_channel_disable(DMA0, DMA_CH6);
 	dma_flag_clear(DMA0, DMA_CH6, DMA_FLAG_FTF);
-	memcpy(u8Uart1TxBuffer, u8buf, u16Len);      														//�����������ݿ��������ͻ�����	
-	dma_memory_address_config(DMA0, DMA_CH6,(uint32_t)u8Uart1TxBuffer);	    //����Ҫ�������ݵ��ڴ��ַ
-	dma_transfer_number_config(DMA0, DMA_CH6, u16Len);						//�������ݳ���
+	memcpy(u8Uart1TxBuffer, u8buf, u16Len);      														//½«´ý·¢ËÍÊý¾Ý¿½±´µ½·¢ËÍ»º³åÇø	
+	dma_memory_address_config(DMA0, DMA_CH6,(uint32_t)u8Uart1TxBuffer);	    //ÉèÖÃÒª·¢ËÍÊý¾ÝµÄÄÚ´æµØÖ·
+	dma_transfer_number_config(DMA0, DMA_CH6, u16Len);						//·¢ËÍÊý¾Ý³¤¶È
 	dma_channel_enable(DMA0, DMA_CH6);
 	usart_dma_transmit_config(USART1, USART_TRANSMIT_DMA_ENABLE);
 	uart1_wait_tx_flag = 0x01;     	 
 }
-//-----------------------------------------------------------
-//Description    : Uart2 DMA�����з������
+//------------------------------------------------------------------------------
+//Description    : DMA1 CH3·¢ËÍÖÐ¶Ï
 //Input          : None
 //Output         : None
-//Author         : C7 20190612
+//Author         : any at 2023/07/20
 //Note(s)        : None
-//-----------------------------------------------------------
-void DMA0_Channel6_IRQHandler(void)  
-{  
-    //uint32_t ulReturn;
-	if(dma_interrupt_flag_get(DMA0, DMA_CH6, DMA_INT_FLAG_FTF))  			//��ȡ������ɱ�־λ
+//------------------------------------------------------------------------------
+void DMA0_Channel6_IRQHandler(void)
+{
+	//uint32_t ulReturn;
+	if(dma_interrupt_flag_get(DMA0, DMA_CH6, DMA_INT_FLAG_FTF))  			//»ñÈ¡´«ÊäÍê³É±êÖ¾Î»
 	{     
-		dma_interrupt_flag_clear(DMA0, DMA_CH6, DMA_FLAG_FTF);   			//���жϱ�־λ
-		uart1_tx_flag = 0x01;	                                     								//������ɱ�־��������ʱת��RS485����ģʽ
-		uart1_wait_tx_flag = 0x00;                                 									//������ɣ��ȴ���־λ����
-	}
-    //�����ٴη���  
-    u8Uart1SendFinish = 0;
-    u8Uart1SendFinishFlag=1;
+		dma_interrupt_flag_clear(DMA0, DMA_CH6, DMA_FLAG_FTF);   			//ÇåÖÐ¶Ï±êÖ¾Î»
+		uart1_tx_flag = 0x01;	                                     								//·¢ËÍÍê³É±êÖ¾£¬Æô¶¯ÑÓÊ±×ª»»RS485½ÓÊÕÄ£Ê½
+		uart1_wait_tx_flag = 0x00;                                 									//·¢ËÍÍê³É£¬µÈ´ý±êÖ¾Î»ÇåÁã
+	}													// ÍË³öÁÙ½ç	
 }
 //-----------------------------------------------------------
-//Description    : Uart2 �����жϷ������
+//Description    : Uart1 ½ÓÊÕÖÐ¶Ï·þÎñ³ÌÐò
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
 //Note(s)        : None
 //-----------------------------------------------------------
-void USART1_IRQHandler(void)
-{
-    uint16_t u16RceLen = 0;
-    uint16_t i = 0;
-    can_trasnmit_message_struct transmit_message;
-    uint8_t segment_count = 0;
-    uint8_t segment_type;
-    uint8_t max_data_len;
-    
-    // 处理空闲中断
-    if(RESET != usart_interrupt_flag_get(USART1, USART_INT_FLAG_IDLE))
-    {					
-        // 清除空闲中断标志位
-        usart_interrupt_flag_clear(USART1,USART_INT_FLAG_IDLE);    		
-        // 清除接收完成标志位
-        usart_data_receive(USART1);                                		
-        // 禁用DMA接收通道
-        dma_channel_disable(DMA0, DMA_CH5);  
-        // 计算接收到的数据长度
-        u16RceLen = DF_UART1_REC_BUF_LEN - dma_transfer_number_get(DMA0, DMA_CH5);
-        u16RceLen = u16RceLen - 2 ;//2个字节的CRC16不在CAN总线上发送
-        // 获取CAN模式
-        if(can0_get_fd_flag() == 0)  // 标准CAN模式
-        {
-            max_data_len = CAN_STD_DATA_LEN;
-        }
-        else  // CANFD模式
-        {
-            max_data_len = CANFD_DATA_LEN;
-        }
-        
-        // 计算需要发送的帧数
-        uint16_t total_frames = (u16RceLen + max_data_len - 2) / (max_data_len - 1);
-        
-        // 分段发送数据
-        for(i = 0; i < u16RceLen; i += (max_data_len - 1))
-        {
-            // 计算当前帧的数据长度
-            uint8_t current_len = ((u16RceLen - i) >= (max_data_len - 1)) ? 
-                                 (max_data_len - 1) : (u16RceLen - i);
-            
-            // 配置发送消息
-            transmit_message.tx_ff = CAN_FF_STANDARD;  // 标准帧
-            transmit_message.tx_ft = CAN_FT_DATA;      // 数据帧
-            transmit_message.tx_dlen = current_len + 1;   // 使用最大数据长度8字节
-            transmit_message.fd_flag = can0_get_fd_flag();
-            transmit_message.fd_brs = transmit_message.fd_flag;
-            transmit_message.fd_esi = 0;
-            
-            // 设置分段信息
-            if(total_frames == 1)  // 单独报文
-            {
-                segment_type = SEGMENT_TYPE_SINGLE;
-                transmit_message.tx_data[0] = 0x00;  // 非分段报文
-            }
-            else  // 分段报文
-            {
-                if(i == 0)  // 第一段
-                {
-                    segment_type = SEGMENT_TYPE_FIRST;
-                }
-                else if(i + current_len >= u16RceLen)  // 最后一段
-                {
-                    segment_type = SEGMENT_TYPE_LAST;
-                }
-                else  // 中间段
-                {
-                    segment_type = SEGMENT_TYPE_MIDDLE;
-                }
-                
-                // 设置分段标记和类型
-                transmit_message.tx_data[0] = (1 << SEGMENT_FLAG_BIT) |  // 分段标记
-                                            (segment_type << SEGMENT_TYPE_BITS) |  // 分段类型
-                                            (segment_count << SEGMENT_COUNT_BITS);  // 分段计数
-            }
-            
-            // 复制数据（从数据2开始）
-            memcpy(&transmit_message.tx_data[1], &u8Uart1RxBuffer[i], current_len);
-            //LK 解决CAN 发送ID经常发送变化的问题
-            // transmit_message.tx_efid = 12345;											//��չIDʶ��
-            // transmit_message.tx_ff= CAN_FF_EXTENDED;											//��չID����
-            // transmit_message.tx_ft = CAN_FT_DATA;												//����֡
-            // transmit_message.tx_dlen = FDCAN_DLC_BYTES_64;                      				 //���ݳ���
-            // transmit_message.fd_esi = 0;            
-            // transmit_message.fd_brs = 1;                  										//���������л�
-            // transmit_message.fd_flag= 1;  
+void USART1_IRQHandler(void)                								    //´®¿Ú1ÖÐ¶Ï·þÎñ³ÌÐò
+ {
+	uint16_t u16RceLen = 0;
+	if(RESET != usart_interrupt_flag_get(USART1, USART_INT_FLAG_IDLE))
+	{					
+		usart_interrupt_flag_clear(USART1,USART_INT_FLAG_IDLE);    		/* Çå³ý¿ÕÏÐÖÐ¶Ï±êÖ¾Î» */
+		usart_data_receive(USART1);                                		/* Çå³ý½ÓÊÕÍê³É±êÖ¾Î» */
+		dma_channel_disable(DMA0, DMA_CH5);  
+		u16RceLen = DF_UART1_REC_BUF_LEN - dma_transfer_number_get(DMA0, DMA_CH5);
+		
+		//Uart1DMASendFunction(u8Uart1RxBuffer,u16RceLen);
 
-            // 将数据放入发送队列
-            Can0TxInsQueue(transmit_message);
-            
-            // 更新分段计数器
-            segment_count = (segment_count + 1) & 0x1F;  // 保持5位范围
-        }
-        
-        // 重新配置DMA接收
         dma_memory_address_config(DMA0, DMA_CH5,(uint32_t)u8Uart1RxBuffer);
         dma_transfer_number_config(DMA0,DMA_CH5,sizeof(u8Uart1RxBuffer));
         dma_flag_clear(DMA0, DMA_CH5, DMA_FLAG_FTF);
         dma_channel_enable(DMA0, DMA_CH5);	
     }
 
-    // 处理发送完成中断
+    // ������������ж�
     if(RESET != usart_interrupt_flag_get(USART1, USART_INT_FLAG_TC))									
     {
-        // 切换RS485为接收模式
-        RS485B_RX_ENABLE();
-        // 清除发送完成中断标志位
+        // �л�RS485Ϊ����ģʽ
+        //RS485B_RX_ENABLE();
+        // �����������жϱ�־λ
         usart_interrupt_flag_clear(USART1,USART_INT_FLAG_TC);    										
     }
 }
-
