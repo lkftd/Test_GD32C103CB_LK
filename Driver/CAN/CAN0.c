@@ -58,11 +58,11 @@ void can0_config(void)
     can_parameter.rec_fifo_overwrite = ENABLE;
     can_parameter.trans_fifo_order = ENABLE;
     can_parameter.working_mode = CAN_NORMAL_MODE;
-    /* baudrate 500Kbps, sample piont at 80% */
+    /* baudrate 1Mbps, sample piont at 80% */
     can_parameter.resync_jump_width = CAN_BT_SJW_1TQ;
     can_parameter.time_segment_1 = CAN_BT_BS1_7TQ;
     can_parameter.time_segment_2 = CAN_BT_BS2_2TQ;
-    can_parameter.prescaler = 12;
+    can_parameter.prescaler = 6;
     /* initialize CAN */
     can_init(CAN0, &can_parameter);
 
