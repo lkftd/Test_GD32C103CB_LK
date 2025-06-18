@@ -12,5 +12,6 @@ extern void TIM1_Init(uint16_t u16Arr,uint16_t u16Psc);
 extern void TIM3_Init(uint16_t u16Arr,uint16_t u16Psc);
  void Timer_1000ms_pro(void);
  void Timer_1ms_pro(void);
+extern uint32_t get_system_tick(void);
 #endif
 

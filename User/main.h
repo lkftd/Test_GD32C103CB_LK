@@ -25,6 +25,7 @@
 #include "KeyScan.h"
 #include "CAN0.h"
 #include "CAN0_Queue.h"
+#include "ADC.h"
 #include "CanRxTxTaskPro.h"
 #include "InquireDevMsg.h"
 

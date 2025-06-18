@@ -1,12 +1,12 @@
 /******************************************************************************
-    ÎÄ¼şÃû:   main.c
-    °æ±¾ :   v1.0
-    ×÷Õß  :   °²Åµ¿Æ¼¼ 
-    ĞŞ¸ÄÈÕÆÚ£º20290608
-    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
+    æ–‡ä»¶å:   main.c
+    ç‰ˆæœ¬ :   v1.0
+    ä½œè€…  :   å®‰è¯ºç§‘æŠ€ 
+    ä¿®æ”¹æ—¥æœŸï¼š20290608
+    æ·˜å®åº—è¿æ¥ï¼šhttps://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
-uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM]={DF_TASK1_TIMER,DF_TASK2_TIMER,DF_TASK3_TIMER,DF_TASK4_TIMER,DF_TASK5_TIMER,DF_TASK6_TIMER};	 //·ÖÊ±´¦Àí¶¨Ê±  ·Ö³É5¸öÈÎÎñ 5ms 10ms 25ms 50ms 100msÖ´ĞĞÒ»´ÎµÄÊ±¼ä
+uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM]={DF_TASK1_TIMER,DF_TASK2_TIMER,DF_TASK3_TIMER,DF_TASK4_TIMER,DF_TASK5_TIMER,DF_TASK6_TIMER};	 //åˆ†æ—¶å¤„ç†å®šæ—¶  åˆ†æˆ5ä¸ªä»»åŠ¡ 5ms 10ms 25ms 50ms 100msæ‰§è¡Œä¸€æ¬¡çš„æ—¶é—´
 uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM]={0x01,0x01,0x01,0x01,0x01}; 
 
 const uint32_t u32TestTab[18900];
@@ -15,58 +15,65 @@ uint32_t u32GetTest = 0;
 int main(void)
 {	
 	systick_config();
-	Exterl_Dev_GPIO_Config();
+	//Exterl_Dev_GPIO_Config();
 	Uart0Init(DF_UART0_BAUD_RARE); 
-	Uart2Init(DF_UART2_BAUD_RARE);  
-	Uart1Init(DF_UART1_BAUD_RARE);  
+	//Uart2Init(DF_UART2_BAUD_RARE); //Ã•Ã½ÃŠÂ½Â°Ã¥ ÂµÃ·ÃŠÃ”Â´Â®Â¿Ãš 
+	Uart1Init(DF_UART1_BAUD_RARE);//Ã•Ã½ÃŠÂ½Â°Ã¥ 485ÃÂ¨Ã‘Â¶  
 	Can0RecvQueueInit(&StCan0RxQueueMsg);
     Can0SendQueueInit(&StCan0TxQueueMsg);
 	can0_gpio_config();
 	can0_config();	
+	adc_config();
 	KeyInit();
-	TIM3_Init(10,12000);									//¶¨Ê±Æ÷3³õÊ¼»¯ ·ÖÆµÊı12000 ¼ÆÊı10  ¶¨Ê±1ms
+	TIM3_Init(10,12000);									//å®šæ—¶å™¨3åˆå§‹åŒ– åˆ†é¢‘æ•°12000 è®¡æ•°10  å®šæ—¶1ms
 	
 	while(1)
 	{
-		 CanRxTxMsgProTask();
+					//static uint32_t actual_volt_mv = 0;
+          //static uint16_t ADC_PA4_value = 0;
+					//static uint8_t PB2 =0;
+          CanRxTxMsgProTask();
+         check_voltage_and_control_pb1();
+				 //PB2=gpio_output_bit_get(GPIOB,GPIO_PIN_2);
+		    //printf("Volt_mv--%d\r\n",actual_volt_mv);
         /***********************************************************************************
         ***********************************************************************************/
         if(u8Gu8TaskDelayRunTab[0])  	 							    //1ms
         {
             Timer1msProFunction();	 
             u8Gu8TaskDelayRunTab[0] = 0x00;
-            u8Gu8TaskDelayTimeTab[0] = DF_TASK1_TIMER;                  //ÔËĞĞÍêÒ»´Î£¬ÖØĞÂ¼ÆÊ±  1*1ms=5ms
+            u8Gu8TaskDelayTimeTab[0] = DF_TASK1_TIMER;                  //è¿è¡Œå®Œä¸€æ¬¡ï¼Œé‡æ–°è®¡æ—¶  1*1ms=5ms
         }
         if(u8Gu8TaskDelayRunTab[1])   							        //5ms
         {
 			KeyScan();
             Timer5msProFunction();
             u8Gu8TaskDelayRunTab[1] = 0x00;
-            u8Gu8TaskDelayTimeTab[1] = DF_TASK2_TIMER;                  //ÔËĞĞÍêÒ»´Î£¬ÖØĞÂ¼ÆÊ± 5*1ms=5ms
+            u8Gu8TaskDelayTimeTab[1] = DF_TASK2_TIMER;                  //è¿è¡Œå®Œä¸€æ¬¡ï¼Œé‡æ–°è®¡æ—¶ 5*1ms=5ms
         }					
         if(u8Gu8TaskDelayRunTab[2])   							        //10ms
         {
             Timer10msProFunction();
             u8Gu8TaskDelayRunTab[2] = 0x00;
-            u8Gu8TaskDelayTimeTab[2] = DF_TASK3_TIMER;                  //ÔËĞĞÍêÒ»´Î£¬ÖØĞÂ¼ÆÊ±   10*1ms=10ms		 
+            u8Gu8TaskDelayTimeTab[2] = DF_TASK3_TIMER;                  //è¿è¡Œå®Œä¸€æ¬¡ï¼Œé‡æ–°è®¡æ—¶   10*1ms=10ms		 
         }
         if(u8Gu8TaskDelayRunTab[3])   							        //25ms
         {			   
             Timer25msProFunction();
             u8Gu8TaskDelayRunTab[3] = 0x00;
-            u8Gu8TaskDelayTimeTab[3] = DF_TASK4_TIMER;                  //ÔËĞĞÍêÒ»´Î£¬ÖØĞÂ¼ÆÊ±     25*1ms=25ms		 
+            u8Gu8TaskDelayTimeTab[3] = DF_TASK4_TIMER;                  //è¿è¡Œå®Œä¸€æ¬¡ï¼Œé‡æ–°è®¡æ—¶     25*1ms=25ms		 
         }
         if(u8Gu8TaskDelayRunTab[4])   							        //50ms
         {   
             Timer50msProFunction();
             u8Gu8TaskDelayRunTab[4] = 0x00;
-            u8Gu8TaskDelayTimeTab[4] = DF_TASK5_TIMER;                  //ÔËĞĞÍêÒ»´Î£¬ÖØĞÂ¼ÆÊ±      50*1ms=50ms 
+            u8Gu8TaskDelayTimeTab[4] = DF_TASK5_TIMER;                  //è¿è¡Œå®Œä¸€æ¬¡ï¼Œé‡æ–°è®¡æ—¶      50*1ms=50ms 
         }
         if(u8Gu8TaskDelayRunTab[5])   							        //100ms
         {   
             Timer100msProFunction();		
             u8Gu8TaskDelayRunTab[5] = 0x00;
-            u8Gu8TaskDelayTimeTab[5] = DF_TASK6_TIMER;                  //ÔËĞĞÍêÒ»´Î£¬ÖØĞÂ¼ÆÊ±       100*1ms=100ms 	   
+            u8Gu8TaskDelayTimeTab[5] = DF_TASK6_TIMER;                  //è¿è¡Œå®Œä¸€æ¬¡ï¼Œé‡æ–°è®¡æ—¶       100*1ms=100ms 	   
         }
 	}
 }

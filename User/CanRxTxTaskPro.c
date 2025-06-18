@@ -91,8 +91,8 @@ void ProcessCanData(can_receive_message_struct *can_msg)
         u8ReceiveBuffer[u16ReceiveIndex++] = crc & 0xFF;
         u8ReceiveBuffer[u16ReceiveIndex++] = (crc >> 8) & 0xFF;
         
-        // 通过UART1发送数据
-        Uart1DMASendFunction(u8ReceiveBuffer, u16ReceiveIndex);
+        // 通过UART0发送数据
+        Uart0DMASendFunction(u8ReceiveBuffer, u16ReceiveIndex);
         
         // 重置接收状态
         u16ReceiveIndex = 0;
@@ -127,9 +127,20 @@ void CanRxTxMsgProTask(void)
     //     u8CanTxTimerFlag = 0;
         if(E_QUEUE_NULL != Can0TxFlagQueue())				//��ȡ��ǰ����״̬
         {
-            transmit_message = GetCan0TxQueueMsg();		    //�Ӷ����л�ȡ��
-            Can0TxDelQueue();								//��ȡ�����ݣ�ɾ��
-			can_message_transmit(CAN0, &transmit_message);
+            transmit_message = GetCan0TxQueueMsg();		    //�Ӷ����л�ȡ����
+            mailbox_status = can_message_transmit(CAN0, &transmit_message);
+
+            // === 优化：发送成功（进入硬件邮箱）后才从发送队列中删除该消息 ===
+            if (mailbox_status != CAN_NOMAILBOX)
+            {
+                // 消息成功进入硬件发送邮箱，此时从软件队列中删除
+                Can0TxDelQueue();
+                // TODO: 如果需要更严格的“发送到总线成功”判断，
+                // 需要在CAN发送完成中断中根据 mailbox_status 进一步判断。
+                // 并在中断中标记该消息已发送成功，或者在中断中调用 Can0TxDelQueue()。
+                // 在中断中删除队列元素需要队列实现是线程安全的。
+            }								
+						
         }
 		
     // }    

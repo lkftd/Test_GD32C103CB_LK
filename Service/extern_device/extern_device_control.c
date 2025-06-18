@@ -37,7 +37,7 @@ void Exterl_Dev_GPIO_Config(void)
 ***********************************************************************/
 void RS485A_RX_ENABLE(void)
 {
-	 gpio_bit_reset(GPIOB,GPIO_PIN_5);    //
+	 gpio_bit_reset(GPIOB,GPIO_PIN_2);    //
    
 }
 /***********************************************************************
@@ -47,7 +47,7 @@ void RS485A_RX_ENABLE(void)
 ***********************************************************************/
 void RS485A_TX_ENABLE(void)
 {
-	 gpio_bit_set(GPIOB,GPIO_PIN_5);    //    
+	 gpio_bit_set(GPIOB,GPIO_PIN_2);    //    
 }
 
 /***********************************************************************
@@ -57,7 +57,7 @@ void RS485A_TX_ENABLE(void)
 ***********************************************************************/
 void RS485B_RX_ENABLE(void)
 {
-    gpio_bit_reset(GPIOA,GPIO_PIN_1);    //
+    gpio_bit_reset(GPIOB,GPIO_PIN_2);    //
 
 }
 /***********************************************************************
@@ -67,5 +67,5 @@ void RS485B_RX_ENABLE(void)
 ***********************************************************************/
 void RS485B_TX_ENABLE(void)
 {
-    gpio_bit_set(GPIOA,GPIO_PIN_1);    //
+    gpio_bit_set(GPIOB,GPIO_PIN_2);    //
 }

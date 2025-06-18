@@ -17,9 +17,18 @@
 void Timer1msProFunction(void)
 {
     static uint8_t u8delayCanTxCnt = 0;
-    
-    
-    if(++ u8delayCanTxCnt > 1)                                              //��ʱ2ms���CAN���Ͷ���
+    static uint32_t adc_pa4_voltage_mv = 0;
+    static uint16_t ADC_PA4_value = 0;
+	
+		ADC_PA4_value = get_adc_pa4_raw_value();
+		adc_pa4_voltage_mv = get_adc_pa4_voltage_mv();
+    //printf("Volt_mv--%d\r\n",adc_pa4_voltage_mv);
+	
+	  if(gpio_output_bit_get(GPIOB,GPIO_PIN_1))
+		{
+				 printf("pb1--%d\r\n",1);
+		}	  
+    if(++ u8delayCanTxCnt > 1)                                              //定时2ms检查CAN发送队列
     {
         u8delayCanTxCnt = 0;
         u8CanTxTimerFlag = 1;

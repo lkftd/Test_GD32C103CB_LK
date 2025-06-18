@@ -1,13 +1,16 @@
 /******************************************************************************
-    �ļ���:   Timer.c
-    �汾 :   v1.0
-    ����  :   ��ŵ�Ƽ� 
-    �޸����ڣ�20290608
-    �Ա������ӣ�https://shop252056293.taobao.com/
+    ÎÄ¼þÃû:   Timer.c
+    °æ±¾ :   v1.0
+    ×÷Õß  :   °²Åµ¿Æ¼¼ 
+    ÐÞ¸ÄÈÕÆÚ£º20290608
+    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h" 
+
+// 新增：用于存储系统运行的毫秒数
+volatile static uint32_t system_millisecond_ticks = 0;
 //-----------------------------------------------------------
-//Description    : ��ʱ��3��ʼ��
+//Description    : ¶¨Ê±Æ÷3³õÊ¼»¯
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -18,7 +21,7 @@ void TIM3_Init(uint16_t u16Arr,uint16_t u16Psc)
     timer_parameter_struct timer_initpara;
 	rcu_periph_clock_enable(RCU_TIMER3);
 	timer_deinit(TIMER3);
-	/* ��ʱ���������� */
+	/* ¶¨Ê±Æ÷²ÎÊýÅäÖÃ */
 	timer_initpara.prescaler         = u16Arr - 1;
 	timer_initpara.alignedmode       = TIMER_COUNTER_EDGE;
 	timer_initpara.counterdirection  = TIMER_COUNTER_UP;
@@ -28,14 +31,14 @@ void TIM3_Init(uint16_t u16Arr,uint16_t u16Psc)
 	timer_init(TIMER3,&timer_initpara);
 	nvic_irq_enable(TIMER3_IRQn, 0, 1);
 	timer_interrupt_enable(TIMER3, TIMER_INT_UP);
-	/* �Զ����ض�ʱ������ */
+	/* ×Ô¶¯¼ÓÔØ¶¨Ê±Æ÷²ÎÊý */
 	timer_auto_reload_shadow_enable(TIMER3);
-	/* ʹ�ܶ�ʱ�� */
+	/* Ê¹ÄÜ¶¨Ê±Æ÷ */
 	timer_enable(TIMER3);			 
 }
 
 //-----------------------------------------------------------
-//Description    : ��ʱ��1��ʼ��
+//Description    : ¶¨Ê±Æ÷1³õÊ¼»¯
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -46,7 +49,7 @@ void TIM1_Init(uint16_t u16Arr,uint16_t u16Psc)
     timer_parameter_struct timer_initpara;
 	rcu_periph_clock_enable(RCU_TIMER1);
 	timer_deinit(TIMER1);
-	/* ��ʱ���������� */
+	/* ¶¨Ê±Æ÷²ÎÊýÅäÖÃ */
 	timer_initpara.prescaler         = u16Arr - 1;
 	timer_initpara.alignedmode       = TIMER_COUNTER_EDGE;
 	timer_initpara.counterdirection  = TIMER_COUNTER_UP;
@@ -56,13 +59,13 @@ void TIM1_Init(uint16_t u16Arr,uint16_t u16Psc)
 	timer_init(TIMER1,&timer_initpara);
 	nvic_irq_enable(TIMER1_IRQn, 0, 1);
 	timer_interrupt_enable(TIMER1, TIMER_INT_UP);
-	/* �Զ����ض�ʱ������ */
+	/* ×Ô¶¯¼ÓÔØ¶¨Ê±Æ÷²ÎÊý */
 	timer_auto_reload_shadow_enable(TIMER1);
-	/* ʹ�ܶ�ʱ�� */
+	/* Ê¹ÄÜ¶¨Ê±Æ÷ */
 	timer_enable(TIMER1);
 }
 //-----------------------------------------------------------
-//Description    : ��ʱ��1�жϷ������
+//Description    : ¶¨Ê±Æ÷1ÖÐ¶Ï·þÎñ³ÌÐò
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -70,10 +73,10 @@ void TIM1_Init(uint16_t u16Arr,uint16_t u16Psc)
 //-----------------------------------------------------------
 void  TIMER1_IRQHandler (void)
 {
-    timer_flag_clear(TIMER1,TIMER_FLAG_UP);    // ����жϱ�־	 	
+    timer_flag_clear(TIMER1,TIMER_FLAG_UP);    // Çå³ýÖÐ¶Ï±êÖ¾	 	
 }
 //-----------------------------------------------------------
-//Description    : ��ʱ��3�жϷ������
+//Description    : ¶¨Ê±Æ÷3ÖÐ¶Ï·þÎñ³ÌÐò
 //Input          : None
 //Output         : None
 //Author         : C7 20190612
@@ -82,9 +85,9 @@ void  TIMER1_IRQHandler (void)
 void TIMER3_IRQHandler(void)
 {
 	static uint8_t u8TastNumberCount=0;        
-	timer_flag_clear(TIMER3,TIMER_FLAG_UP);    // ����жϱ�־	 
+	timer_flag_clear(TIMER3,TIMER_FLAG_UP);    // Çå³ýÖÐ¶Ï±êÖ¾	 
 	/****************************************************
-	��ʱ������ʱ
+	·ÖÊ±´¦ÀíÑÓÊ±
 	*****************************************************/	
 	for(u8TastNumberCount=0;u8TastNumberCount<DF_Task_NUM;u8TastNumberCount++)
 	{
@@ -98,5 +101,19 @@ void TIMER3_IRQHandler(void)
 		}
 	}		
    
+    // 递增系统毫秒计数器
+    system_millisecond_ticks++;
+}
+
+
+
+/**
+  * @brief  获取当前系统滴答时间（毫秒）。
+  * @param  None
+  * @retval 系统运行的毫秒数
+  */
+uint32_t get_system_tick(void)
+{
+    return system_millisecond_ticks;
 }
 

@@ -24,10 +24,10 @@ void CanTestMsg(void)
 	transmit_message.tx_efid = 12345;											//拓展ID识符
 	transmit_message.tx_ff= CAN_FF_EXTENDED;											//拓展ID类型
 	transmit_message.tx_ft = CAN_FT_DATA;												//数据帧
-	transmit_message.tx_dlen = FDCAN_DLC_BYTES_64;                      				 //数据长度
+	transmit_message.tx_dlen = FDCAN_DLC_BYTES_8;                      				 //数据长度
     transmit_message.fd_esi = 0;            
-    transmit_message.fd_brs = 1;                  										//开启速率切换
-    transmit_message.fd_flag= 1;                   										//CANFD模式
+    transmit_message.fd_brs = 0;                  										//开启速率切换
+    transmit_message.fd_flag= 0;                   										//CANFD模式
     memcpy(transmit_message.tx_data,u8TestTab,10);
 	Can0TxInsQueue(transmit_message);
 }
