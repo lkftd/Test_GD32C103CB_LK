@@ -26,10 +26,10 @@ void KeyInit(void)
 void KeyScan(void)
 {
 	static uint8_t u8Key1LockFlag = 0;
-	static uint8_t u8Key2LockFlag = 0;
+	//static uint8_t u8Key2LockFlag = 0;
 	
 	static uint8_t u8Key1DelayCnt = 0;
-	static uint8_t u8Key2DelayCnt = 0;
+	//static uint8_t u8Key2DelayCnt = 0;
 
 	if(gpio_input_bit_get(GPIOA, GPIO_PIN_5) == 1)
 	{

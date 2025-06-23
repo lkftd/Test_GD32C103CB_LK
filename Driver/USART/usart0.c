@@ -180,6 +180,67 @@ void DMA0_Channel3_IRQHandler(void)
     //u8Uart1SendFinish = 0;
    // u8Uart1SendFinishFlag=1;
 }
+// 新增：分段发送CAN/CANFD数据函数
+void Uart0_SegmentCanSend(uint8_t *rx_buf, uint16_t rx_len, can_trasnmit_message_struct *transmit_message)
+{
+    uint16_t i = 0;
+    uint8_t segment_count = 1;
+    uint8_t segment_type;
+    uint8_t max_data_len;
+    if(rx_len>=2)
+    {
+        rx_len = rx_len -2;
+    }
+    // 获取CAN模式
+    if(can0_get_fd_flag() == 0)  // 标准CAN模式
+    {
+        max_data_len = CAN_STD_DATA_LEN;
+    }
+    else  // CANFD模式
+    {
+        max_data_len = CANFD_DATA_LEN;
+    }
+    // 计算需要发送的帧数
+    uint16_t total_frames = (rx_len + max_data_len - 2) / (max_data_len - 1);
+    // 分段发送数据
+    for(i = 0; i < rx_len; i += (max_data_len - 1))
+    {
+        uint8_t current_len = ((rx_len - i) >= (max_data_len - 1)) ? (max_data_len - 1) : (rx_len - i);
+        transmit_message->tx_ff = CAN_FF_STANDARD;
+        transmit_message->tx_ft = CAN_FT_DATA;
+        transmit_message->tx_dlen = current_len + 1;
+        transmit_message->fd_flag = can0_get_fd_flag();
+        transmit_message->fd_brs = transmit_message->fd_flag;
+        transmit_message->fd_esi = 0;
+        transmit_message->tx_sfid = 0x123456;
+        if(total_frames == 1)
+        {
+            segment_type = SEGMENT_TYPE_SINGLE;
+            transmit_message->tx_data[0] = 0x00;
+        }
+        else
+        {
+            if(i == 0)
+            {
+                segment_type = SEGMENT_TYPE_FIRST;
+            }
+            else if(i + current_len >= rx_len)
+            {
+                segment_type = SEGMENT_TYPE_LAST;
+            }
+            else
+            {
+                segment_type = SEGMENT_TYPE_MIDDLE;
+            }
+            transmit_message->tx_data[0] = (1 << SEGMENT_FLAG_BIT) |
+                                          (segment_type << SEGMENT_TYPE_BITS) |
+                                          (segment_count << SEGMENT_COUNT_BITS);
+        }
+        memcpy(&transmit_message->tx_data[1], &rx_buf[i], current_len);
+        Can0TxInsQueue(*transmit_message);
+        segment_count = (segment_count + 1) & 0x1F;
+    }
+}
 //-----------------------------------------------------------
 //Description    : Uart2 �����жϷ������
 //Input          : None
@@ -190,12 +251,8 @@ void DMA0_Channel3_IRQHandler(void)
 void USART0_IRQHandler(void)
 {
     uint16_t u16RceLen = 0;
-    uint16_t i = 0;
     can_trasnmit_message_struct transmit_message;
-    uint8_t segment_count = 1;
-    uint8_t segment_type;
-    uint8_t max_data_len;
-    
+   
     // 处理空闲中断
     if(RESET != usart_interrupt_flag_get(USART0, USART_INT_FLAG_IDLE))
     {					
@@ -207,88 +264,14 @@ void USART0_IRQHandler(void)
         dma_channel_disable(DMA0, DMA_CH4);  
         // 计算接收到的数据长度
         u16RceLen = DF_UART0_REC_BUF_LEN - dma_transfer_number_get(DMA0, DMA_CH4);
-        u16RceLen = u16RceLen - 2 ;//2个字节的CRC16不在CAN总线上发送
-        // 获取CAN模式
-        if(can0_get_fd_flag() == 0)  // 标准CAN模式
-        {
-            max_data_len = CAN_STD_DATA_LEN;
-        }
-        else  // CANFD模式
-        {
-            max_data_len = CANFD_DATA_LEN;
-        }
-        
-        // 计算需要发送的帧数
-        uint16_t total_frames = (u16RceLen + max_data_len - 2) / (max_data_len - 1);
-        
-        // 分段发送数据
-        for(i = 0; i < u16RceLen; i += (max_data_len - 1))
-        {
-            // 计算当前帧的数据长度
-            uint8_t current_len = ((u16RceLen - i) >= (max_data_len - 1)) ? 
-                                 (max_data_len - 1) : (u16RceLen - i);
-            
-            // 配置发送消息
-            transmit_message.tx_ff = CAN_FF_STANDARD;  // 标准帧
-            transmit_message.tx_ft = CAN_FT_DATA;      // 数据帧
-            transmit_message.tx_dlen = current_len + 1;   // 使用最大数据长度8字节
-            transmit_message.fd_flag = can0_get_fd_flag();
-            transmit_message.fd_brs = transmit_message.fd_flag;
-            transmit_message.fd_esi = 0;
-            transmit_message.tx_sfid = 0x123456;
-            
-            // 设置分段信息
-            if(total_frames == 1)  // 单独报文
-            {
-                segment_type = SEGMENT_TYPE_SINGLE;
-                transmit_message.tx_data[0] = 0x00;  // 非分段报文
-            }
-            else  // 分段报文
-            {
-                if(i == 0)  // 第一段
-                {
-                    segment_type = SEGMENT_TYPE_FIRST;
-                }
-                else if(i + current_len >= u16RceLen)  // 最后一段
-                {
-                    segment_type = SEGMENT_TYPE_LAST;
-                }
-                else  // 中间段
-                {
-                    segment_type = SEGMENT_TYPE_MIDDLE;
-                }
-                
-                // 设置分段标记和类型
-                transmit_message.tx_data[0] = (1 << SEGMENT_FLAG_BIT) |  // 分段标记
-                                            (segment_type << SEGMENT_TYPE_BITS) |  // 分段类型
-                                            (segment_count << SEGMENT_COUNT_BITS);  // 分段计数
-            }
-            
-            // 复制数据（从数据2开始）
-            memcpy(&transmit_message.tx_data[1], &u8Uart0RxBuffer[i], current_len);
-            //LK 解决CAN 发送ID经常发送变化的问题
-            // transmit_message.tx_efid = 12345;											//��չIDʶ��
-            // transmit_message.tx_ff= CAN_FF_EXTENDED;											//��չID����
-            // transmit_message.tx_ft = CAN_FT_DATA;												//����֡
-            // transmit_message.tx_dlen = FDCAN_DLC_BYTES_64;                      				 //���ݳ���
-            // transmit_message.fd_esi = 0;            
-            // transmit_message.fd_brs = 1;                  										//���������л�
-            // transmit_message.fd_flag= 1;  
-
-            // 将数据放入发送队列
-            Can0TxInsQueue(transmit_message);
-            
-            // 更新分段计数器
-            segment_count = (segment_count + 1) & 0x1F;  // 保持5位范围
-        }
-        
+        Uart0_SegmentCanSend(u8Uart0RxBuffer,u16RceLen,&transmit_message);    
         // 重新配置DMA接收
         dma_memory_address_config(DMA0, DMA_CH4,(uint32_t)u8Uart0RxBuffer);
         dma_transfer_number_config(DMA0,DMA_CH4,sizeof(u8Uart0RxBuffer));
         dma_flag_clear(DMA0, DMA_CH4, DMA_FLAG_FTF);
         dma_channel_enable(DMA0, DMA_CH4);	
     }
-
+    
     // 处理发送完成中断
     if(RESET != usart_interrupt_flag_get(USART0, USART_INT_FLAG_TC))									
     {
@@ -298,4 +281,6 @@ void USART0_IRQHandler(void)
         usart_interrupt_flag_clear(USART0,USART_INT_FLAG_TC);    										
     }
 }
+
+
 

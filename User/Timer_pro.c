@@ -76,7 +76,7 @@ void Timer25msProFunction(void)
 //-----------------------------------------------------------
 void Timer50msProFunction(void) 
 {
-   static uint32_t u32SysRunCnt = 0;
+   //static uint32_t u32SysRunCnt = 0;
    static uint8_t u8DelayCnt = 0;
    //static uint8_t u8Buffer[8] ={0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88};
     if(++ u8DelayCnt > 19)
