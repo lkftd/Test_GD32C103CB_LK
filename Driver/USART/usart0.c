@@ -8,6 +8,7 @@
 #include "main.h"
 uint8_t u8Uart0TxBuffer[DF_UART0_REC_BUF_LEN];      //����2���ͻ�����
 uint8_t u8Uart0RxBuffer[DF_UART0_REC_BUF_LEN];      //����2���ջ�����
+static uint8_t at_mode_step = 0; // 0:未收到+++，1:已收到+++等待AT
 void Uart0DmaRxInit(void);
 void Uart0DmaTxInit(void);
 //uint8_t u8Uart1SendFinish = 0;
@@ -264,7 +265,18 @@ void USART0_IRQHandler(void)
         dma_channel_disable(DMA0, DMA_CH4);  
         // 计算接收到的数据长度
         u16RceLen = DF_UART0_REC_BUF_LEN - dma_transfer_number_get(DMA0, DMA_CH4);
-        Uart0_SegmentCanSend(u8Uart0RxBuffer,u16RceLen,&transmit_message);    
+
+        // AT指令检测与回复
+        if (u16RceLen == 3 && memcmp(u8Uart0RxBuffer, "+++", 3) == 0) {
+            at_mode_step = 1;
+        } else if (at_mode_step == 1 && u16RceLen == 2 && memcmp(u8Uart0RxBuffer, "AT", 2) == 0) {
+            Uart0DMASendFunction((uint8_t*)"AT MODE\r\n", 9);
+            at_mode_step = 0;
+        } else {
+            at_mode_step = 0;
+            // 只有不是AT指令时才走CAN转发
+            Uart0_SegmentCanSend(u8Uart0RxBuffer, u16RceLen, &transmit_message);
+        }
         // 重新配置DMA接收
         dma_memory_address_config(DMA0, DMA_CH4,(uint32_t)u8Uart0RxBuffer);
         dma_transfer_number_config(DMA0,DMA_CH4,sizeof(u8Uart0RxBuffer));
@@ -281,6 +293,8 @@ void USART0_IRQHandler(void)
         usart_interrupt_flag_clear(USART0,USART_INT_FLAG_TC);    										
     }
 }
+
+
 
 
 
