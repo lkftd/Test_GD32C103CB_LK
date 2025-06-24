@@ -6,6 +6,7 @@
     �Ա������ӣ�https://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
+#include <stdio.h>
 uint8_t u8Uart0TxBuffer[DF_UART0_REC_BUF_LEN];      //����2���ͻ�����
 uint8_t u8Uart0RxBuffer[DF_UART0_REC_BUF_LEN];      //����2���ջ�����
 static uint8_t at_mode_step = 0; // 0:未收到+++，1:已收到+++等待AT
@@ -17,6 +18,8 @@ uint8_t u8Uart0SendOverTimeCount=0;          //���ͳ�ʱ��ʱ
 #define USART0_DATA_ADDRESS    ((uint32_t)&USART_DATA(USART0))
   uint8_t uart0_tx_flag = 0x00;
 uint8_t uart0_wait_tx_flag = 0x00;
+
+extern CommConfig_t config;
 
 // 在usart1.c中添加分段发送相关定义
 #define CAN_STD_DATA_LEN    8    // 标准CAN数据长度
@@ -50,9 +53,9 @@ void Uart0Init(uint32_t u32baud)
 	//gpio_pin_remap_config(GPIO_USART0_REMAP, ENABLE);
     usart_deinit(USART0);    												// ���ڸ�λ
     usart_word_length_set(USART0, USART_WL_8BIT);  	// �ֳ�
-    usart_stop_bit_set(USART0, USART_STB_1BIT);    	// ֹͣλ
-    usart_parity_config(USART0, USART_PM_NONE);
-    usart_baudrate_set(USART0, u32baud);     				// ������
+    usart_stop_bit_set(USART0, USART_STB_1BIT);    	// ֹͣ停止位设置
+    usart_parity_config(USART0, USART_PM_NONE);     //奇偶校验位
+    usart_baudrate_set(USART0, u32baud);     				// 波特率设置
 
     usart_hardware_flow_rts_config(USART0, USART_RTS_DISABLE);
     usart_hardware_flow_cts_config(USART0, USART_CTS_DISABLE);
@@ -267,22 +270,53 @@ void USART0_IRQHandler(void)
         u16RceLen = DF_UART0_REC_BUF_LEN - dma_transfer_number_get(DMA0, DMA_CH4);
 
         // AT指令检测与回复
-        if (u16RceLen == 3 && memcmp(u8Uart0RxBuffer, "+++", 3) == 0) {
+        if (u16RceLen == 13 && memcmp(u8Uart0RxBuffer, "EnterConfig\r\n", 13) == 0) {
+             Uart0DMASendFunction((uint8_t*)"OK+EnterConfig\r\n", 16);
             at_mode_step = 1;
-        } else if (at_mode_step == 1 && u16RceLen == 4 && memcmp(u8Uart0RxBuffer, "AT\r\n", 4) == 0) {
-            Uart0DMASendFunction((uint8_t*)"\r\nAT MODE\r\n", 11);
-            at_mode_step = 0;
-        } else if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0) {
-            Uart0DMASendFunction((uint8_t*)"+OK\r\n", 5);
-            Uart0DMASendFunction((uint8_t*)"AT+UART=115200,8,1,NONE,NFC\r\n", 29);
-        } else if (u16RceLen == 9 && memcmp(u8Uart0RxBuffer, "AT+CAN?\r\n", 9) == 0) {
-            Uart0DMASendFunction((uint8_t*)"+OK\r\n", 5);
-            Uart0DMASendFunction((uint8_t*)"AT+CAN=500,0,NDTF\r\n", 20);
-        } else {
+        } 
+        else if (u16RceLen == 12 && memcmp(u8Uart0RxBuffer, "ExitConfig\r\n", 12) == 0) {
+             Uart0DMASendFunction((uint8_t*)"OK+ExitConfig\r\n", 15);
+             at_mode_step = 0;
+        } 
+        else
+        {
+            ;
+        }
+        // else if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0) {
+        //     Uart0DMASendFunction((uint8_t*)"OK+UART=\r\n", 5);
+        //     Uart0DMASendFunction((uint8_t*)"AT+UART=115200,8,1,NONE,NFC\r\n", 29);
+        // } 
+        if(at_mode_step == 1)
+        {
+            if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0)
+            {
+                char uart_reply[64];
+                snprintf(uart_reply, sizeof(uart_reply), "OK+UART=%d,%d,%s\r\n", 
+                config.baudrate, config.stop_bits, config.parity);
+                Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
+            } 
+            else if (u16RceLen == 9 && memcmp(u8Uart0RxBuffer, "AT+CAN?\r\n", 9) == 0)
+            {
+                char can_reply[64];
+                snprintf(can_reply, sizeof(can_reply), "OK+CAN=%s, %s,%08lX\r\n", 
+                    config.can_baudrate, config.frame_type, config.can_id);
+                Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
+            } 
+
+        }
+        // else if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0)
+        //  {
+        //     char uart_reply[64];
+        //     snprintf(uart_reply, sizeof(uart_reply), "OK+UART=%d,%d,%s\r\n", 
+        //     config.baudrate, config.stop_bits, config.parity);
+        //     Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
+        // } 
+        else {
             at_mode_step = 0;
             // 只有不是AT指令时才走CAN转发
             Uart0_SegmentCanSend(u8Uart0RxBuffer, u16RceLen, &transmit_message);
         }
+
         // 重新配置DMA接收
         dma_memory_address_config(DMA0, DMA_CH4,(uint32_t)u8Uart0RxBuffer);
         dma_transfer_number_config(DMA0,DMA_CH4,sizeof(u8Uart0RxBuffer));
@@ -299,6 +333,8 @@ void USART0_IRQHandler(void)
         usart_interrupt_flag_clear(USART0,USART_INT_FLAG_TC);    										
     }
 }
+
+
 
 
 

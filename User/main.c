@@ -25,6 +25,15 @@ typedef struct {
             .flag = 0x5A,
             .name = "GD32Test"
         };
+
+CommConfig_t config = {
+    .baudrate = 9600,              // 波特率
+    .stop_bits = 2,                  // 停止位
+    .parity = "ODD",                // 校验位
+    .can_baudrate = "1M",            // CAN波特率
+    .frame_type = "EDTF",                //    tx_ff 
+    .can_id = 0x12345678             // tx_sfid  tx_efid
+};
 int main(void)
 {	
 	systick_config();
@@ -51,14 +60,18 @@ int main(void)
 
         my_data_t data_read;
 
-        // 写入结构体
-        flash_write_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t));
-
-        // 读取结构体
-        flash_read_struct(FLASH_STRUCT_ADDR, &data_read, sizeof(my_data_t));
+        
+				if(test==0)
+				{
+					// 写入结构体
+					flash_write_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t));
+					// 读取结构体
+					flash_read_struct(FLASH_STRUCT_ADDR, &data_read, sizeof(my_data_t));
+		
+				}
 
         // 校验
-        if(flash_verify_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t)) == 0)
+     /*   if(flash_verify_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t)) == 0)
          {
             test = 2;// 校验通过
         } 
@@ -66,6 +79,7 @@ int main(void)
         {
             test = 3;// 校验失败
         }
+				*/
          CanRxTxMsgProTask();
          check_voltage_and_control_pb1();
 				 //PB2=gpio_output_bit_get(GPIOB,GPIO_PIN_2);
