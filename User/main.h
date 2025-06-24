@@ -1,9 +1,9 @@
 /******************************************************************************
-    ÎÄ¼þÃû:   main.h
-    °æ±¾ :   v1.0
-    ×÷Õß  :   °²Åµ¿Æ¼¼ 
-    ÐÞ¸ÄÈÕÆÚ£º20290608
-    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
+    ï¿½Ä¼ï¿½ï¿½ï¿½:   main.h
+    ï¿½æ±¾ :   v1.0
+    ï¿½ï¿½ï¿½ï¿½  :   ï¿½ï¿½Åµï¿½Æ¼ï¿½ 
+    ï¿½Þ¸ï¿½ï¿½ï¿½ï¿½Ú£ï¿½20290608
+    ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó£ï¿½https://shop252056293.taobao.com/
 ******************************************************************************/
 #ifndef _main_H_
 #define _main_H_
@@ -26,8 +26,10 @@
 #include "CAN0.h"
 #include "CAN0_Queue.h"
 #include "ADC.h"
+#include "Flash.h"
 #include "CanRxTxTaskPro.h"
 #include "InquireDevMsg.h"
+#include "gd32c10x_fmc.h"
 
 #define DF_TASK1_TIMER      1     //1ms
 #define DF_TASK2_TIMER      5    //10ms
@@ -40,7 +42,7 @@
 
 extern uint8_t u8WaitIntoBootUpgradeFlag;
 
-extern uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM];                //ÈÎÎñÔËÐÐÊ±¼ä¹ÜÀí
+extern uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM];                //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½
 extern uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM];
 
 

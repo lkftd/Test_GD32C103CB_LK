@@ -12,6 +12,19 @@ uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM]={0x01,0x01,0x01,0x01,0x01};
 const uint32_t u32TestTab[18900];
 uint32_t u32GetTest = 0;
 
+ #define FLASH_STRUCT_ADDR  ((uint32_t)0x08015000)
+typedef struct {
+    uint32_t id;
+    uint16_t value;
+    uint8_t  flag;
+    char     name[8];
+} my_data_t;
+ my_data_t data = {
+            .id = 0x12345678,
+            .value = 0xABCD,
+            .flag = 0x5A,
+            .name = "GD32Test"
+        };
 int main(void)
 {	
 	systick_config();
@@ -32,7 +45,28 @@ int main(void)
 					//static uint32_t actual_volt_mv = 0;
           //static uint16_t ADC_PA4_value = 0;
 					//static uint8_t PB2 =0;
-          CanRxTxMsgProTask();
+        static uint8_t test = 0;
+
+
+
+        my_data_t data_read;
+
+        // 写入结构体
+        flash_write_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t));
+
+        // 读取结构体
+        flash_read_struct(FLASH_STRUCT_ADDR, &data_read, sizeof(my_data_t));
+
+        // 校验
+        if(flash_verify_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t)) == 0)
+         {
+            test = 2;// 校验通过
+        } 
+        else 
+        {
+            test = 3;// 校验失败
+        }
+         CanRxTxMsgProTask();
          check_voltage_and_control_pb1();
 				 //PB2=gpio_output_bit_get(GPIOB,GPIO_PIN_2);
 		    //printf("Volt_mv--%d\r\n",actual_volt_mv);
