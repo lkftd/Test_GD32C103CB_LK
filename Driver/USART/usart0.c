@@ -269,9 +269,15 @@ void USART0_IRQHandler(void)
         // AT指令检测与回复
         if (u16RceLen == 3 && memcmp(u8Uart0RxBuffer, "+++", 3) == 0) {
             at_mode_step = 1;
-        } else if (at_mode_step == 1 && u16RceLen == 2 && memcmp(u8Uart0RxBuffer, "AT", 2) == 0) {
-            Uart0DMASendFunction((uint8_t*)"AT MODE\r\n", 9);
+        } else if (at_mode_step == 1 && u16RceLen == 4 && memcmp(u8Uart0RxBuffer, "AT\r\n", 4) == 0) {
+            Uart0DMASendFunction((uint8_t*)"\r\nAT MODE\r\n", 11);
             at_mode_step = 0;
+        } else if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0) {
+            Uart0DMASendFunction((uint8_t*)"+OK\r\n", 5);
+            Uart0DMASendFunction((uint8_t*)"AT+UART=115200,8,1,NONE,NFC\r\n", 29);
+        } else if (u16RceLen == 9 && memcmp(u8Uart0RxBuffer, "AT+CAN?\r\n", 9) == 0) {
+            Uart0DMASendFunction((uint8_t*)"+OK\r\n", 5);
+            Uart0DMASendFunction((uint8_t*)"AT+CAN=500,0,NDTF\r\n", 20);
         } else {
             at_mode_step = 0;
             // 只有不是AT指令时才走CAN转发
