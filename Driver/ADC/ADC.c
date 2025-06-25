@@ -179,7 +179,6 @@ void check_voltage_and_control_pb1(void)
 {
     uint32_t current_time;
 
-    static uint32_t volt_mv;
 
     // 获取当前系统时间
     current_time = get_system_tick();

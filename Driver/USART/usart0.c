@@ -184,6 +184,75 @@ void DMA0_Channel3_IRQHandler(void)
     //u8Uart1SendFinish = 0;
    // u8Uart1SendFinishFlag=1;
 }
+// 配置模式下串口指令处理函数
+static void handle_config_mode_command(const uint8_t *rx_buf, uint16_t rx_len)
+{
+    if (rx_len == 10 && memcmp(rx_buf, "AT+UART?\r\n", 10) == 0)
+    {
+        char uart_reply[64];
+        snprintf(uart_reply, sizeof(uart_reply), "OK+UART=%d,%.1f,%s\r\n", 
+            config.baudrate, config.stop_bits, config.parity);
+        Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
+        return;
+    }
+    // AT+CAN? 查询
+    if (rx_len == 9 && memcmp(rx_buf, "AT+CAN?\r\n", 9) == 0)
+    {
+        char can_reply[64];
+        snprintf(can_reply, sizeof(can_reply), "OK+CAN=%s,%s,%08lX\r\n", 
+            config.can_baudrate, config.frame_type, config.can_id);
+        Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
+        return;
+    }
+    // SetUART= 配置
+    if (rx_len >= 13 && memcmp(rx_buf, "SetUART=", 8) == 0)
+    {
+        const char *param = (const char *)rx_buf + 8;
+        uint32_t baud = 0;
+        float stop = 0.0f;
+        char parity[8] = {0};
+        if (sscanf(param, "%lu,%f,%7[^\r\n]", &baud, &stop, parity) == 3) {
+            config.baudrate = baud;
+						config.stop_bits = stop;
+            //config.stop_bits = (stop == 1.5f) ? 2 : (uint8_t)stop;
+            strncpy(config.parity, parity, sizeof(config.parity) - 1);
+            config.parity[sizeof(config.parity) - 1] = 0;
+            char uart_reply[64];
+            snprintf(uart_reply, sizeof(uart_reply), "OK+SetUART=%lu,%.1f,%s\r\n", 
+                (unsigned long)config.baudrate, stop, config.parity);
+            Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
+        } else {
+            Uart0DMASendFunction((uint8_t*)"ERR+SetUART\r\n", 13);
+        }
+        return;
+    }
+    // SetCAN= 配置
+    if (rx_len >= 14 && memcmp(rx_buf, "SetCAN=", 7) == 0)
+    {
+        const char *param = (const char *)rx_buf + 7;
+        char baud[8] = {0};
+        char frame[8] = {0};
+        uint32_t canid = 0;
+        if (sscanf(param, "%7[^,],%7[^,],%lx", baud, frame, &canid) == 3) {
+            strncpy(config.can_baudrate, baud, sizeof(config.can_baudrate) - 1);
+            config.can_baudrate[sizeof(config.can_baudrate) - 1] = 0;
+            strncpy(config.frame_type, frame, sizeof(config.frame_type) - 1);
+            config.frame_type[sizeof(config.frame_type) - 1] = 0;
+            // 判断帧类型为标准帧时，只保留ID低11位
+            if (strcmp(config.frame_type, "NDTF") == 0) {
+                canid &= 0x7FF;
+            }
+            config.can_id = canid;
+            char can_reply[64];
+            snprintf(can_reply, sizeof(can_reply), "OK+SetCAN=%s,%s,%08lX\r\n",
+                config.can_baudrate, config.frame_type, config.can_id);
+            Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
+        } else {
+            Uart0DMASendFunction((uint8_t*)"ERR+SetCAN\r\n", 13);
+        }
+        return;
+    }
+}
 // 新增：分段发送CAN/CANFD数据函数
 void Uart0_SegmentCanSend(uint8_t *rx_buf, uint16_t rx_len, can_trasnmit_message_struct *transmit_message)
 {
@@ -278,42 +347,19 @@ void USART0_IRQHandler(void)
              Uart0DMASendFunction((uint8_t*)"OK+ExitConfig\r\n", 15);
              at_mode_step = 0;
         } 
+
         else
         {
             ;
         }
-        // else if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0) {
-        //     Uart0DMASendFunction((uint8_t*)"OK+UART=\r\n", 5);
-        //     Uart0DMASendFunction((uint8_t*)"AT+UART=115200,8,1,NONE,NFC\r\n", 29);
-        // } 
-        if(at_mode_step == 1)
-        {
-            if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0)
-            {
-                char uart_reply[64];
-                snprintf(uart_reply, sizeof(uart_reply), "OK+UART=%d,%d,%s\r\n", 
-                config.baudrate, config.stop_bits, config.parity);
-                Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
-            } 
-            else if (u16RceLen == 9 && memcmp(u8Uart0RxBuffer, "AT+CAN?\r\n", 9) == 0)
-            {
-                char can_reply[64];
-                snprintf(can_reply, sizeof(can_reply), "OK+CAN=%s, %s,%08lX\r\n", 
-                    config.can_baudrate, config.frame_type, config.can_id);
-                Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
-            } 
 
+        if(at_mode_step == 1 )
+        {
+            // 配置模式下串口指令处理函数
+            handle_config_mode_command(u8Uart0RxBuffer, u16RceLen);
         }
-        // else if (u16RceLen == 10 && memcmp(u8Uart0RxBuffer, "AT+UART?\r\n", 10) == 0)
-        //  {
-        //     char uart_reply[64];
-        //     snprintf(uart_reply, sizeof(uart_reply), "OK+UART=%d,%d,%s\r\n", 
-        //     config.baudrate, config.stop_bits, config.parity);
-        //     Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
-        // } 
-        else {
-            at_mode_step = 0;
-            // 只有不是AT指令时才走CAN转发
+        else 
+        {
             Uart0_SegmentCanSend(u8Uart0RxBuffer, u16RceLen, &transmit_message);
         }
 
@@ -333,6 +379,7 @@ void USART0_IRQHandler(void)
         usart_interrupt_flag_clear(USART0,USART_INT_FLAG_TC);    										
     }
 }
+
 
 
 

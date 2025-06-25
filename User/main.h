@@ -43,7 +43,7 @@
  typedef struct {
     // 串口参数
     uint32_t baudrate;      // 波特率，如115200
-    uint8_t stop_bits;      // 停止位，1或2
+    float stop_bits;      // 停止位，1或2
     char parity[8];         // 校验位，如"None"、"Odd"、"Even"
     // CAN参数
     char can_baudrate[8];   // CAN波特率，如"1M"
