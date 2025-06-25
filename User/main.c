@@ -6,13 +6,15 @@
     淘宝店连接：https://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
+#include "usart0.h"
+#define FLASH_STRUCT_ADDR  ((uint32_t)0x08016000)
+
 uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM]={DF_TASK1_TIMER,DF_TASK2_TIMER,DF_TASK3_TIMER,DF_TASK4_TIMER,DF_TASK5_TIMER,DF_TASK6_TIMER};	 //分时处理定时  分成5个任务 5ms 10ms 25ms 50ms 100ms执行一次的时间
 uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM]={0x01,0x01,0x01,0x01,0x01}; 
 
 const uint32_t u32TestTab[18900];
 uint32_t u32GetTest = 0;
 
- #define FLASH_STRUCT_ADDR  ((uint32_t)0x08015000)
 typedef struct {
     uint32_t id;
     uint16_t value;
@@ -27,24 +29,30 @@ typedef struct {
         };
 
 CommConfig_t config = {
-    .baudrate = 9600,              // 波特率
-    .stop_bits = 2,                  // 停止位
-    .parity = "ODD",                // 校验位
+    .baudrate = 115200,              // 波特率
+    .stop_bits = 1,                  // 停止位
+    .parity = "None",                // 校验位
     .can_baudrate = "1M",            // CAN波特率
     .frame_type = "EDTF",                //    tx_ff 
     .can_id = 0x12345678             // tx_sfid  tx_efid
 };
 int main(void)
 {	
+	//启动时从FLASH读取配置
+	CommConfig_t flash_config;
+	flash_read_struct(FLASH_STRUCT_ADDR, &flash_config, sizeof(CommConfig_t));
+	// 以FLASH内容为主，赋值到全局config
+	config = flash_config; // 如需区分串口/CAN可分别用
+
 	systick_config();
 	//Exterl_Dev_GPIO_Config();
-	Uart0Init(DF_UART0_BAUD_RARE); 
+	Uart0Init(config.baudrate, &config); 
 	//Uart2Init(DF_UART2_BAUD_RARE); //ÕýÊ½°å µ÷ÊÔ´®¿Ú 
 	Uart1Init(DF_UART1_BAUD_RARE);//ÕýÊ½°å 485Í¨Ñ¶  
 	Can0RecvQueueInit(&StCan0RxQueueMsg);
     Can0SendQueueInit(&StCan0TxQueueMsg);
 	can0_gpio_config();
-	can0_config();	
+	can0_config(&config);	
 	adc_config();
 	KeyInit();
 	TIM3_Init(10,12000);									//定时器3初始化 分频数12000 计数10  定时1ms
@@ -54,32 +62,25 @@ int main(void)
 					//static uint32_t actual_volt_mv = 0;
           //static uint16_t ADC_PA4_value = 0;
 					//static uint8_t PB2 =0;
-        static uint8_t test = 0;
+        // static uint8_t test = 0;
+        // if(test==0)
+        // {
+        //     // 写入结构体
+        //     flash_write_struct(FLASH_STRUCT_ADDR, &config, sizeof(CommConfig_t));
+        //     // 读取结构体
+        //     flash_read_struct(FLASH_STRUCT_ADDR, &config, sizeof(CommConfig_t));
 
-
-
-        my_data_t data_read;
-
-        
-				if(test==0)
-				{
-					// 写入结构体
-					flash_write_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t));
-					// 读取结构体
-					flash_read_struct(FLASH_STRUCT_ADDR, &data_read, sizeof(my_data_t));
-		
-				}
-
-        // 校验
-     /*   if(flash_verify_struct(FLASH_STRUCT_ADDR, &data, sizeof(my_data_t)) == 0)
-         {
-            test = 2;// 校验通过
-        } 
-        else 
-        {
-            test = 3;// 校验失败
-        }
-				*/
+        // }
+       
+        // if(flash_verify_struct(FLASH_STRUCT_ADDR, &config, sizeof(CommConfig_t)) == 0)
+        //  {
+        //     test = 2;// 校验通过
+        // } 
+        // else 
+        // {
+        //     test = 3;// 校验失败
+        // }
+				
          CanRxTxMsgProTask();
          check_voltage_and_control_pb1();
 				 //PB2=gpio_output_bit_get(GPIOB,GPIO_PIN_2);

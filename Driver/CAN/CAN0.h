@@ -104,7 +104,7 @@ typedef union
 }MCUINtCANIDMsg;
 
 extern void can0_gpio_config(void);
-extern void can0_config(void);
+extern void can0_config(const CommConfig_t* cfg);
 extern void can0_set_fd_flag(uint8_t flag);
 extern uint8_t can0_get_fd_flag(void);
 #endif

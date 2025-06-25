@@ -15,8 +15,8 @@ void Uart0DmaTxInit(void);
 //uint8_t u8Uart1SendFinish = 0;
 //uint8_t u8Uart1SendFinishFlag=0;
 uint8_t u8Uart0SendOverTimeCount=0;          //���ͳ�ʱ��ʱ
-#define USART0_DATA_ADDRESS    ((uint32_t)&USART_DATA(USART0))
-  uint8_t uart0_tx_flag = 0x00;
+
+uint8_t uart0_tx_flag = 0x00;
 uint8_t uart0_wait_tx_flag = 0x00;
 
 extern CommConfig_t config;
@@ -34,6 +34,8 @@ extern CommConfig_t config;
 #define SEGMENT_TYPE_LAST   0x02  // 最后一段
 #define SEGMENT_TYPE_SINGLE 0x03  // 单独报文
 
+#define USART0_DATA_ADDRESS    ((uint32_t)&USART_DATA(USART0))
+#define FLASH_STRUCT_ADDR  ((uint32_t)0x08016000)
 //-----------------------------------------------------------
 //Description    : Uart2ʼ������
 //Input          : None
@@ -41,7 +43,7 @@ extern CommConfig_t config;
 //Author         : C7 20190612
 //Note(s)        : None
 //-----------------------------------------------------------
-void Uart0Init(uint32_t u32baud)
+void Uart0Init(uint32_t baud,const CommConfig_t* cfg)
 {
     rcu_periph_clock_enable(RCU_GPIOA);    // ʹ��GPIOʱ��
 	rcu_periph_clock_enable(RCU_GPIOB); 
@@ -53,9 +55,39 @@ void Uart0Init(uint32_t u32baud)
 	//gpio_pin_remap_config(GPIO_USART0_REMAP, ENABLE);
     usart_deinit(USART0);    												// ���ڸ�λ
     usart_word_length_set(USART0, USART_WL_8BIT);  	// �ֳ�
-    usart_stop_bit_set(USART0, USART_STB_1BIT);    	// ֹͣ停止位设置
-    usart_parity_config(USART0, USART_PM_NONE);     //奇偶校验位
-    usart_baudrate_set(USART0, u32baud);     				// 波特率设置
+    //usart_stop_bit_set(USART0, USART_STB_1BIT);    	// ֹͣ停止位设置
+    //usart_parity_config(USART0, USART_PM_NONE);     //奇偶校验位
+    //usart_baudrate_set(USART0, u32baud);     				// 波特率设置
+
+
+    // 停止位
+    if (cfg->stop_bits == 1.0f) {
+        usart_stop_bit_set(USART0, USART_STB_1BIT);
+    } else if (cfg->stop_bits == 2.0f) {
+        usart_stop_bit_set(USART0, USART_STB_2BIT);
+    } else if (cfg->stop_bits == 1.5f) {
+        usart_stop_bit_set(USART0, USART_STB_1_5BIT);
+    } else {
+        usart_stop_bit_set(USART0, USART_STB_1BIT); // 默认
+    }
+
+    // 校验位
+    if (strcmp(cfg->parity, "None") == 0 ) 
+    {
+        usart_parity_config(USART0, USART_PM_NONE);
+    } else if (strcmp(cfg->parity, "Odd") == 0 ) 
+    {
+        usart_parity_config(USART0, USART_PM_ODD);
+    } else if (strcmp(cfg->parity, "Even") == 0 ) 
+    {
+        usart_parity_config(USART0, USART_PM_EVEN);
+    } else {
+        usart_parity_config(USART0, USART_PM_NONE);
+    }
+    if ((cfg->baudrate == 9600)||(cfg->baudrate == 19200)||(cfg->baudrate == 38400)||
+    (cfg->baudrate == 57600)||(cfg->baudrate == 115200)) {
+    usart_baudrate_set(USART0, cfg->baudrate);
+    }else{usart_baudrate_set(USART0, 115200);}
 
     usart_hardware_flow_rts_config(USART0, USART_RTS_DISABLE);
     usart_hardware_flow_cts_config(USART0, USART_CTS_DISABLE);
@@ -187,6 +219,7 @@ void DMA0_Channel3_IRQHandler(void)
 // 配置模式下串口指令处理函数
 static void handle_config_mode_command(const uint8_t *rx_buf, uint16_t rx_len)
 {
+    //
     if (rx_len == 10 && memcmp(rx_buf, "AT+UART?\r\n", 10) == 0)
     {
         char uart_reply[64];
@@ -213,18 +246,18 @@ static void handle_config_mode_command(const uint8_t *rx_buf, uint16_t rx_len)
         char parity[8] = {0};
         if (sscanf(param, "%lu,%f,%7[^\r\n]", &baud, &stop, parity) == 3) {
             config.baudrate = baud;
-						config.stop_bits = stop;
-            //config.stop_bits = (stop == 1.5f) ? 2 : (uint8_t)stop;
+            config.stop_bits = stop;
             strncpy(config.parity, parity, sizeof(config.parity) - 1);
             config.parity[sizeof(config.parity) - 1] = 0;
             char uart_reply[64];
             snprintf(uart_reply, sizeof(uart_reply), "OK+SetUART=%lu,%.1f,%s\r\n", 
-                (unsigned long)config.baudrate, stop, config.parity);
-            Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
+            (unsigned long)config.baudrate, stop, config.parity);
+             Uart0DMASendFunction((uint8_t*)uart_reply, strlen(uart_reply));
+
         } else {
             Uart0DMASendFunction((uint8_t*)"ERR+SetUART\r\n", 13);
         }
-        return;
+        //return;
     }
     // SetCAN= 配置
     if (rx_len >= 14 && memcmp(rx_buf, "SetCAN=", 7) == 0)
@@ -238,19 +271,31 @@ static void handle_config_mode_command(const uint8_t *rx_buf, uint16_t rx_len)
             config.can_baudrate[sizeof(config.can_baudrate) - 1] = 0;
             strncpy(config.frame_type, frame, sizeof(config.frame_type) - 1);
             config.frame_type[sizeof(config.frame_type) - 1] = 0;
-            // 判断帧类型为标准帧时，只保留ID低11位
             if (strcmp(config.frame_type, "NDTF") == 0) {
                 canid &= 0x7FF;
             }
             config.can_id = canid;
-            char can_reply[64];
-            snprintf(can_reply, sizeof(can_reply), "OK+SetCAN=%s,%s,%08lX\r\n",
-                config.can_baudrate, config.frame_type, config.can_id);
-            Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
+            // 写入FLASH并校验
+            if (flash_write_struct(FLASH_STRUCT_ADDR, &config, sizeof(config)) == 0 &&
+                flash_verify_struct(FLASH_STRUCT_ADDR, &config, sizeof(config)) == 0) {
+                char can_reply[64];
+                snprintf(can_reply, sizeof(can_reply), "OK+SetCAN=%s,%s,%08lX\r\n",
+                    config.can_baudrate, config.frame_type, config.can_id);
+                Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
+            } else {
+                Uart0DMASendFunction((uint8_t*)"ERR+SetCAN\r\n", 13);
+            }
         } else {
             Uart0DMASendFunction((uint8_t*)"ERR+SetCAN\r\n", 13);
         }
         return;
+    }
+    // 重启设备
+    if (rx_len == 8 && memcmp(rx_buf, "REBOOT\r\n", 8) == 0)
+    {
+            Uart0DMASendFunction((uint8_t*)"OK+REBOOT\r\n", 11); // 可选：先回复
+            delay_1ms(50); // 可选：延时确保数据发出
+            NVIC_SystemReset();     
     }
 }
 // 新增：分段发送CAN/CANFD数据函数
@@ -279,13 +324,22 @@ void Uart0_SegmentCanSend(uint8_t *rx_buf, uint16_t rx_len, can_trasnmit_message
     for(i = 0; i < rx_len; i += (max_data_len - 1))
     {
         uint8_t current_len = ((rx_len - i) >= (max_data_len - 1)) ? (max_data_len - 1) : (rx_len - i);
-        transmit_message->tx_ff = CAN_FF_STANDARD;
+        // 根据config.frame_type设置帧类型
+        if (strcmp(config.frame_type, "NDTF") == 0) {
+            transmit_message->tx_ff = CAN_FF_STANDARD;
+            transmit_message->tx_sfid = config.can_id & 0x7FF; // 标准帧ID 11位
+        }  else if (strcmp(config.frame_type, "EDTF") == 0) {
+            transmit_message->tx_ff = CAN_FF_EXTENDED;
+            transmit_message->tx_efid = config.can_id & 0x1FFFFFFF; // 标准帧ID 11位
+        } else  {
+            transmit_message->tx_ff = CAN_FF_EXTENDED;
+            transmit_message->tx_efid = config.can_id & 0x1FFFFFFF; // 扩展帧ID 29位
+        }
         transmit_message->tx_ft = CAN_FT_DATA;
         transmit_message->tx_dlen = current_len + 1;
         transmit_message->fd_flag = can0_get_fd_flag();
         transmit_message->fd_brs = transmit_message->fd_flag;
         transmit_message->fd_esi = 0;
-        transmit_message->tx_sfid = 0x123456;
         if(total_frames == 1)
         {
             segment_type = SEGMENT_TYPE_SINGLE;

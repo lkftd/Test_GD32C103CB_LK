@@ -16,7 +16,7 @@ void can0_set_fd_flag(uint8_t flag)
 {
     fd_flag = flag;
     // 重新配置CAN
-    can0_config();
+    //can0_config();
 }
 
 // 获取fd_flag
@@ -43,7 +43,7 @@ void can0_gpio_config(void)
     \param[out] none
     \retval     none
 */
-void can0_config(void)
+void can0_config(const CommConfig_t* cfg)
 {
     can_parameter_struct can_parameter;
     can_struct_para_init(CAN_INIT_STRUCT, &can_parameter);
@@ -62,14 +62,25 @@ void can0_config(void)
     can_parameter.resync_jump_width = CAN_BT_SJW_1TQ;
     can_parameter.time_segment_1 = CAN_BT_BS1_7TQ;
     can_parameter.time_segment_2 = CAN_BT_BS2_2TQ;
-    can_parameter.prescaler = 6;
+    //can_parameter.prescaler = 6;  //波特率设置   6 12 24 48
+    if (strcmp(cfg->can_baudrate, "1M") == 0) {
+        can_parameter.prescaler = 6;
+    } else if (strcmp(cfg->can_baudrate, "500K") == 0) {
+        can_parameter.prescaler = 12;
+    } else if (strcmp(cfg->can_baudrate, "250K") == 0) {
+        can_parameter.prescaler = 24;
+    } else if (strcmp(cfg->can_baudrate, "125K") == 0) {
+        can_parameter.prescaler = 48;
+    } else {
+        can_parameter.prescaler = 6; // 默认1M
+    }
     /* initialize CAN */
     can_init(CAN0, &can_parameter);
 
 
-      if(fd_flag == 1)
-			{		
-				can_fdframe_struct can_fd_parameter;
+    if(fd_flag == 1)
+	{		
+		can_fdframe_struct can_fd_parameter;
         can_fd_tdc_struct can_fd_tdc_parameter;
         can_struct_para_init(CAN_FD_FRAME_STRUCT, &can_fd_parameter);
         can_fd_parameter.fd_frame = ENABLE;
