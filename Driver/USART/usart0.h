@@ -19,6 +19,7 @@
     char can_baudrate[8];   // CAN波特率，如"1M"
     char frame_type[8];     // 帧类型，如"标准帧"、"扩展帧"
     uint32_t can_id;        // 帧ID
+    uint32_t filter_id;  //CAM的滤波ID
 } CommConfig_t; 
 //void Uart0Init(uint32_t baud);
 void Uart0Init(uint32_t baud, const CommConfig_t* cfg);

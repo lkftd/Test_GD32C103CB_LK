@@ -65,8 +65,6 @@ void Uart0Init(uint32_t baud,const CommConfig_t* cfg)
         usart_stop_bit_set(USART0, USART_STB_1BIT);
     } else if (cfg->stop_bits == 2.0f) {
         usart_stop_bit_set(USART0, USART_STB_2BIT);
-    } else if (cfg->stop_bits == 1.5f) {
-        usart_stop_bit_set(USART0, USART_STB_1_5BIT);
     } else {
         usart_stop_bit_set(USART0, USART_STB_1BIT); // 默认
     }
@@ -232,8 +230,8 @@ static void handle_config_mode_command(const uint8_t *rx_buf, uint16_t rx_len)
     if (rx_len == 9 && memcmp(rx_buf, "AT+CAN?\r\n", 9) == 0)
     {
         char can_reply[64];
-        snprintf(can_reply, sizeof(can_reply), "OK+CAN=%s,%s,%08lX\r\n", 
-            config.can_baudrate, config.frame_type, config.can_id);
+        snprintf(can_reply, sizeof(can_reply), "OK+CAN=%s,%s,%08lX,%08lX\r\n", 
+            config.can_baudrate, config.frame_type, config.can_id, config.filter_id);
         Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
         return;
     }
@@ -266,7 +264,9 @@ static void handle_config_mode_command(const uint8_t *rx_buf, uint16_t rx_len)
         char baud[8] = {0};
         char frame[8] = {0};
         uint32_t canid = 0;
-        if (sscanf(param, "%7[^,],%7[^,],%lx", baud, frame, &canid) == 3) {
+        uint32_t filterid = 0;
+        int parsed = sscanf(param, "%7[^,],%7[^,],%lx,%lx", baud, frame, &canid, &filterid);
+        if (parsed == 4) {
             strncpy(config.can_baudrate, baud, sizeof(config.can_baudrate) - 1);
             config.can_baudrate[sizeof(config.can_baudrate) - 1] = 0;
             strncpy(config.frame_type, frame, sizeof(config.frame_type) - 1);
@@ -275,12 +275,14 @@ static void handle_config_mode_command(const uint8_t *rx_buf, uint16_t rx_len)
                 canid &= 0x7FF;
             }
             config.can_id = canid;
+            config.filter_id = filterid;
+            
             // 写入FLASH并校验
             if (flash_write_struct(FLASH_STRUCT_ADDR, &config, sizeof(config)) == 0 &&
                 flash_verify_struct(FLASH_STRUCT_ADDR, &config, sizeof(config)) == 0) {
                 char can_reply[64];
-                snprintf(can_reply, sizeof(can_reply), "OK+SetCAN=%s,%s,%08lX\r\n",
-                    config.can_baudrate, config.frame_type, config.can_id);
+                snprintf(can_reply, sizeof(can_reply), "OK+SetCAN=%s,%s,%08lX,%08lX\r\n",
+                    config.can_baudrate, config.frame_type, config.can_id, config.filter_id);
                 Uart0DMASendFunction((uint8_t*)can_reply, strlen(can_reply));
             } else {
                 Uart0DMASendFunction((uint8_t*)"ERR+SetCAN\r\n", 13);
@@ -330,7 +332,7 @@ void Uart0_SegmentCanSend(uint8_t *rx_buf, uint16_t rx_len, can_trasnmit_message
             transmit_message->tx_sfid = config.can_id & 0x7FF; // 标准帧ID 11位
         }  else if (strcmp(config.frame_type, "EDTF") == 0) {
             transmit_message->tx_ff = CAN_FF_EXTENDED;
-            transmit_message->tx_efid = config.can_id & 0x1FFFFFFF; // 标准帧ID 11位
+            transmit_message->tx_sfid = config.can_id & 0x1FFFFFFF; // 标准帧ID 11位
         } else  {
             transmit_message->tx_ff = CAN_FF_EXTENDED;
             transmit_message->tx_efid = config.can_id & 0x1FFFFFFF; // 扩展帧ID 29位

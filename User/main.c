@@ -34,7 +34,8 @@ CommConfig_t config = {
     .parity = "None",                // 校验位
     .can_baudrate = "1M",            // CAN波特率
     .frame_type = "EDTF",                //    tx_ff 
-    .can_id = 0x12345678             // tx_sfid  tx_efid
+    .can_id = 0x11111111,             // tx_sfid  tx_efid
+    .filter_id = 0x22222222    
 };
 int main(void)
 {	
