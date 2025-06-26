@@ -15,19 +15,6 @@ uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM]={0x01,0x01,0x01,0x01,0x01};
 const uint32_t u32TestTab[18900];
 uint32_t u32GetTest = 0;
 
-typedef struct {
-    uint32_t id;
-    uint16_t value;
-    uint8_t  flag;
-    char     name[8];
-} my_data_t;
- my_data_t data = {
-            .id = 0x12345678,
-            .value = 0xABCD,
-            .flag = 0x5A,
-            .name = "GD32Test"
-        };
-
 CommConfig_t config = {
     .baudrate = 115200,              // 波特率
     .stop_bits = 1,                  // 停止位
@@ -51,7 +38,7 @@ int main(void)
 	//Uart2Init(DF_UART2_BAUD_RARE); //ÕýÊ½°å µ÷ÊÔ´®¿Ú 
 	Uart1Init(DF_UART1_BAUD_RARE);//ÕýÊ½°å 485Í¨Ñ¶  
 	Can0RecvQueueInit(&StCan0RxQueueMsg);
-    Can0SendQueueInit(&StCan0TxQueueMsg);
+  Can0SendQueueInit(&StCan0TxQueueMsg);
 	can0_gpio_config();
 	can0_config(&config);	
 	adc_config();
