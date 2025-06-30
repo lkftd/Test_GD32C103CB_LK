@@ -26,6 +26,8 @@ CommConfig_t config = {
 };
 int main(void)
 {	
+	// 初始化RTT
+  SEGGER_RTT_Init();
 	//启动时从FLASH读取配置
 	CommConfig_t flash_config;
 	flash_read_struct(FLASH_STRUCT_ADDR, &flash_config, sizeof(CommConfig_t));

@@ -30,6 +30,7 @@
 #include "CanRxTxTaskPro.h"
 #include "InquireDevMsg.h"
 #include "gd32c10x_fmc.h"
+#include "SEGGER_RTT.h"
 
 #define DF_TASK1_TIMER      1     //1ms
 #define DF_TASK2_TIMER      5    //10ms

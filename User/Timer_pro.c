@@ -104,7 +104,15 @@ void Timer50msProFunction(void)
 //-----------------------------------------------------------
 void Timer100msProFunction(void)
 {
-    									
+    // 设置虚拟端口0，并输出日志，如果不设置，默认都会用Terminal 0
+      SEGGER_RTT_SetTerminal(0);
+      SEGGER_RTT_printf(0, "Hello, SEGGER RTT Terminal 0!\r\n");
+			// 设置虚拟端口1，并输出日志
+      SEGGER_RTT_SetTerminal(1);
+      SEGGER_RTT_printf(0, "Hello, SEGGER RTT Terminal 1!\r\n");
+    	// 设置虚拟端口2，并输出日志
+      SEGGER_RTT_SetTerminal(2);
+      SEGGER_RTT_printf(0, "Hello, SEGGER RTT Terminal 2!\r\n");									
 }
 
 
