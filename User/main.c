@@ -24,6 +24,10 @@ CommConfig_t config = {
     .can_id = 0x11111111,             // tx_sfid  tx_efid
     .filter_id = 0x22222222    
 };
+
+int g_var1 = 0;
+int g_var2 = 0;
+
 int main(void)
 {	
 	// 初始化RTT
@@ -110,7 +114,12 @@ int main(void)
         }
         if(u8Gu8TaskDelayRunTab[5])   							        //100ms
         {   
-            Timer100msProFunction();		
+            Timer100msProFunction();
+
+            // 周期性变化
+            g_var1++;
+            g_var2 = (g_var2 + 2) % 100; // 举例，g_var2每100ms加2，循环到100
+
             u8Gu8TaskDelayRunTab[5] = 0x00;
             u8Gu8TaskDelayTimeTab[5] = DF_TASK6_TIMER;                  //运行完一次，重新计时       100*1ms=100ms 	   
         }
