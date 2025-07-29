@@ -52,8 +52,8 @@ void can0_config(const CommConfig_t* cfg)
 
     /* initialize CAN parameters */
     can_parameter.time_triggered = DISABLE;
-    can_parameter.auto_bus_off_recovery = DISABLE;
-    can_parameter.auto_wake_up = DISABLE;
+    can_parameter.auto_bus_off_recovery = ENABLE;
+    can_parameter.auto_wake_up = ENABLE;
     can_parameter.auto_retrans = ENABLE;
     can_parameter.rec_fifo_overwrite = ENABLE;
     can_parameter.trans_fifo_order = ENABLE;
@@ -115,8 +115,8 @@ void can0_config(const CommConfig_t* cfg)
     } else {
         // 扩展帧
         filter_id = cfg->filter_id & 0x1FFFFFFF;
-        filter_mask = 0x1FFFFFFF;
-        can_filter_mask_mode_init(filter_id, filter_mask, CAN_EXTENDED_FIFO0, 0);
+        filter_mask = 0x0;
+        can_filter_mask_mode_init(filter_id, filter_mask, CAN_STANDARD_FIFO0, 0);
     }
     /* configure CAN0 NVIC */
     nvic_irq_enable(CAN0_RX0_IRQn, 0, 0);

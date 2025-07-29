@@ -349,7 +349,7 @@ void Uart0_SegmentCanSend(uint8_t *rx_buf, uint16_t rx_len, can_trasnmit_message
         }
         else
         {
-            if(i == 0)
+            if(i == 1)
             {
                 segment_type = SEGMENT_TYPE_FIRST;
             }

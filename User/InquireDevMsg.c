@@ -1,13 +1,13 @@
 /******************************************************************************
-    ÎÄ¼þÃû:   InquireDevMsg.c
-    °æ±¾ :   v1.0
-    ×÷Õß  :   °²Åµ¿Æ¼¼ 
-    ÐÞ¸ÄÈÕÆÚ£º20290608
-    ÌÔ±¦µêÁ¬½Ó£ºhttps://shop252056293.taobao.com/
+    ï¿½Ä¼ï¿½ï¿½ï¿½:   InquireDevMsg.c
+    ï¿½æ±¾ :   v1.0
+    ï¿½ï¿½ï¿½ï¿½  :   ï¿½ï¿½Åµï¿½Æ¼ï¿½ 
+    ï¿½Þ¸ï¿½ï¿½ï¿½ï¿½Ú£ï¿½20290608
+    ï¿½Ô±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó£ï¿½https://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
 
-_uStDevMsg StMasterDevMsg;                          //¶¨ÒåÖ÷»úÐÅÏ¢
+_uStDevMsg StMasterDevMsg;                          //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
 
 /*****************************************************************
 //Description    : 
@@ -21,12 +21,12 @@ void CanTestMsg(void)
 	uint8_t u8TestTab[64] = {0,1,2,3,4,5,6,7};
       can_trasnmit_message_struct transmit_message;
 
-	transmit_message.tx_efid = 12345;											//ÍØÕ¹IDÊ¶·û
-	transmit_message.tx_ff= CAN_FF_EXTENDED;											//ÍØÕ¹IDÀàÐÍ
-	transmit_message.tx_ft = CAN_FT_DATA;												//Êý¾ÝÖ¡
-	transmit_message.tx_dlen = FDCAN_DLC_BYTES_8;                      				 //Êý¾Ý³¤¶È
+	transmit_message.tx_efid = 12345;											//ï¿½ï¿½Õ¹IDÊ¶ï¿½ï¿½
+	transmit_message.tx_ff= CAN_FF_STANDARD;											//ï¿½ï¿½Õ¹IDï¿½ï¿½ï¿½ï¿½
+	transmit_message.tx_ft = CAN_FT_DATA;												//ï¿½ï¿½ï¿½ï¿½Ö¡
+	transmit_message.tx_dlen = FDCAN_DLC_BYTES_8;                      				 //ï¿½ï¿½ï¿½Ý³ï¿½ï¿½ï¿½
     transmit_message.fd_esi = 0;            
-    transmit_message.fd_brs = 0;                  										//¿ªÆôËÙÂÊÇÐ»»
+    transmit_message.fd_brs = 0;                  										//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð»ï¿½
     transmit_message.fd_flag= 0;                   										//CANFDÄ£Ê½
     memcpy(transmit_message.tx_data,u8TestTab,10);
 	Can0TxInsQueue(transmit_message);
