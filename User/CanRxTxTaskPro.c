@@ -65,7 +65,7 @@ void ProcessCanData(can_receive_message_struct *can_msg)
 		if(segment_flag && (segment_count != u8ExpectSegmentCount))
 		{
 				// 分段计数不连续，重置接收
-				u16ReceiveIndex = 0;
+				u16ReceiveIndex = 1;
 				u8LastSegmentCount = 0;
 				u8ExpectSegmentCount = 1;
 				return;
@@ -97,7 +97,7 @@ void ProcessCanData(can_receive_message_struct *can_msg)
         Uart0DMASendFunction(u8ReceiveBuffer, u16ReceiveIndex);
         
         // 重置接收状态
-        u16ReceiveIndex = 0;
+        u16ReceiveIndex = 1;
         u8LastSegmentCount = 0;
         u8ExpectSegmentCount = 1;
     }
