@@ -329,13 +329,13 @@ void Uart0_SegmentCanSend(uint8_t *rx_buf, uint16_t rx_len, can_trasnmit_message
         // 根据config.frame_type设置帧类型
         if (strcmp(config.frame_type, "NDTF") == 0) {
             transmit_message->tx_ff = CAN_FF_STANDARD;
-            transmit_message->tx_sfid = rx_buf[0] & 0x7FF; // 标准帧ID 11位
+            transmit_message->tx_sfid = rx_buf[0] & 0xFF; // 标准帧ID 11位
         }  else if (strcmp(config.frame_type, "EDTF") == 0) {
-            transmit_message->tx_ff = CAN_FF_EXTENDED;
-            transmit_message->tx_efid = rx_buf[0]  & 0x1FFFFFFF; // 标准帧ID 11位
+            transmit_message->tx_ff = CAN_FF_STANDARD ;
+            transmit_message->tx_sfid = rx_buf[0]  & 0xFF; // 标准帧ID 11位
         } else  {
-            transmit_message->tx_ff = CAN_FF_EXTENDED;
-            transmit_message->tx_efid = config.can_id & 0x1FFFFFFF; // 扩展帧ID 29位
+            transmit_message->tx_ff = CAN_FF_STANDARD;
+            transmit_message->tx_sfid = rx_buf[0] & 0xFF; // 扩展帧ID 29位
         }
         transmit_message->tx_ft = CAN_FT_DATA;
         transmit_message->tx_dlen = current_len + 1;
