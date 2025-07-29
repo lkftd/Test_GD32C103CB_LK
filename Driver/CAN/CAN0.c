@@ -109,13 +109,15 @@ void can0_config(const CommConfig_t* cfg)
     uint32_t filter_id = 0, filter_mask = 0;
     if (strcmp(cfg->frame_type, "NDTF") == 0) {
         // 标准帧
-        filter_id = cfg->filter_id & 0x7FF;
+        //filter_id = cfg->filter_id & 0xFF;
+			  filter_id =  0X12;
         filter_mask = 0x7F1;//CAN的滤波码  mask为1的bit： 该bit必须与接收ID完全相等，才会通过滤波
         can_filter_mask_mode_init(filter_id, filter_mask, CAN_STANDARD_FIFO0, 0);
     } else {
         // 扩展帧
-        filter_id = cfg->filter_id & 0x1FFFFFFF;
-        filter_mask = 0x0;
+        //filter_id = cfg->filter_id & 0xFF;
+			  filter_id =  0X12;
+        filter_mask = 0x7F1;
         can_filter_mask_mode_init(filter_id, filter_mask, CAN_STANDARD_FIFO0, 0);
     }
     /* configure CAN0 NVIC */
