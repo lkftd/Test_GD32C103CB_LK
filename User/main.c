@@ -20,8 +20,8 @@ CommConfig_t config = {
     .stop_bits = 1,                  // 停止位
     .parity = "None",                // 校验位
     .can_baudrate = "1M",            // CAN波特率
-    .frame_type = "EDTF",                //    tx_ff 
-    .can_id = 0x11111111,             // tx_sfid  tx_efid
+    .frame_type = "NDTF",                //    tx_ff 
+    .can_id = 0x12,             // tx_sfid  tx_efid
     .filter_id = 0x22222222    
 };
 
@@ -44,7 +44,7 @@ int main(void)
 	//Uart2Init(DF_UART2_BAUD_RARE); //ÕýÊ½°å µ÷ÊÔ´®¿Ú 
 	Uart1Init(DF_UART1_BAUD_RARE);//ÕýÊ½°å 485Í¨Ñ¶  
 	Can0RecvQueueInit(&StCan0RxQueueMsg);
-  Can0SendQueueInit(&StCan0TxQueueMsg);
+    Can0SendQueueInit(&StCan0TxQueueMsg);
 	can0_gpio_config();
 	can0_config(&config);	
 	adc_config();
