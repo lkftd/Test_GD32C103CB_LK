@@ -24,7 +24,7 @@ uint8_t u8CanTxTimerFlag = 0;
 // 定义接收缓冲区
 #define MAX_RECEIVE_LEN     256   // 最大接收长度
 static uint8_t u8ReceiveBuffer[MAX_RECEIVE_LEN];  // 接收缓冲区
-static uint16_t u16ReceiveIndex = 0;              // 接收索引
+static uint16_t u16ReceiveIndex = 1;              // 接收索引
 static uint8_t u8LastSegmentCount = 0;            // 上一段的分段计数
 static uint8_t u8ExpectSegmentCount = 1;          // 期望的分段计数
 
@@ -71,7 +71,7 @@ void ProcessCanData(can_receive_message_struct *can_msg)
 				return;
 		}
 
-    
+        u8ReceiveBuffer[0] = can_msg->rx_sfid & 0xFF;
     // 复制有效数据到接收缓冲区
     if(u16ReceiveIndex + data_len <= MAX_RECEIVE_LEN)
     {

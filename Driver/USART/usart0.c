@@ -323,7 +323,7 @@ void Uart0_SegmentCanSend(uint8_t *rx_buf, uint16_t rx_len, can_trasnmit_message
     // 计算需要发送的帧数
     uint16_t total_frames = (rx_len + max_data_len - 2) / (max_data_len - 1);
     // 分段发送数据
-    for(i = 0; i < rx_len; i += (max_data_len - 1))
+    for(i = 1; i < rx_len; i += (max_data_len - 1))
     {
         uint8_t current_len = ((rx_len - i) >= (max_data_len - 1)) ? (max_data_len - 1) : (rx_len - i);
         // 根据config.frame_type设置帧类型
