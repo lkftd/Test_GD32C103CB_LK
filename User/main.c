@@ -49,6 +49,11 @@ int main(void)
 	can0_config(&config);	
 	adc_config();
 	KeyInit();
+	
+	// PB3运行指示灯初始化
+	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_3);
+	gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 初始状态为熄灭
+	
 	TIM3_Init(10,12000);									//定时器3初始化 分频数12000 计数10  定时1ms
 	
 	while(1)
