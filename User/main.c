@@ -62,7 +62,7 @@ int main(void)
 	gpio_init(GPIOA, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_8);
 	gpio_bit_reset(GPIOA, GPIO_PIN_8);  // 初始状态为接收模式
 	
-	TIM3_Init(10,12000);									//定时器3初始化 分频数12000 计数10  定时1ms
+	TIM3_Init(10,10000);									//定时器3初始化 分频数10000 计数10  定时1ms (100MHz系统时钟)
 	
 	while(1)
 	{
