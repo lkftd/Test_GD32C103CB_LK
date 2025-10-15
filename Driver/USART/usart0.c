@@ -51,7 +51,7 @@ void Uart0Init(uint32_t baud,const CommConfig_t* cfg)
 	rcu_periph_clock_enable(RCU_AF);
     gpio_init(GPIOA, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_9);  			// �������ų�ʼ�� TX
     gpio_init(GPIOA, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, GPIO_PIN_10);  	// �������ų�ʼ��  RX
-	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_2);
+	gpio_init(GPIOA, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_8);
 	//gpio_pin_remap_config(GPIO_USART0_REMAP, ENABLE);
     usart_deinit(USART0);    												// ���ڸ�λ
     usart_word_length_set(USART0, USART_WL_8BIT);  	// �ֳ�

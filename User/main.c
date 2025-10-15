@@ -31,7 +31,7 @@ int g_var2 = 0;
 int main(void)
 {	
 	// 初始化RTT
-  SEGGER_RTT_Init();
+    SEGGER_RTT_Init();
 	//启动时从FLASH读取配置
 	CommConfig_t flash_config;
 	flash_read_struct(FLASH_STRUCT_ADDR, &flash_config, sizeof(CommConfig_t));
@@ -54,13 +54,21 @@ int main(void)
 	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_3);
 	gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 初始状态为熄灭
 	
+    // PB6初始化
+	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
+	//gpio_bit_reset(GPIOB, GPIO_PIN_6);  // 初始状态为熄灭
+    gpio_bit_set(GPIOB,GPIO_PIN_6);    //   
+	// PA8 485方向控制引脚初始化
+	gpio_init(GPIOA, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_8);
+	gpio_bit_reset(GPIOA, GPIO_PIN_8);  // 初始状态为接收模式
+	
 	TIM3_Init(10,12000);									//定时器3初始化 分频数12000 计数10  定时1ms
 	
 	while(1)
 	{
 					//static uint32_t actual_volt_mv = 0;
           //static uint16_t ADC_PA4_value = 0;
-					//static uint8_t PB2 =0;
+					//static uint8_t PA8 =0;
         // static uint8_t test = 0;
         // if(test==0)
         // {
@@ -82,7 +90,7 @@ int main(void)
 				
          CanRxTxMsgProTask();
          check_voltage_and_control_pb1();
-				 //PB2=gpio_output_bit_get(GPIOB,GPIO_PIN_2);
+				 //PA8=gpio_output_bit_get(GPIOA,GPIO_PIN_8);
 		    //printf("Volt_mv--%d\r\n",actual_volt_mv);
         /***********************************************************************************
         ***********************************************************************************/

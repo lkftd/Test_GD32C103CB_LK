@@ -9,7 +9,7 @@
 #define DEV_CAN0_ID          0xaabb
 #define DEV_CAN0_MASK        0x0000
 // ç§æœ‰å˜é‡
-static uint8_t fd_flag = 0;  // é»˜è®¤æ ‡å‡†CANæ¨¡å¼
+static uint8_t fd_flag = 0;  // é»˜è?¤æ ‡å‡†CANæ¨¡å¼
 
 // è®¾ç½®fd_flag
 void can0_set_fd_flag(uint8_t flag)
@@ -62,17 +62,17 @@ void can0_config(const CommConfig_t* cfg)
     can_parameter.resync_jump_width = CAN_BT_SJW_1TQ;
     can_parameter.time_segment_1 = CAN_BT_BS1_7TQ;
     can_parameter.time_segment_2 = CAN_BT_BS2_2TQ;
-    //can_parameter.prescaler = 6;  //æ³¢ç‰¹çŽ‡è®¾ç½®   6 12 24 48
+    //can_parameter.prescaler = 6;  //æ³¢ç‰¹çŽ‡è?¾ç½®   6 12 24 48
     if (strcmp(cfg->can_baudrate, "1M") == 0) {
-        can_parameter.prescaler = 6;
+        can_parameter.prescaler = 5;  // 100MHzÏµÍ³Ê±ÖÓÏÂµÄ1M²¨ÌØÂÊ
     } else if (strcmp(cfg->can_baudrate, "500K") == 0) {
-        can_parameter.prescaler = 12;
+        can_parameter.prescaler = 10; // 100MHzÏµÍ³Ê±ÖÓÏÂµÄ500K²¨ÌØÂÊ
     } else if (strcmp(cfg->can_baudrate, "250K") == 0) {
-        can_parameter.prescaler = 24;
+        can_parameter.prescaler = 20; // 100MHzÏµÍ³Ê±ÖÓÏÂµÄ250K²¨ÌØÂÊ
     } else if (strcmp(cfg->can_baudrate, "125K") == 0) {
-        can_parameter.prescaler = 48;
+        can_parameter.prescaler = 40; // 100MHzÏµÍ³Ê±ÖÓÏÂµÄ125K²¨ÌØÂÊ
     } else {
-        can_parameter.prescaler = 6; // é»˜è®¤1M
+        can_parameter.prescaler = 5; // Ä¬ÈÏ1M
     }
     /* initialize CAN */
     can_init(CAN0, &can_parameter);
@@ -97,7 +97,7 @@ void can0_config(const CommConfig_t* cfg)
         can_fd_parameter.data_time_segment_1 = CAN_BT_BS1_3TQ;
         can_fd_parameter.data_time_segment_2 = CAN_BT_BS2_1TQ;
         /* CAN-FD data segement prescaler should be the same as non-data segement prescaler */
-        can_fd_parameter.data_prescaler = 6;
+        can_fd_parameter.data_prescaler = 5;  // 100MHzÏµÍ³Ê±ÖÓÏÂµÄCAN-FDÔ¤·ÖÆµÆ÷
         can_fd_init(CAN0, &can_fd_parameter);
     }
     else
@@ -108,13 +108,13 @@ void can0_config(const CommConfig_t* cfg)
     /* initialize filter */
     uint32_t filter_id = 0, filter_mask = 0;
     if (strcmp(cfg->frame_type, "NDTF") == 0) {
-        // æ ‡å‡†å¸§
+        // æ ‡å‡†å¸?
         filter_id = cfg->filter_id & 0x7FF;
 			  //filter_id =  0X12;
-        filter_mask = 0x7FF;//CANçš„æ»¤æ³¢ç   maskä¸º1çš„bitï¼š è¯¥bitå¿…é¡»ä¸ŽæŽ¥æ”¶IDå®Œå…¨ç›¸ç­‰ï¼Œæ‰ä¼šé€šè¿‡æ»¤æ³¢
+        filter_mask = 0x7FF;//CANçš„æ»¤æ³¢ç   maskä¸?1çš„bitï¼? è¯?bitå¿…é¡»ä¸ŽæŽ¥æ”¶IDå®Œå…¨ç›¸ç­‰ï¼Œæ‰ä¼šé€šè¿‡æ»¤æ³¢
         can_filter_mask_mode_init(filter_id, filter_mask, CAN_STANDARD_FIFO0, 0);
     } else {
-        // æ‰©å±•å¸§
+        // æ‰©å±•å¸?
         filter_id = cfg->filter_id & 0x1FFFFFFF;
 			  //filter_id =  0X12;
         filter_mask = 0x7FF;
