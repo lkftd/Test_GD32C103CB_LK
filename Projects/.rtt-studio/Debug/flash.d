@@ -53,3 +53,4 @@
 ./.rtt-studio/debug\flash.o: ..\Driver\SEGGER\RTT\SEGGER_RTT.h
 ./.rtt-studio/debug\flash.o: ..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h
 ./.rtt-studio/debug\flash.o: D:\Keil_v536\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
+./.rtt-studio/debug\flash.o: ..\Driver\WS2812B\WS2812B.h

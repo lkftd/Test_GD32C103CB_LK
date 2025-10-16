@@ -16,6 +16,7 @@
 "./.rtt-studio/debug\flash.o"
 "./.rtt-studio/debug\segger_rtt.o"
 "./.rtt-studio/debug\segger_rtt_printf.o"
+"./.rtt-studio/debug\ws2812b.o"
 "./.rtt-studio/debug\system_gd32c10x.o"
 "./.rtt-studio/debug\gd32c10x_adc.o"
 "./.rtt-studio/debug\gd32c10x_bkp.o"

@@ -31,6 +31,7 @@
 #include "InquireDevMsg.h"
 #include "gd32c10x_fmc.h"
 #include "SEGGER_RTT.h"
+#include "WS2812B.h"
 
 #define DF_TASK1_TIMER      1     //1ms
 #define DF_TASK2_TIMER      5    //10ms
@@ -43,17 +44,17 @@
 
 //  typedef struct {
 //     // 串口参数
-//     uint32_t baudrate;      // 波特率，如115200
-//     float stop_bits;      // 停止位，1或2
-//     char parity[8];         // 校验位，如"None"、"Odd"、"Even"
+//     uint32_t baudrate;      // 波特率，�?115200
+//     float stop_bits;      // 停�??位，1�?2
+//     char parity[8];         // 校验位，�?"None"�?"Odd"�?"Even"
 //     // CAN参数
-//     char can_baudrate[8];   // CAN波特率，如"1M"
-//     char frame_type[8];     // 帧类型，如"标准帧"、"扩展帧"
-//     uint32_t can_id;        // 帧ID
+//     char can_baudrate[8];   // CAN波特率，�?"1M"
+//     char frame_type[8];     // 帧类型，�?"标准�?"�?"扩展�?"
+//     uint32_t can_id;        // �?ID
 // } CommConfig_t; 
  
 extern uint8_t u8WaitIntoBootUpgradeFlag;
-extern uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM];                //��������ʱ�����
+extern uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM];                //��������ʱ�����?
 extern uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM];
 
 
