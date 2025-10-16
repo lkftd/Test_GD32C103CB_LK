@@ -28,6 +28,9 @@ CommConfig_t config = {
 int g_var1 = 0;
 int g_var2 = 0;
 
+uint8_t test = 0;
+uint8_t liangdu = 0;
+uint8_t time = 0;
 int main(void)
 {	
 	// 初始化RTT
@@ -49,7 +52,7 @@ int main(void)
 	can0_config(&config);	
 	adc_config();
 	KeyInit();
-	
+	WS2812B_Init();
 	// PB3运行指示灯初始化
 	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_3);
 	gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 初始状态为熄灭
@@ -87,7 +90,58 @@ int main(void)
         // {
         //     test = 3;// 校验失败
         // }
-				
+		if(test == 0)
+		{
+			Color_LED(255, 0, 0);//red
+		}
+        else if(test == 1)
+		{
+			Color_LED(0, 255, 0);//green
+		}
+        else if(test == 2)
+		{
+			Color_LED(0, 0, 255);//blue
+		}
+        else if(test == 3)
+		{
+			Color_LED(liangdu, 0, 0);//半亮red //可以调节亮度
+		}
+		else if(test == 4) 
+		{
+			Color_Wipe(0  , 255, 0, time);//可以调节时间
+			test = 0;
+		}
+        else if(test == 5)
+        {
+			//自定义颜色流水灯, Color_Wipe (Time);
+			//每个灯的颜色可以自定义,修改Time改变流水一圈的速度
+			//修改颜色需要到WS2812B.c文件中uint8_t color_sequence [LED_NUM] [3]处修改
+			Color_Wipe_DIY(250);    //
+			test = 0;
+		}
+        else if(test == 6)
+        {
+			//全亮颜色渐变
+			//Simple_Fade (255, 0, 0, 0, 255, 0, 20); // 红色 --- 绿色 ---20ms
+			
+			// 红色-绿色
+			Simple_Fade (255, 0, 0, 0, 255, 0, 20); // 起始红 // 目标绿 // 每步延迟20ms
+			delay_1ms(500); //间隔时间
+			
+			// 绿色-蓝色
+			Simple_Fade (0, 255, 0, 0, 0, 255, 20); // 起始绿 // 目标蓝 // 每步延迟20ms
+			delay_1ms(500); //间隔时间
+			
+			// 蓝色-白色
+			Simple_Fade (0, 0, 255, 255, 255, 255, 20); // 起始蓝 // 目标白 // 每步延迟20ms
+			delay_1ms(500); //间隔时间
+			
+			// 白色-红色
+			Simple_Fade (255, 255, 255, 255, 0, 0, 20); // 起始白 // 目标红 // 每步延迟20ms
+			delay_1ms(500); //间隔时间
+			
+			//test = 0;
+		}
          CanRxTxMsgProTask();
          check_voltage_and_control_pb1();
 				 //PA8=gpio_output_bit_get(GPIOA,GPIO_PIN_8);
