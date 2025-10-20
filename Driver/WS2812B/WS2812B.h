@@ -19,6 +19,7 @@
 // 函数声明
 void WS2812B_Init(void);
 void WS2812B_Test_PWM(void); // 测试PWM输出函数
+void WS2812B_Hardware_Test(void); // 硬件连接测试函数
 void Set_LED_Color (uint8_t led_num, uint8_t red, uint8_t green, uint8_t blue); // 设置LED颜色
 void WS2812_Update (void); // 更新LED数据
 void Color_LED (uint8_t red, uint8_t green, uint8_t blue); //固定颜色

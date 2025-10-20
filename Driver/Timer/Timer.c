@@ -74,6 +74,8 @@ void TIM1_Init(uint16_t u16Arr,uint16_t u16Psc)
 void  TIMER1_IRQHandler (void)
 {
 	static uint8_t u8TastNumberCount=0;   
+	get_system_tick();
+
     timer_flag_clear(TIMER1,TIMER_FLAG_UP);    // Çå³ýÖÐ¶Ï±êÖ¾	
 		/****************************************************
 	·ÖÊ±´¦ÀíÑÓÊ±

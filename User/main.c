@@ -57,6 +57,7 @@ int main(void)
 	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_3);
 	gpio_bit_reset(GPIOB, GPIO_PIN_3);  // åˆå?‹çŠ¶æ€ä¸ºç†„ç­
 	
+	
 	// PA8 485æ–¹å‘æ§åˆ¶å¼•è„šåˆå?‹åŒ–
 	gpio_init(GPIOA, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_8);
 	gpio_bit_reset(GPIOA, GPIO_PIN_8);  // åˆå?‹çŠ¶æ€ä¸ºæ¥æ”¶æ¨¡å¼
@@ -64,25 +65,33 @@ int main(void)
 	TIM1_Init(10,10000);									//å®šæ—¶å™?3åˆå?‹åŒ– åˆ†é?‘æ•°10000 è®¡æ•°10  å®šæ—¶1ms (100MHzç³»ç»Ÿæ—¶é’Ÿ)
 	
 	// WS2812B³õÊ¼»¯±ØĞëÔÚ×îºó£¬±ÜÃâ±»ÆäËûGPIOÅäÖÃ¸²¸Ç
-	WS2812B_Init();
+	//WS2812B_Init();
 	
 	// ²âÊÔPWMÊä³ö - ÑéÖ¤TIMER3 PWMÊÇ·ñÕı³£¹¤×÷
-	WS2812B_Simple_PWM(); // 800kHz 50%Õ¼¿Õ±È²âÊÔ
+	//WS2812B_Hardware_Test(); // ÏÈ²âÊÔÓ²¼şÁ¬½Ó
+	delay_1ms(2000); // µÈ´ı2Ãë
+	//WS2812B_Simple_PWM(); // È»ºó²âÊÔPWM
 	
+
+	// PB6 485æ–¹å‘æ§åˆ¶å¼•è„šåˆå?‹åŒ–
+	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
+	gpio_bit_reset(GPIOB, GPIO_PIN_6);  // åˆå?‹çŠ¶æ€ä¸ºæ¥æ”¶æ¨¡å¼
+		
 	while(1)
 	{
 		// µ÷ÊÔ£º¼ì²éTIMER3ºÍDMA×´Ì¬
-		static uint32_t debug_counter = 0;
-		if(++debug_counter > 1000000) {
-			debug_counter = 0;
-			// Êä³öTIMER3×´Ì¬
-			SEGGER_RTT_printf(0, "TIMER3_CTL0: 0x%08X\n", (unsigned int)TIMER_CTL0(TIMER3));
-			SEGGER_RTT_printf(0, "TIMER3_CH0CV: 0x%08X\n", (unsigned int)TIMER_CH0CV(TIMER3));
-			SEGGER_RTT_printf(0, "TIMER3_CHCTL2: 0x%08X\n", (unsigned int)TIMER_CHCTL2(TIMER3));
-			SEGGER_RTT_printf(0, "DMA0_CH2CTL: 0x%08X\n", (unsigned int)DMA_CH2CTL(DMA0));
-			SEGGER_RTT_printf(0, "DMA0_CH2CNT: 0x%08X\n", (unsigned int)DMA_CH2CNT(DMA0));
-			SEGGER_RTT_printf(0, "GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
-		}
+		
+		// static uint32_t debug_counter = 0;
+		// if(++debug_counter > 1000000) {
+		// 	debug_counter = 0;
+		// 	// Êä³öTIMER3×´Ì¬
+		// 	SEGGER_RTT_printf(0, "TIMER3_CTL0: 0x%08X\n", (unsigned int)TIMER_CTL0(TIMER3));
+		// 	SEGGER_RTT_printf(0, "TIMER3_CH0CV: 0x%08X\n", (unsigned int)TIMER_CH0CV(TIMER3));
+		// 	SEGGER_RTT_printf(0, "TIMER3_CHCTL2: 0x%08X\n", (unsigned int)TIMER_CHCTL2(TIMER3));
+		// 	SEGGER_RTT_printf(0, "DMA0_CH2CTL: 0x%08X\n", (unsigned int)DMA_CH2CTL(DMA0));
+		// 	SEGGER_RTT_printf(0, "DMA0_CH2CNT: 0x%08X\n", (unsigned int)DMA_CH2CNT(DMA0));
+		// 	SEGGER_RTT_printf(0, "GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
+		// }
 					//static uint32_t actual_volt_mv = 0;
           //static uint16_t ADC_PA4_value = 0;
 					//static uint8_t PA8 =0;
@@ -104,58 +113,58 @@ int main(void)
         // {
         //     test = 3;// æ ¡éªŒå¤±è´¥
         // }
-		if(test == 0)
-		{
-			Color_LED(255, 0, 0);//red
-		}
-        else if(test == 1)
-		{
-			Color_LED(0, 255, 0);//green
-		}
-        else if(test == 2)
-		{
-			Color_LED(0, 0, 255);//blue
-		}
-        else if(test == 3)
-		{
-			Color_LED(liangdu, 0, 0);//åŠäº®red //å?ä»¥è°ƒèŠ‚äº®åº?
-		}
-		else if(test == 4) 
-		{
-			Color_Wipe(0  , 255, 0, time);//å?ä»¥è°ƒèŠ‚æ—¶é—?
-			test = 0;
-		}
-        else if(test == 5)
-        {
-			//è‡?å®šä¹‰é¢œè‰²æµæ°´ç?, Color_Wipe (Time);
-			//æ¯ä¸ªç?çš„é?œè‰²å?ä»¥è‡ªå®šä¹‰,ä¿?æ”¹Timeæ”¹å˜æµæ°´ä¸€åœˆçš„é€Ÿåº¦
-			//ä¿?æ”¹é?œè‰²éœ€è¦åˆ°WS2812B.cæ–‡ä»¶ä¸­uint8_t color_sequence [LED_NUM] [3]å¤„ä¿®æ”?
-			Color_Wipe_DIY(250);    //
-			test = 0;
-		}
-        else if(test == 6)
-        {
-			//å…¨äº®é¢œè‰²æ¸å˜
-			//Simple_Fade (255, 0, 0, 0, 255, 0, 20); // çº¢è‰² --- ç»¿è‰² ---20ms
+		// if(test == 0)
+		// {
+		// 	Color_LED(255, 0, 0);//red
+		// }
+        // else if(test == 1)
+		// {
+		// 	Color_LED(0, 255, 0);//green
+		// }
+        // else if(test == 2)
+		// {
+		// 	Color_LED(0, 0, 255);//blue
+		// }
+        // else if(test == 3)
+		// {
+		// 	Color_LED(liangdu, 0, 0);//åŠäº®red //å?ä»¥è°ƒèŠ‚äº®åº?
+		// }
+		// else if(test == 4) 
+		// {
+		// 	Color_Wipe(0  , 255, 0, time);//å?ä»¥è°ƒèŠ‚æ—¶é—?
+		// 	test = 0;
+		// }
+        // else if(test == 5)
+        // {
+		// 	//è‡?å®šä¹‰é¢œè‰²æµæ°´ç?, Color_Wipe (Time);
+		// 	//æ¯ä¸ªç?çš„é?œè‰²å?ä»¥è‡ªå®šä¹‰,ä¿?æ”¹Timeæ”¹å˜æµæ°´ä¸€åœˆçš„é€Ÿåº¦
+		// 	//ä¿?æ”¹é?œè‰²éœ€è¦åˆ°WS2812B.cæ–‡ä»¶ä¸­uint8_t color_sequence [LED_NUM] [3]å¤„ä¿®æ”?
+		// 	Color_Wipe_DIY(250);    //
+		// 	test = 0;
+		// }
+        // else if(test == 6)
+        // {
+		// 	//å…¨äº®é¢œè‰²æ¸å˜
+		// 	//Simple_Fade (255, 0, 0, 0, 255, 0, 20); // çº¢è‰² --- ç»¿è‰² ---20ms
 			
-			// çº¢è‰²-ç»¿è‰²
-			Simple_Fade (255, 0, 0, 0, 255, 0, 20); // èµ·å?‹çº¢ // ç›?æ ‡ç»¿ // æ¯æ?¥å»¶è¿?20ms
-			delay_1ms(500); //é—´éš”æ—¶é—´
+		// 	// çº¢è‰²-ç»¿è‰²
+		// 	Simple_Fade (255, 0, 0, 0, 255, 0, 20); // èµ·å?‹çº¢ // ç›?æ ‡ç»¿ // æ¯æ?¥å»¶è¿?20ms
+		// 	delay_1ms(500); //é—´éš”æ—¶é—´
 			
-			// ç»¿è‰²-è“è‰²
-			Simple_Fade (0, 255, 0, 0, 0, 255, 20); // èµ·å?‹ç»¿ // ç›?æ ‡è“ // æ¯æ?¥å»¶è¿?20ms
-			delay_1ms(500); //é—´éš”æ—¶é—´
+		// 	// ç»¿è‰²-è“è‰²
+		// 	Simple_Fade (0, 255, 0, 0, 0, 255, 20); // èµ·å?‹ç»¿ // ç›?æ ‡è“ // æ¯æ?¥å»¶è¿?20ms
+		// 	delay_1ms(500); //é—´éš”æ—¶é—´
 			
-			// è“è‰²-ç™½è‰²
-			Simple_Fade (0, 0, 255, 255, 255, 255, 20); // èµ·å?‹è“ // ç›?æ ‡ç™½ // æ¯æ?¥å»¶è¿?20ms
-			delay_1ms(500); //é—´éš”æ—¶é—´
+		// 	// è“è‰²-ç™½è‰²
+		// 	Simple_Fade (0, 0, 255, 255, 255, 255, 20); // èµ·å?‹è“ // ç›?æ ‡ç™½ // æ¯æ?¥å»¶è¿?20ms
+		// 	delay_1ms(500); //é—´éš”æ—¶é—´
 			
-			// ç™½è‰²-çº¢è‰²
-			Simple_Fade (255, 255, 255, 255, 0, 0, 20); // èµ·å?‹ç™½ // ç›?æ ‡çº¢ // æ¯æ?¥å»¶è¿?20ms
-			delay_1ms(500); //é—´éš”æ—¶é—´
+		// 	// ç™½è‰²-çº¢è‰²
+		// 	Simple_Fade (255, 255, 255, 255, 0, 0, 20); // èµ·å?‹ç™½ // ç›?æ ‡çº¢ // æ¯æ?¥å»¶è¿?20ms
+		// 	delay_1ms(500); //é—´éš”æ—¶é—´
 			
-			//test = 0;
-		}
+		// 	//test = 0;
+		// }
          CanRxTxMsgProTask();
          check_voltage_and_control_pb1();
 				 //PA8=gpio_output_bit_get(GPIOA,GPIO_PIN_8);

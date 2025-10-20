@@ -101,13 +101,13 @@ void Timer50msProFunction(void)
     {
         u8LedCnt = 0;
         // 切换PB3状�?
-        if(gpio_output_bit_get(GPIOB, GPIO_PIN_3))
+        if(gpio_output_bit_get(GPIOB, GPIO_PIN_6))
         {
-            gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 熄灭
+            gpio_bit_reset(GPIOB, GPIO_PIN_6);  // 熄灭
         }
         else
         {
-            gpio_bit_set(GPIOB, GPIO_PIN_3);    // 点亮
+            gpio_bit_set(GPIOB, GPIO_PIN_6);    // 点亮
         }
     }     
 }

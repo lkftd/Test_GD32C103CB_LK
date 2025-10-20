@@ -11,15 +11,21 @@ void TIM3_PWM_Init(void) {
     timer_oc_parameter_struct timer_ocintpara;
     
     // 使能相关时钟
-    rcu_periph_clock_enable(RCU_GPIOB);
+    rcu_periph_clock_enable(RCU_GPIOB);    // 必须使能GPIOB时钟
     rcu_periph_clock_enable(RCU_TIMER3);
-    rcu_periph_clock_enable(RCU_AF);
+    rcu_periph_clock_enable(RCU_AF);       // 必须使能复用功能时钟
     
     // 配置TIMER3_CH0重映射到PB6 (TIMER3_CH0默认是PA6，需要重映射到PB6)
     gpio_pin_remap_config(GPIO_TIMER3_REMAP, ENABLE);
     
     // 配置PB6为复用推挽输出(TIMER3_CH0功能) PB6---TIMER3的通道0
     gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
+    
+    // 直接寄存器操作强制配置PB6为复用推挽输出
+    uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
+    ctl0 &= ~(0xF << 24);  // 清除PB6配置位(24-27)
+    ctl0 |= (0xB << 24);   // 设置PB6为复用推挽输出，50MHz (1011)
+    GPIO_CTL0(WS2812_PORT) = ctl0;
     
     // 确保重映射配置生效
     delay_1ms(1);
@@ -51,7 +57,7 @@ void TIM3_PWM_Init(void) {
     timer_auto_reload_shadow_enable(WS2812_TIM); // 使能自动重装载
     timer_enable(WS2812_TIM); // 启动定时器
     
-    // 验证定时器启动状态和重映射配置
+    // Verify timer startup status and remap configuration
     SEGGER_RTT_printf(0, "TIMER3: CTL0=0x%08X\n", (unsigned int)TIMER_CTL0(TIMER3));
     SEGGER_RTT_printf(0, "AFIO_PCF0: 0x%08X\n", (unsigned int)AFIO_PCF0);
     SEGGER_RTT_printf(0, "GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
@@ -88,12 +94,19 @@ void WS2812_DMA_Init(void) {
 
 // WS2812B初始化函数
 void WS2812B_Init(void) {
-    TIM3_PWM_Init(); // 初始化PWM定时器
-    //WS2812_DMA_Init(); // 初始化DMA传输
-    
     // 强制重新配置PB6为复用推挽输出（防止被其他代码覆盖）
     gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
     
+    // 直接寄存器操作强制配置PB6
+    uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
+    ctl0 &= ~(0xF << 24);  // 清除PB6配置位(24-27)
+    ctl0 |= (0xB << 24);   // 设置PB6为复用推挽输出，50MHz (1011)
+    GPIO_CTL0(WS2812_PORT) = ctl0;
+    
+    TIM3_PWM_Init(); // 初始化PWM定时器
+    //WS2812_DMA_Init(); // 初始化DMA传输
+    
+
     // 验证GPIO配置
     SEGGER_RTT_printf(0, "WS2812B_Init GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
 }
@@ -134,7 +147,7 @@ void WS2812B_Simple_PWM(void) {
     //SEGGER_RTT_printf(0, "PWM配置: 频率=800kHz, 占空比=50%%\n");
     SEGGER_RTT_printf(0, "PWM_PERIOD=%d, PWM_PERIOD/2=%d\n", PWM_PERIOD, PWM_PERIOD/2);
     
-    // 检查TIMER3状态
+    // Check TIMER3 status
     SEGGER_RTT_printf(0, "TIMER3_CTL0: 0x%08X\n", (unsigned int)TIMER_CTL0(TIMER3));
     SEGGER_RTT_printf(0, "TIMER3_CH0CV: 0x%08X\n", (unsigned int)TIMER_CH0CV(TIMER3));
     SEGGER_RTT_printf(0, "TIMER3_CHCTL2: 0x%08X\n", (unsigned int)TIMER_CHCTL2(TIMER3));
@@ -281,4 +294,45 @@ void Simple_Fade (uint8_t r1, uint8_t g1, uint8_t bl, uint8_t r2, uint8_t g2, ui
         WS2812_Update(); // 刷新显示
         delay_1ms(30); // 每步延迟
     }
+}
+
+// 硬件连接测试：直接控制PB6输出
+void WS2812B_Hardware_Test(void) {
+    // 停止定时器
+    timer_disable(WS2812_TIM);
+    
+    // 配置PB6为普通GPIO输出
+    gpio_init(WS2812_PORT, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
+    
+    SEGGER_RTT_printf(0, "Starting hardware connection test...\n");
+    
+    // Test high level
+    gpio_bit_set(WS2812_PORT, WS2812_PIN);
+    SEGGER_RTT_printf(0, "PB6 set to HIGH\n");
+    delay_1ms(1000); // Hold for 1 second
+    
+    // Test low level
+    gpio_bit_reset(WS2812_PORT, WS2812_PIN);
+    SEGGER_RTT_printf(0, "PB6 set to LOW\n");
+    delay_1ms(1000); // Hold for 1 second
+    
+    // Fast switching test
+    for(int i = 0; i < 10; i++) {
+        gpio_bit_set(WS2812_PORT, WS2812_PIN);
+        delay_us(500); // 500us high level
+        gpio_bit_reset(WS2812_PORT, WS2812_PIN);
+        delay_us(500); // 500us low level
+    }
+    
+    SEGGER_RTT_printf(0, "Hardware connection test completed\n");
+    
+    // 重新配置为TIMER3_CH0
+    gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
+    uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
+    ctl0 &= ~(0xF << 24);
+    ctl0 |= (0xB << 24);
+    GPIO_CTL0(WS2812_PORT) = ctl0;
+    
+    // 重新启动定时器
+    timer_enable(WS2812_TIM);
 }
