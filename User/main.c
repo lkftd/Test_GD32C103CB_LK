@@ -47,10 +47,7 @@ int main(void)
 	//Uart2Init(DF_UART2_BAUD_RARE); //脮媒脢陆掳氓 碌梅脢脭麓庐驴脷 
 	Uart1Init(DF_UART1_BAUD_RARE);//脮媒脢陆掳氓 485脥篓脩露  
 	Can0RecvQueueInit(&StCan0RxQueueMsg);
-	// WS2812B初始化必须在最前面，避免被其他GPIO配置覆盖
-	WS2812B_Init();
-	
-	Can0SendQueueInit(&StCan0TxQueueMsg);
+    Can0SendQueueInit(&StCan0TxQueueMsg);
 	can0_gpio_config();
 	can0_config(&config);	
 	adc_config();
@@ -66,19 +63,11 @@ int main(void)
 	
 	TIM1_Init(10,10000);									//瀹氭椂鍣?3鍒濆?嬪寲 鍒嗛?戞暟10000 璁℃暟10  瀹氭椂1ms (100MHz绯荤粺鏃堕挓)
 	
+	// WS2812B初始化必须在最后，避免被其他GPIO配置覆盖
+	WS2812B_Init();
+	
 	// 测试PWM输出 - 验证TIMER3 PWM是否正常工作
 	WS2812B_Simple_PWM(); // 800kHz 50%占空比测试
-	
-	// 再次强制配置PB6，确保不被其他GPIO配置覆盖
-	gpio_init(GPIOB, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
-	
-	// 直接寄存器操作强制配置PB6
-	uint32_t ctl0 = GPIO_CTL0(GPIOB);
-	ctl0 &= ~(0xF << 24);  // 清除PB6配置位(24-27)
-	ctl0 |= (0xB << 24);   // 设置PB6为复用推挽输出，50MHz (1011)
-	GPIO_CTL0(GPIOB) = ctl0;
-	
-	SEGGER_RTT_printf(0, "最终GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
 	
 	while(1)
 	{
@@ -90,8 +79,8 @@ int main(void)
 			SEGGER_RTT_printf(0, "TIMER3_CTL0: 0x%08X\n", (unsigned int)TIMER_CTL0(TIMER3));
 			SEGGER_RTT_printf(0, "TIMER3_CH0CV: 0x%08X\n", (unsigned int)TIMER_CH0CV(TIMER3));
 			SEGGER_RTT_printf(0, "TIMER3_CHCTL2: 0x%08X\n", (unsigned int)TIMER_CHCTL2(TIMER3));
-			SEGGER_RTT_printf(0, "DMA0_CH0CTL: 0x%08X\n", (unsigned int)DMA_CH0CTL(DMA0));
-			SEGGER_RTT_printf(0, "DMA0_CH0CNT: 0x%08X\n", (unsigned int)DMA_CH0CNT(DMA0));
+			SEGGER_RTT_printf(0, "DMA0_CH2CTL: 0x%08X\n", (unsigned int)DMA_CH2CTL(DMA0));
+			SEGGER_RTT_printf(0, "DMA0_CH2CNT: 0x%08X\n", (unsigned int)DMA_CH2CNT(DMA0));
 			SEGGER_RTT_printf(0, "GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
 		}
 					//static uint32_t actual_volt_mv = 0;
