@@ -7,7 +7,7 @@
 ******************************************************************************/
 #include "main.h" 
 
-// 新增：用于存储系统运行的毫秒数
+// 新�?�：用于存储系统运�?�的�?秒数
 volatile static uint32_t system_millisecond_ticks = 0;
 //-----------------------------------------------------------
 //Description    : ¶¨Ê±Æ÷3³õÊ¼»¯
@@ -73,20 +73,9 @@ void TIM1_Init(uint16_t u16Arr,uint16_t u16Psc)
 //-----------------------------------------------------------
 void  TIMER1_IRQHandler (void)
 {
-    timer_flag_clear(TIMER1,TIMER_FLAG_UP);    // Çå³ýÖÐ¶Ï±êÖ¾	 	
-}
-//-----------------------------------------------------------
-//Description    : ¶¨Ê±Æ÷3ÖÐ¶Ï·þÎñ³ÌÐò
-//Input          : None
-//Output         : None
-//Author         : C7 20190612
-//Note(s)        : None
-//-----------------------------------------------------------
-void TIMER3_IRQHandler(void)
-{
-	static uint8_t u8TastNumberCount=0;        
-	timer_flag_clear(TIMER3,TIMER_FLAG_UP);    // Çå³ýÖÐ¶Ï±êÖ¾	 
-	/****************************************************
+	static uint8_t u8TastNumberCount=0;   
+    timer_flag_clear(TIMER1,TIMER_FLAG_UP);    // Çå³ýÖÐ¶Ï±êÖ¾	
+		/****************************************************
 	·ÖÊ±´¦ÀíÑÓÊ±
 	*****************************************************/	
 	for(u8TastNumberCount=0;u8TastNumberCount<DF_Task_NUM;u8TastNumberCount++)
@@ -100,17 +89,30 @@ void TIMER3_IRQHandler(void)
 			}
 		}
 	}		
-   
-    // 递增系统毫秒计数器
-    system_millisecond_ticks++;
+
+	// 递�?�系统�??秒�?�数�?
+	system_millisecond_ticks++; 	
+}
+//-----------------------------------------------------------
+//Description    : ¶¨Ê±Æ÷3ÖÐ¶Ï·þÎñ³ÌÐò
+//Input          : None
+//Output         : None
+//Author         : C7 20190612
+//Note(s)        : None
+//-----------------------------------------------------------
+void TIMER3_IRQHandler(void)
+{
+	   
+	timer_flag_clear(TIMER3,TIMER_FLAG_UP);    // Çå³ýÖÐ¶Ï±êÖ¾	 
+
 }
 
 
 
 /**
-  * @brief  获取当前系统滴答时间（毫秒）。
+  * @brief  获取当前系统滴答时间（�??秒）�?
   * @param  None
-  * @retval 系统运行的毫秒数
+  * @retval 系统运�?�的�?秒数
   */
 uint32_t get_system_tick(void)
 {

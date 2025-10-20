@@ -1,25 +1,25 @@
 /******************************************************************************
-    文件名:   main.c
+    文件�?:   main.c
     版本 :   v1.0
-    作者  :   安诺科技 
-    修改日期：20290608
+    作�?  :   安�?��?�技 
+    �?改日期：20290608
     淘宝店连接：https://shop252056293.taobao.com/
 ******************************************************************************/
 #include "main.h"
 #include "usart0.h"
 #define FLASH_STRUCT_ADDR  ((uint32_t)0x08016000)
 
-uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM]={DF_TASK1_TIMER,DF_TASK2_TIMER,DF_TASK3_TIMER,DF_TASK4_TIMER,DF_TASK5_TIMER,DF_TASK6_TIMER};	 //分时处理定时  分成5个任务 5ms 10ms 25ms 50ms 100ms执行一次的时间
+uint8_t u8Gu8TaskDelayTimeTab[DF_Task_NUM]={DF_TASK1_TIMER,DF_TASK2_TIMER,DF_TASK3_TIMER,DF_TASK4_TIMER,DF_TASK5_TIMER,DF_TASK6_TIMER};	 //分时处理定时  分成5�?任务 5ms 10ms 25ms 50ms 100ms执�?�一次的时间
 uint8_t u8Gu8TaskDelayRunTab[DF_Task_NUM]={0x01,0x01,0x01,0x01,0x01}; 
 
 const uint32_t u32TestTab[18900];
 uint32_t u32GetTest = 0;
 
 CommConfig_t config = {
-    .baudrate = 115200,              // 波特率
-    .stop_bits = 1,                  // 停止位
-    .parity = "None",                // 校验位
-    .can_baudrate = "1M",            // CAN波特率
+    .baudrate = 115200,              // 波特�?
+    .stop_bits = 1,                  // 停�??�?
+    .parity = "None",                // 校验�?
+    .can_baudrate = "1M",            // CAN波特�?
     .frame_type = "NDTF",                //    tx_ff 
     .can_id = 0x12,             // tx_sfid  tx_efid
     .filter_id = 0x22222222    
@@ -33,13 +33,13 @@ uint8_t liangdu = 0;
 uint8_t time = 0;
 int main(void)
 {	
-	// 初始化RTT
+	// 初�?�化RTT
     SEGGER_RTT_Init();
-	//启动时从FLASH读取配置
+	//�?动时从FLASH读取配置
 	CommConfig_t flash_config;
 	flash_read_struct(FLASH_STRUCT_ADDR, &flash_config, sizeof(CommConfig_t));
-	// 以FLASH内容为主，赋值到全局config
-	config = flash_config; // 如需区分串口/CAN可分别用
+	// �?FLASH内�?�为主，赋值到全局config
+	config = flash_config; // 如需区分串口/CAN�?分别�?
 
 	systick_config();
 	//Exterl_Dev_GPIO_Config();
@@ -47,37 +47,62 @@ int main(void)
 	//Uart2Init(DF_UART2_BAUD_RARE); //ÕýÊ½°å µ÷ÊÔ´®¿Ú 
 	Uart1Init(DF_UART1_BAUD_RARE);//ÕýÊ½°å 485Í¨Ñ¶  
 	Can0RecvQueueInit(&StCan0RxQueueMsg);
-    Can0SendQueueInit(&StCan0TxQueueMsg);
+	// WS2812B��ʼ����������ǰ�棬���ⱻ����GPIO���ø���
+	WS2812B_Init();
+	
+	Can0SendQueueInit(&StCan0TxQueueMsg);
 	can0_gpio_config();
 	can0_config(&config);	
 	adc_config();
 	KeyInit();
-	WS2812B_Init();
-	// PB3运行指示灯初始化
+	
+	// PB3运�?�指示灯初�?�化
 	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_3);
-	gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 初始状态为熄灭
+	gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 初�?�状态为熄灭
 	
-    // PB6初始化
-	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
-	//gpio_bit_reset(GPIOB, GPIO_PIN_6);  // 初始状态为熄灭
-    gpio_bit_set(GPIOB,GPIO_PIN_6);    //   
-	// PA8 485方向控制引脚初始化
+	// PA8 485方向控制引脚初�?�化
 	gpio_init(GPIOA, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_8);
-	gpio_bit_reset(GPIOA, GPIO_PIN_8);  // 初始状态为接收模式
+	gpio_bit_reset(GPIOA, GPIO_PIN_8);  // 初�?�状态为接收模式
 	
-	TIM3_Init(10,10000);									//定时器3初始化 分频数10000 计数10  定时1ms (100MHz系统时钟)
+	TIM1_Init(10,10000);									//定时�?3初�?�化 分�?�数10000 计数10  定时1ms (100MHz系统时钟)
+	
+	// ����PWM��� - ��֤TIMER3 PWM�Ƿ���������
+	WS2812B_Simple_PWM(); // 800kHz 50%ռ�ձȲ���
+	
+	// �ٴ�ǿ������PB6��ȷ����������GPIO���ø���
+	gpio_init(GPIOB, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
+	
+	// ֱ�ӼĴ�������ǿ������PB6
+	uint32_t ctl0 = GPIO_CTL0(GPIOB);
+	ctl0 &= ~(0xF << 24);  // ���PB6����λ(24-27)
+	ctl0 |= (0xB << 24);   // ����PB6Ϊ�������������50MHz (1011)
+	GPIO_CTL0(GPIOB) = ctl0;
+	
+	SEGGER_RTT_printf(0, "����GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
 	
 	while(1)
 	{
+		// ���ԣ����TIMER3��DMA״̬
+		static uint32_t debug_counter = 0;
+		if(++debug_counter > 1000000) {
+			debug_counter = 0;
+			// ���TIMER3״̬
+			SEGGER_RTT_printf(0, "TIMER3_CTL0: 0x%08X\n", (unsigned int)TIMER_CTL0(TIMER3));
+			SEGGER_RTT_printf(0, "TIMER3_CH0CV: 0x%08X\n", (unsigned int)TIMER_CH0CV(TIMER3));
+			SEGGER_RTT_printf(0, "TIMER3_CHCTL2: 0x%08X\n", (unsigned int)TIMER_CHCTL2(TIMER3));
+			SEGGER_RTT_printf(0, "DMA0_CH0CTL: 0x%08X\n", (unsigned int)DMA_CH0CTL(DMA0));
+			SEGGER_RTT_printf(0, "DMA0_CH0CNT: 0x%08X\n", (unsigned int)DMA_CH0CNT(DMA0));
+			SEGGER_RTT_printf(0, "GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
+		}
 					//static uint32_t actual_volt_mv = 0;
           //static uint16_t ADC_PA4_value = 0;
 					//static uint8_t PA8 =0;
         // static uint8_t test = 0;
         // if(test==0)
         // {
-        //     // 写入结构体
+        //     // 写入结构�?
         //     flash_write_struct(FLASH_STRUCT_ADDR, &config, sizeof(CommConfig_t));
-        //     // 读取结构体
+        //     // 读取结构�?
         //     flash_read_struct(FLASH_STRUCT_ADDR, &config, sizeof(CommConfig_t));
 
         // }
@@ -104,18 +129,18 @@ int main(void)
 		}
         else if(test == 3)
 		{
-			Color_LED(liangdu, 0, 0);//半亮red //可以调节亮度
+			Color_LED(liangdu, 0, 0);//半亮red //�?以调节亮�?
 		}
 		else if(test == 4) 
 		{
-			Color_Wipe(0  , 255, 0, time);//可以调节时间
+			Color_Wipe(0  , 255, 0, time);//�?以调节时�?
 			test = 0;
 		}
         else if(test == 5)
         {
-			//自定义颜色流水灯, Color_Wipe (Time);
-			//每个灯的颜色可以自定义,修改Time改变流水一圈的速度
-			//修改颜色需要到WS2812B.c文件中uint8_t color_sequence [LED_NUM] [3]处修改
+			//�?定义颜色流水�?, Color_Wipe (Time);
+			//每个�?的�?�色�?以自定义,�?改Time改变流水一圈的速度
+			//�?改�?�色需要到WS2812B.c文件中uint8_t color_sequence [LED_NUM] [3]处修�?
 			Color_Wipe_DIY(250);    //
 			test = 0;
 		}
@@ -125,19 +150,19 @@ int main(void)
 			//Simple_Fade (255, 0, 0, 0, 255, 0, 20); // 红色 --- 绿色 ---20ms
 			
 			// 红色-绿色
-			Simple_Fade (255, 0, 0, 0, 255, 0, 20); // 起始红 // 目标绿 // 每步延迟20ms
+			Simple_Fade (255, 0, 0, 0, 255, 0, 20); // 起�?�红 // �?标绿 // 每�?�延�?20ms
 			delay_1ms(500); //间隔时间
 			
 			// 绿色-蓝色
-			Simple_Fade (0, 255, 0, 0, 0, 255, 20); // 起始绿 // 目标蓝 // 每步延迟20ms
+			Simple_Fade (0, 255, 0, 0, 0, 255, 20); // 起�?�绿 // �?标蓝 // 每�?�延�?20ms
 			delay_1ms(500); //间隔时间
 			
 			// 蓝色-白色
-			Simple_Fade (0, 0, 255, 255, 255, 255, 20); // 起始蓝 // 目标白 // 每步延迟20ms
+			Simple_Fade (0, 0, 255, 255, 255, 255, 20); // 起�?�蓝 // �?标白 // 每�?�延�?20ms
 			delay_1ms(500); //间隔时间
 			
 			// 白色-红色
-			Simple_Fade (255, 255, 255, 255, 0, 0, 20); // 起始白 // 目标红 // 每步延迟20ms
+			Simple_Fade (255, 255, 255, 255, 0, 0, 20); // 起�?�白 // �?标红 // 每�?�延�?20ms
 			delay_1ms(500); //间隔时间
 			
 			//test = 0;
@@ -152,43 +177,43 @@ int main(void)
         {
             Timer1msProFunction();	 
             u8Gu8TaskDelayRunTab[0] = 0x00;
-            u8Gu8TaskDelayTimeTab[0] = DF_TASK1_TIMER;                  //运行完一次，重新计时  1*1ms=5ms
+            u8Gu8TaskDelayTimeTab[0] = DF_TASK1_TIMER;                  //运�?�完一次，重新计时  1*1ms=5ms
         }
         if(u8Gu8TaskDelayRunTab[1])   							        //5ms
         {
 			KeyScan();
             Timer5msProFunction();
             u8Gu8TaskDelayRunTab[1] = 0x00;
-            u8Gu8TaskDelayTimeTab[1] = DF_TASK2_TIMER;                  //运行完一次，重新计时 5*1ms=5ms
+            u8Gu8TaskDelayTimeTab[1] = DF_TASK2_TIMER;                  //运�?�完一次，重新计时 5*1ms=5ms
         }					
         if(u8Gu8TaskDelayRunTab[2])   							        //10ms
         {
             Timer10msProFunction();
             u8Gu8TaskDelayRunTab[2] = 0x00;
-            u8Gu8TaskDelayTimeTab[2] = DF_TASK3_TIMER;                  //运行完一次，重新计时   10*1ms=10ms		 
+            u8Gu8TaskDelayTimeTab[2] = DF_TASK3_TIMER;                  //运�?�完一次，重新计时   10*1ms=10ms		 
         }
         if(u8Gu8TaskDelayRunTab[3])   							        //25ms
         {			   
             Timer25msProFunction();
             u8Gu8TaskDelayRunTab[3] = 0x00;
-            u8Gu8TaskDelayTimeTab[3] = DF_TASK4_TIMER;                  //运行完一次，重新计时     25*1ms=25ms		 
+            u8Gu8TaskDelayTimeTab[3] = DF_TASK4_TIMER;                  //运�?�完一次，重新计时     25*1ms=25ms		 
         }
         if(u8Gu8TaskDelayRunTab[4])   							        //50ms
         {   
             Timer50msProFunction();
             u8Gu8TaskDelayRunTab[4] = 0x00;
-            u8Gu8TaskDelayTimeTab[4] = DF_TASK5_TIMER;                  //运行完一次，重新计时      50*1ms=50ms 
+            u8Gu8TaskDelayTimeTab[4] = DF_TASK5_TIMER;                  //运�?�完一次，重新计时      50*1ms=50ms 
         }
         if(u8Gu8TaskDelayRunTab[5])   							        //100ms
         {   
             Timer100msProFunction();
 
-            // 周期性变化
+            // 周期性变�?
             g_var1++;
-            g_var2 = (g_var2 + 2) % 100; // 举例，g_var2每100ms加2，循环到100
+            g_var2 = (g_var2 + 2) % 100; // 举例，g_var2�?100ms�?2，循�?�?100
 
             u8Gu8TaskDelayRunTab[5] = 0x00;
-            u8Gu8TaskDelayTimeTab[5] = DF_TASK6_TIMER;                  //运行完一次，重新计时       100*1ms=100ms 	   
+            u8Gu8TaskDelayTimeTab[5] = DF_TASK6_TIMER;                  //运�?�完一次，重新计时       100*1ms=100ms 	   
         }
 	}
 }
