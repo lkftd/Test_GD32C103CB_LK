@@ -19,34 +19,20 @@ void Timer1msProFunction(void)
     static uint8_t u8delayCanTxCnt = 0;
     static uint32_t adc_pa4_voltage_mv = 0;
     static uint16_t ADC_PA4_value = 0;
-	static uint8_t u8LedCnt = 0;  // LED指示�?计数�?
-		ADC_PA4_value = get_adc_pa4_raw_value();
-		adc_pa4_voltage_mv = get_adc_pa4_voltage_mv();
+    ADC_PA4_value = get_adc_pa4_raw_value();
+    adc_pa4_voltage_mv = get_adc_pa4_voltage_mv();
     //printf("Volt_mv--%d\r\n",adc_pa4_voltage_mv);
 	
-	  if(gpio_output_bit_get(GPIOB,GPIO_PIN_1))
-		{
-				 printf("pb1--%d\r\n",1);
-		}	  
+    if(gpio_output_bit_get(GPIOB,GPIO_PIN_1))
+    {
+                printf("pb1--%d\r\n",1);
+    }	  
     if(++ u8delayCanTxCnt > 1)                                              //定时2ms检�?CAN发送队�?
     {
         u8delayCanTxCnt = 0;
         u8CanTxTimerFlag = 1;
-    } 
-		
-		    if(++ u8LedCnt >= 1)  // 50ms * 10 = 500ms
-    {
-        u8LedCnt = 0;
-        // 切换PB3状�?
-        if(gpio_output_bit_get(GPIOB, GPIO_PIN_6))
-        {
-            gpio_bit_reset(GPIOB, GPIO_PIN_6);  // 熄灭
-        }
-        else
-        {
-            gpio_bit_set(GPIOB, GPIO_PIN_6);    // 点亮
-        }
-    } 
+    } 	
+
 }
 //-----------------------------------------------------------
 //Description    : ��ʱ5ms��������

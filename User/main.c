@@ -50,7 +50,7 @@ int main(void)
     Can0SendQueueInit(&StCan0TxQueueMsg);
 	can0_gpio_config();
 	can0_config(&config);	
-	adc_config();
+	//adc_config();
 	KeyInit();
 	
 	// PB3杩愯?屾寚绀虹伅鍒濆?嬪寲
@@ -65,7 +65,7 @@ int main(void)
 	TIM1_Init(10,12500);									//瀹氭椂鍣?3鍒濆?嬪寲 鍒嗛?戞暟10000 璁℃暟10  瀹氭椂1ms (100MHz绯荤粺鏃堕挓)
 	
 	// WS2812B初始化必须在最后，避免被其他GPIO配置覆盖
-	//WS2812B_Init();
+	WS2812B_Init();
 	
 	// 测试PWM输出 - 验证TIMER3 PWM是否正常工作
 	//WS2812B_Hardware_Test(); // 先测试硬件连接
@@ -74,8 +74,8 @@ int main(void)
 	
 
 	// PB6 485鏂瑰悜鎺у埗寮曡剼鍒濆?嬪寲
-	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
-	gpio_bit_reset(GPIOB, GPIO_PIN_6);  // 鍒濆?嬬姸鎬佷负鎺ユ敹妯″紡
+	// gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_6);
+	// gpio_bit_reset(GPIOB, GPIO_PIN_6);  // 鍒濆?嬬姸鎬佷负鎺ユ敹妯″紡
 		
 	while(1)
 	{

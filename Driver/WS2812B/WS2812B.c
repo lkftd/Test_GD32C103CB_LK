@@ -16,7 +16,7 @@ void TIM3_PWM_Init(void) {
     rcu_periph_clock_enable(RCU_AF);       // 必须使能复用功能时钟
     
     // 配置TIMER3_CH0重映射到PB6 (TIMER3_CH0默认是PA6，需要重映射到PB6)
-    gpio_pin_remap_config(GPIO_TIMER3_REMAP, ENABLE);
+    //gpio_pin_remap_config(GPIO_TIMER3_REMAP, ENABLE);
     
     // 配置PB6为复用推挽输出(TIMER3_CH0功能) PB6---TIMER3的通道0
     gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
@@ -95,13 +95,8 @@ void WS2812_DMA_Init(void) {
 // WS2812B初始化函数
 void WS2812B_Init(void) {
     // 强制重新配置PB6为复用推挽输出（防止被其他代码覆盖）
-    gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
-    
-    // 直接寄存器操作强制配置PB6
-    uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
-    ctl0 &= ~(0xF << 24);  // 清除PB6配置位(24-27)
-    ctl0 |= (0xB << 24);   // 设置PB6为复用推挽输出，50MHz (1011)
-    GPIO_CTL0(WS2812_PORT) = ctl0;
+    gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);  
+
     
     TIM3_PWM_Init(); // 初始化PWM定时器
     //WS2812_DMA_Init(); // 初始化DMA传输
