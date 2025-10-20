@@ -3,7 +3,7 @@
 <title>Static Call Graph - [./.rtt-studio/Debug\rtthread.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ./.rtt-studio/Debug\rtthread.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon Oct 20 16:07:17 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon Oct 20 16:42:50 2025
 <BR><P>
 <H3>Maximum Stack Usage =        488 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -828,12 +828,14 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[a1]"></a>Timer1msProFunction</STRONG> (Thumb, 64 bytes, Stack size 8 bytes, timer_pro.o(i.Timer1msProFunction))
+<P><STRONG><a name="[a1]"></a>Timer1msProFunction</STRONG> (Thumb, 112 bytes, Stack size 8 bytes, timer_pro.o(i.Timer1msProFunction))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = Timer1msProFunction &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_bit_get
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
 <LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_adc_pa4_voltage_mv
 <LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_adc_pa4_raw_value
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_reset
 <LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -843,11 +845,10 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[a5]"></a>Timer50msProFunction</STRONG> (Thumb, 118 bytes, Stack size 8 bytes, timer_pro.o(i.Timer50msProFunction))
+<P><STRONG><a name="[a5]"></a>Timer50msProFunction</STRONG> (Thumb, 70 bytes, Stack size 8 bytes, timer_pro.o(i.Timer50msProFunction))
 <BR><BR>[Stack]<UL><LI>Max Depth = 272<LI>Call Chain = Timer50msProFunction &rArr; CanTestMsg &rArr; Can0TxInsQueue &rArr; __2printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_bit_get
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_input_bit_get
+<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_input_bit_get
 <LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
 <LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CanTestMsg
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Uart0DMASendFunction
@@ -1504,6 +1505,7 @@ Global Symbols
 <LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;check_voltage_and_control_pb1
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_config
 <LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer50msProFunction
+<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1msProFunction
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
@@ -1511,6 +1513,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485A_TX_ENABLE
 <LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;check_voltage_and_control_pb1
 <LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer50msProFunction
+<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1msProFunction
 </UL>
 
 <P><STRONG><a name="[89]"></a>gpio_init</STRONG> (Thumb, 188 bytes, Stack size 20 bytes, gd32c10x_gpio.o(i.gpio_init))
@@ -1531,7 +1534,6 @@ Global Symbols
 
 <P><STRONG><a name="[a4]"></a>gpio_output_bit_get</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32c10x_gpio.o(i.gpio_output_bit_get))
 <BR><BR>[Called By]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;check_voltage_and_control_pb1
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer50msProFunction
 <LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1msProFunction
 </UL>
 
