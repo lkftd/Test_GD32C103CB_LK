@@ -3,7 +3,8 @@
 
 // DMA缓冲区:存储每个LED的24位数据(每个颜色通道8位,共GRB三个通道)
 // 大小为LED数量×24,因为每个LED需要24个PWM脉冲来传输颜色数据
-uint16_t dma_buffer[LED_NUM * 24] = {0}; // 初始化清零 LED_NUM为自己灯的个数
+// 使用__attribute__((aligned(4)))确保内存对齐，提高DMA传输稳定性
+uint16_t dma_buffer[LED_NUM * 24] __attribute__((aligned(4))) = {0}; // 初始化清零 LED_NUM为自己灯的个数
 
 // 定时器PWM初始化:配置TIMER3产生WS2812B所需的基础时序
 void TIM3_PWM_Init(void) {
@@ -49,7 +50,7 @@ void TIM3_PWM_Init(void) {
     timer_ocintpara.ocnidlestate = TIMER_OCN_IDLE_STATE_LOW;
     timer_channel_output_config(WS2812_TIM, WS2812_TIM_CH, &timer_ocintpara);
     
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, PWM_PERIOD/3); // 50%占空比
+    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0); // 50%占空比
     timer_channel_output_mode_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_MODE_PWM1); // PWM模式1
     timer_channel_output_shadow_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_SHADOW_DISABLE);
     timer_channel_output_fast_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_FAST_DISABLE);
@@ -88,7 +89,7 @@ void WS2812_DMA_Init(void) {
     // 使能TIMER3_CH0的DMA请求(定时器溢出时触发DMA传输)
     timer_dma_enable(WS2812_TIM, TIMER_DMA_CH0D);
     
-    // 使能DMA通道2
+    // 使能DMA通道2 
     dma_channel_enable(DMA0, WS2812_DMA);
 }
 
@@ -96,58 +97,12 @@ void WS2812_DMA_Init(void) {
 void WS2812B_Init(void) {
     // 强制重新配置PB6为复用推挽输出（防止被其他代码覆盖）
     gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);  
-
-    
     TIM3_PWM_Init(); // 初始化PWM定时器
-    //WS2812_DMA_Init(); // 初始化DMA传输
-    
+    WS2812_DMA_Init(); // 初始化DMA传输
 
-    // 验证GPIO配置
-    SEGGER_RTT_printf(0, "WS2812B_Init GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
 }
 
-// 测试PWM输出函数 - 用于验证TIMER3 PWM是否正常工作
-void WS2812B_Test_PWM(void) {
-    // 设置50%占空比进行测试
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, PWM_PERIOD/2); // 50%占空比
-    delay_1ms(1000); // 保持1秒
-    
-    // 设置25%占空比进行测试
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, PWM_PERIOD/4); // 25%占空比
-    delay_1ms(1000); // 保持1秒
-    
-    // 设置75%占空比进行测试
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, PWM_PERIOD*3/4); // 75%占空比
-    delay_1ms(1000); // 保持1秒
-    
-    // 回到50%占空比
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, PWM_PERIOD/2); // 50%占空比
-}
 
-// 简单PWM测试函数：800kHz 50%占空比
-void WS2812B_Simple_PWM(void) {
-    // 强制重新配置PB6为复用推挽输出
-    gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
-    
-    // 直接寄存器操作强制配置PB6
-    uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
-    ctl0 &= ~(0xF << 24);  // 清除PB6配置位(24-27)
-    ctl0 |= (0xB << 24);   // 设置PB6为复用推挽输出，50MHz (1011)
-    GPIO_CTL0(WS2812_PORT) = ctl0;
-    
-    // 设置50%占空比：比较值 = 周期值/2 = 125/2 = 62
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, PWM_PERIOD/2);
-    
-    // 输出调试信息
-    //SEGGER_RTT_printf(0, "PWM配置: 频率=800kHz, 占空比=50%%\n");
-    SEGGER_RTT_printf(0, "PWM_PERIOD=%d, PWM_PERIOD/2=%d\n", PWM_PERIOD, PWM_PERIOD/2);
-    
-    // Check TIMER3 status
-    SEGGER_RTT_printf(0, "TIMER3_CTL0: 0x%08X\n", (unsigned int)TIMER_CTL0(TIMER3));
-    SEGGER_RTT_printf(0, "TIMER3_CH0CV: 0x%08X\n", (unsigned int)TIMER_CH0CV(TIMER3));
-    SEGGER_RTT_printf(0, "TIMER3_CHCTL2: 0x%08X\n", (unsigned int)TIMER_CHCTL2(TIMER3));
-    SEGGER_RTT_printf(0, "GPIOB_CTL0: 0x%08X\n", (unsigned int)GPIO_CTL0(GPIOB));
-}
 
 // 设置LED颜色:将RGB转换为GRB格式并生成PWM占空比数据
 void Set_LED_Color (uint8_t led_num, uint8_t red, uint8_t green, uint8_t blue) {
@@ -169,24 +124,32 @@ void Set_LED_Color (uint8_t led_num, uint8_t red, uint8_t green, uint8_t blue) {
 
 // 更新LED显示:启动DMA传输并发送复位信号
 void WS2812_Update (void) {
+    // 先停止定时器，确保DMA配置期间没有PWM输出
+    timer_disable(WS2812_TIM);
+    
     // 禁用DMA - 设置传输数据量 - 清除残留标志 - 使能DMA,启动时序数据传输
     dma_channel_disable(DMA0, WS2812_DMA);
     dma_transfer_number_config(DMA0, WS2812_DMA, LED_NUM * 24);
     dma_flag_clear(DMA0, WS2812_DMA, DMA_FLAG_FTF);
+    
+    // 重新启动定时器，确保与DMA同步
+    timer_enable(WS2812_TIM);
     dma_channel_enable(DMA0, WS2812_DMA);
     
     // 阻塞等待 DMA 传完所有数据,确保 WS2812B 接收完整
     uint32_t timeout = 0xFFFF;
+    SEGGER_RTT_printf(0, "system_tick1: %d\n", (unsigned int)get_system_tick());
     while (!dma_flag_get(DMA0, WS2812_DMA, DMA_FLAG_FTF) && timeout--);
+    SEGGER_RTT_printf(0, "system_tick2: %d\n", (unsigned int)get_system_tick());
     dma_flag_clear(DMA0, WS2812_DMA, DMA_FLAG_FTF);
     
     // 生效阶段:停止定时器+强制拉低引脚,发送 ≥50?s 复位信号,让 LED 显示目标颜色
     timer_disable(WS2812_TIM);
     gpio_bit_reset(WS2812_PORT, WS2812_PIN);
-    delay_us(200);
-    
+    delay_us(125);
+    SEGGER_RTT_printf(0, "system_tick3: %d\n", (unsigned int)get_system_tick());
     // 重置定时器参数,为下一次颜色更新做准备
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0);
+    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 125);
     timer_enable(WS2812_TIM);
 }
 
@@ -291,43 +254,4 @@ void Simple_Fade (uint8_t r1, uint8_t g1, uint8_t bl, uint8_t r2, uint8_t g2, ui
     }
 }
 
-// 硬件连接测试：直接控制PB6输出
-void WS2812B_Hardware_Test(void) {
-    // 停止定时器
-    timer_disable(WS2812_TIM);
-    
-    // 配置PB6为普通GPIO输出
-    gpio_init(WS2812_PORT, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
-    
-    SEGGER_RTT_printf(0, "Starting hardware connection test...\n");
-    
-    // Test high level
-    gpio_bit_set(WS2812_PORT, WS2812_PIN);
-    SEGGER_RTT_printf(0, "PB6 set to HIGH\n");
-    delay_1ms(1000); // Hold for 1 second
-    
-    // Test low level
-    gpio_bit_reset(WS2812_PORT, WS2812_PIN);
-    SEGGER_RTT_printf(0, "PB6 set to LOW\n");
-    delay_1ms(1000); // Hold for 1 second
-    
-    // Fast switching test
-    for(int i = 0; i < 10; i++) {
-        gpio_bit_set(WS2812_PORT, WS2812_PIN);
-        delay_us(500); // 500us high level
-        gpio_bit_reset(WS2812_PORT, WS2812_PIN);
-        delay_us(500); // 500us low level
-    }
-    
-    SEGGER_RTT_printf(0, "Hardware connection test completed\n");
-    
-    // 重新配置为TIMER3_CH0
-    gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
-    uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
-    ctl0 &= ~(0xF << 24);
-    ctl0 |= (0xB << 24);
-    GPIO_CTL0(WS2812_PORT) = ctl0;
-    
-    // 重新启动定时器
-    timer_enable(WS2812_TIM);
-}
+

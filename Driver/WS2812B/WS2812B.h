@@ -12,14 +12,12 @@
 #define LED_NUM 81                   // 81位LED,修改为自己数量的值
 
 // PWM时序参数(100MHz系统时钟)
-#define PWM_PERIOD 125               // 100MHz/125=800kHz
-#define T0H 40                       // 0码高电平时间(~0.4?s)
-#define T1H 80                       // 1码高电平时间(~0.8μs)
+#define PWM_PERIOD 125               // 100MHz/125=800kHz 1.25us
+#define T0H 82                       // 0码高电平时间(0.4μs)
+#define T1H 42                       // 1码高电平时间(0.8μs)
 
 // 函数声明
 void WS2812B_Init(void);
-void WS2812B_Test_PWM(void); // 测试PWM输出函数
-void WS2812B_Hardware_Test(void); // 硬件连接测试函数
 void Set_LED_Color (uint8_t led_num, uint8_t red, uint8_t green, uint8_t blue); // 设置LED颜色
 void WS2812_Update (void); // 更新LED数据
 void Color_LED (uint8_t red, uint8_t green, uint8_t blue); //固定颜色
