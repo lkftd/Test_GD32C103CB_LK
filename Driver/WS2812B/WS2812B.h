@@ -12,7 +12,7 @@
 #define LED_NUM 81                   // 81位LED,修改为自己数量的值
 
 // PWM时序参数(100MHz系统时钟)
-#define PWM_PERIOD 1249               // 100MHz/125=800kHz
+#define PWM_PERIOD 125               // 100MHz/125=800kHz
 #define T0H 40                       // 0码高电平时间(~0.4?s)
 #define T1H 80                       // 1码高电平时间(~0.8μs)
 

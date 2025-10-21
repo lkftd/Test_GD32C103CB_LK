@@ -62,7 +62,7 @@ int main(void)
 	gpio_init(GPIOA, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_8);
 	gpio_bit_reset(GPIOA, GPIO_PIN_8);  // 鍒濆?嬬姸鎬佷负鎺ユ敹妯″紡
 	
-	TIM1_Init(10,12500);									//瀹氭椂鍣?3鍒濆?嬪寲 鍒嗛?戞暟10000 璁℃暟10  瀹氭椂1ms (100MHz绯荤粺鏃堕挓)
+	TIM1_Init(10,10000);									//瀹氭椂鍣?3鍒濆?嬪寲 鍒嗛?戞暟10000 璁℃暟10  瀹氭椂1ms (100MHz绯荤粺鏃堕挓)
 	
 	// WS2812B初始化必须在最后，避免被其他GPIO配置覆盖
 	WS2812B_Init();

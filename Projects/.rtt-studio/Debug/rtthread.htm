@@ -3,7 +3,7 @@
 <title>Static Call Graph - [./.rtt-studio/Debug\rtthread.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ./.rtt-studio/Debug\rtthread.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon Oct 20 19:43:49 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Tue Oct 21 10:06:34 2025
 <BR><P>
 <H3>Maximum Stack Usage =        488 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -847,7 +847,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[a9]"></a>TIM3_PWM_Init</STRONG> (Thumb, 238 bytes, Stack size 40 bytes, ws2812b.o(i.TIM3_PWM_Init))
+<P><STRONG><a name="[a9]"></a>TIM3_PWM_Init</STRONG> (Thumb, 234 bytes, Stack size 40 bytes, ws2812b.o(i.TIM3_PWM_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 424<LI>Call Chain = TIM3_PWM_Init &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;timer_init
@@ -905,10 +905,11 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[b6]"></a>Timer50msProFunction</STRONG> (Thumb, 70 bytes, Stack size 8 bytes, timer_pro.o(i.Timer50msProFunction))
+<P><STRONG><a name="[b6]"></a>Timer50msProFunction</STRONG> (Thumb, 118 bytes, Stack size 8 bytes, timer_pro.o(i.Timer50msProFunction))
 <BR><BR>[Stack]<UL><LI>Max Depth = 272<LI>Call Chain = Timer50msProFunction &rArr; CanTestMsg &rArr; Can0TxInsQueue &rArr; __2printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_input_bit_get
+<BR>[Calls]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_output_bit_get
+<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_input_bit_get
 <LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gpio_bit_set
 <LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CanTestMsg
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Uart0DMASendFunction
@@ -1508,6 +1509,7 @@ Global Symbols
 
 <P><STRONG><a name="[b5]"></a>gpio_output_bit_get</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, gd32c10x_gpio.o(i.gpio_output_bit_get))
 <BR><BR>[Called By]<UL><LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;check_voltage_and_control_pb1
+<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer50msProFunction
 <LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Timer1msProFunction
 </UL>
 

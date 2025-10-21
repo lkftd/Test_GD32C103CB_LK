@@ -78,7 +78,7 @@ void Timer50msProFunction(void)
 {
    //static uint32_t u32SysRunCnt = 0;
    static uint8_t u8DelayCnt = 0;
-   //static uint8_t u8LedCnt = 0;  // LED指示�?计数�?
+   static uint8_t u8LedCnt = 0;  // LED指示�?计数�?
    static uint8_t u8Buffer[8] ={0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88};
     if(++ u8DelayCnt > 59)
     {
@@ -97,19 +97,19 @@ void Timer50msProFunction(void)
     }
     
     // PB3运�?�指示灯控制 - 500ms�?�?500ms�?
-    // if(++ u8LedCnt >= 10)  // 50ms * 10 = 500ms
-    // {
-    //     u8LedCnt = 0;
-    //     // 切换PB3状�?
-    //     if(gpio_output_bit_get(GPIOB, GPIO_PIN_6))
-    //     {
-    //         gpio_bit_reset(GPIOB, GPIO_PIN_6);  // 熄灭
-    //     }
-    //     else
-    //     {
-    //         gpio_bit_set(GPIOB, GPIO_PIN_6);    // 点亮
-    //     }
-    // }     
+    if(++ u8LedCnt >= 10)  // 50ms * 10 = 500ms
+    {
+        u8LedCnt = 0;
+        // 切换PB3状�?
+        if(gpio_output_bit_get(GPIOB, GPIO_PIN_3))
+        {
+            gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 熄灭
+        }
+        else
+        {
+            gpio_bit_set(GPIOB, GPIO_PIN_3);    // 点亮
+        }
+    }     
 }
 //-----------------------------------------------------------
 //Description    : ��ʱ100ms��������
