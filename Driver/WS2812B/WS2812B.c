@@ -50,7 +50,7 @@ void TIM3_PWM_Init(void) {
     timer_ocintpara.ocnidlestate = TIMER_OCN_IDLE_STATE_LOW;
     timer_channel_output_config(WS2812_TIM, WS2812_TIM_CH, &timer_ocintpara);
     
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0); // 50%占空比
+    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 125); // 50%占空比
     timer_channel_output_mode_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_MODE_PWM1); // PWM模式1
     timer_channel_output_shadow_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_SHADOW_DISABLE);
     timer_channel_output_fast_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_FAST_DISABLE);
