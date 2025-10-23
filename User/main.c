@@ -112,7 +112,7 @@ int main(void)
         // }
 		if(test == 0)
 		{
-			Color_LED(0, 0, 255);//GRB 
+			Color_LED(255, 0, 0);//GRB  255 
 		}
         else if(test == 1)
 		{

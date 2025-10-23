@@ -166,7 +166,7 @@ void WS2812_Update (void) {
     delay_us(250);
     SEGGER_RTT_printf(0, "system_tick3: %d\n", (unsigned int)get_system_tick());
     // 重置定时器参数,为下一次颜色更新做准备
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0);
+    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 125);
     timer_enable(WS2812_TIM);
 }
 
