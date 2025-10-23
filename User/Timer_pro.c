@@ -93,7 +93,7 @@ void Timer50msProFunction(void)
             gpio_bit_set(GPIOA,GPIO_PIN_9);     
         } 
         CanTestMsg();		
-				Uart0DMASendFunction(u8Buffer,8);
+		Uart0DMASendFunction(u8Buffer,8);
     }
     
     // PB3è¿è?ŒæŒ‡ç¤ºç¯æ§åˆ¶ - 500msäº?ï¼?500msç?
