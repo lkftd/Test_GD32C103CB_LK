@@ -23,13 +23,13 @@ void TIM3_PWM_Init(void) {
     gpio_init(WS2812_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, WS2812_PIN);
     
     // 直接寄存器操作强制配置PB6为复用推挽输出
-    uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
-    ctl0 &= ~(0xF << 24);  // 清除PB6配置位(24-27)
-    ctl0 |= (0xB << 24);   // 设置PB6为复用推挽输出，50MHz (1011)
-    GPIO_CTL0(WS2812_PORT) = ctl0;
+    // uint32_t ctl0 = GPIO_CTL0(WS2812_PORT);
+    // ctl0 &= ~(0xF << 24);  // 清除PB6配置位(24-27)
+    // ctl0 |= (0xB << 24);   // 设置PB6为复用推挽输出，50MHz (1011)
+    // GPIO_CTL0(WS2812_PORT) = ctl0;
     
-    // 确保重映射配置生效
-    delay_1ms(1);
+    // // 确保重映射配置生效
+    // delay_1ms(1);
     
     // 定时器时基配置(决定PWM周期)
     timer_deinit(WS2812_TIM);
@@ -50,12 +50,18 @@ void TIM3_PWM_Init(void) {
     timer_ocintpara.ocnidlestate = TIMER_OCN_IDLE_STATE_LOW;
     timer_channel_output_config(WS2812_TIM, WS2812_TIM_CH, &timer_ocintpara);
     
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 125); // 50%占空比
+    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0); // 50%占空比
     timer_channel_output_mode_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_MODE_PWM1); // PWM模式1
     timer_channel_output_shadow_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_SHADOW_DISABLE);
     timer_channel_output_fast_config(WS2812_TIM, WS2812_TIM_CH, TIMER_OC_FAST_DISABLE);
     
     timer_auto_reload_shadow_enable(WS2812_TIM); // 使能自动重装载
+    // 选择更新事件作为DMA请求源（定时器溢出时触发DMA传输）
+    timer_channel_dma_request_source_select(WS2812_TIM, TIMER_DMAREQUEST_UPDATEEVENT);
+    
+    // 使能更新事件DMA请求
+    timer_dma_enable(WS2812_TIM, TIMER_DMA_UPD);
+    //timer_dma_enable(WS2812_TIM, TIMER_DMA_CH0D);
     timer_enable(WS2812_TIM); // 启动定时器
     
     // Verify timer startup status and remap configuration
@@ -83,12 +89,20 @@ void WS2812_DMA_Init(void) {
     dma_init_struct.periph_addr = (uint32_t)&TIMER_CH0CV(WS2812_TIM); // 目标外设地址:TIMER3比较寄存器0
     dma_init_struct.periph_inc = DMA_PERIPH_INCREASE_DISABLE; // 外设地址不递增
     dma_init_struct.periph_width = DMA_PERIPHERAL_WIDTH_16BIT; // 外设数据宽度:
-    dma_init_struct.priority = DMA_PRIORITY_HIGH; // 高优先级,保证时序准确
+    dma_init_struct.priority = DMA_PRIORITY_ULTRA_HIGH; // 最高优先级,保证时序准确
     dma_init(DMA0, WS2812_DMA, &dma_init_struct);
     
-    // 使能TIMER3_CH0的DMA请求(定时器溢出时触发DMA传输)
-    timer_dma_enable(WS2812_TIM, TIMER_DMA_CH0D);
+    // 选择更新事件作为DMA请求源（定时器溢出时触发DMA传输）
+    timer_channel_dma_request_source_select(WS2812_TIM, TIMER_DMAREQUEST_UPDATEEVENT);
     
+    // 使能更新事件DMA请求
+    //timer_dma_enable(WS2812_TIM, TIMER_DMA_UPD);
+    // timer_dma_enable(WS2812_TIM, TIMER_DMA_CH0D);    // 选择更新事件作为DMA请求源（定时器溢出时触发DMA传输）
+    // timer_channel_dma_request_source_select(WS2812_TIM, TIMER_DMAREQUEST_UPDATEEVENT);
+    
+    // 使能更新事件DMA请求
+    //timer_dma_enable(WS2812_TIM, TIMER_DMA_UPD);
+    timer_dma_enable(WS2812_TIM, TIMER_DMA_CH0D);
     // 使能DMA通道2 
     dma_channel_enable(DMA0, WS2812_DMA);
 }
@@ -125,15 +139,18 @@ void Set_LED_Color (uint8_t led_num, uint8_t red, uint8_t green, uint8_t blue) {
 // 更新LED显示:启动DMA传输并发送复位信号
 void WS2812_Update (void) {
     // 先停止定时器，确保DMA配置期间没有PWM输出
-    timer_disable(WS2812_TIM);
+    //timer_disable(WS2812_TIM);
     
     // 禁用DMA - 设置传输数据量 - 清除残留标志 - 使能DMA,启动时序数据传输
     dma_channel_disable(DMA0, WS2812_DMA);
     dma_transfer_number_config(DMA0, WS2812_DMA, LED_NUM * 24);
     dma_flag_clear(DMA0, WS2812_DMA, DMA_FLAG_FTF);
     
+    // 预加载第一个CCR值，减少DMA传输延迟
+    //timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, dma_buffer[0]);
+    
     // 重新启动定时器，确保与DMA同步
-    timer_enable(WS2812_TIM);
+    //timer_enable(WS2812_TIM);
     dma_channel_enable(DMA0, WS2812_DMA);
     
     // 阻塞等待 DMA 传完所有数据,确保 WS2812B 接收完整
@@ -146,10 +163,10 @@ void WS2812_Update (void) {
     // 生效阶段:停止定时器+强制拉低引脚,发送 ≥50?s 复位信号,让 LED 显示目标颜色
     timer_disable(WS2812_TIM);
     gpio_bit_reset(WS2812_PORT, WS2812_PIN);
-    delay_us(125);
+    delay_us(250);
     SEGGER_RTT_printf(0, "system_tick3: %d\n", (unsigned int)get_system_tick());
     // 重置定时器参数,为下一次颜色更新做准备
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 125);
+    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0);
     timer_enable(WS2812_TIM);
 }
 
