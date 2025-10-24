@@ -19,7 +19,7 @@
 #include <stdbool.h>
 
 /* RS485硬件配置 */
-#define RS485_USART            USART1
+#define RS485_USART            USART0
 #define RS485_GPIO_PORT        GPIOA
 #define RS485_TX_PIN           GPIO_PIN_9
 #define RS485_RX_PIN           GPIO_PIN_10
@@ -60,7 +60,7 @@
 #define MODBUS_DISCRETE_START_ADDR    0x0000       // 离散输入起始地址
 #define MODBUS_DISCRETE_COUNT         16           // 离散输入数量
 #define MODBUS_HOLDING_START_ADDR     0x0001       // 保持寄存器起始地址（LED控制）
-#define MODBUS_HOLDING_COUNT          4            // 保持寄存器数量
+#define MODBUS_HOLDING_COUNT          80            // 保持寄存器数量
 #define MODBUS_INPUT_START_ADDR       0x0000       // 输入寄存器起始地址
 #define MODBUS_INPUT_COUNT            16           // 输入寄存器数量
 
@@ -109,6 +109,7 @@ extern rs485_slave_t g_rs485_slave;
 void RS485_Slave_Init(void);
 void RS485_Slave_Process(void);
 void RS485_Slave_Receive_Byte(uint8_t byte);
+void RS485_Slave_Process_Received_Data(uint8_t *data, uint16_t len);  // 新增：处理接收数据
 void RS485_Slave_Send_Response(uint8_t *data, uint16_t len);
 void RS485_Slave_Set_Direction(bool tx_enable);
 uint16_t RS485_Slave_Calculate_CRC(uint8_t *data, uint16_t len);

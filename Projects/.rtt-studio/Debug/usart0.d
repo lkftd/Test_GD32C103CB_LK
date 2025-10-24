@@ -53,3 +53,5 @@
 ./.rtt-studio/debug\usart0.o: ..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h
 ./.rtt-studio/debug\usart0.o: D:\Keil_v536\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 ./.rtt-studio/debug\usart0.o: ..\Driver\WS2812B\WS2812B.h
+./.rtt-studio/debug\usart0.o: ..\Driver\USART\../RS485/RS485_Slave.h
+./.rtt-studio/debug\usart0.o: D:\Keil_v536\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h

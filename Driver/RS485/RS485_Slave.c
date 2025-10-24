@@ -4,83 +4,110 @@
  * @author LED Driver Team
  * @date 2024
  * @version 1.0
+ * @note 实现完整的Modbus RTU从机功能，支持LED灯板控制
  */
 
 #include "RS485_Slave.h"
 #include "systick.h"
+#include "Timer.h" 
 #include <string.h>
 #include <stdlib.h>
+#include <stddef.h>  // for NULL
 
 /* 全局变量 */
-rs485_slave_t g_rs485_slave;
+rs485_slave_t g_rs485_slave;                                // RS485从机状态结构体
 
 /* 寄存器数据存储 */
-static uint8_t coils[MODBUS_COIL_COUNT];                    // 线圈状态
-static uint8_t discrete_inputs[MODBUS_DISCRETE_COUNT];      // 离散输入
-static uint16_t holding_registers[MODBUS_HOLDING_COUNT];    // 保持寄存器（LED控制）
+static uint8_t coils[MODBUS_COIL_COUNT];                    // 线圈状态寄存器
+static uint8_t discrete_inputs[MODBUS_DISCRETE_COUNT];      // 离散输入寄存器
+static uint16_t holding_registers[MODBUS_HOLDING_COUNT];    // 保持寄存器（LED控制专用）
 static uint16_t input_registers[MODBUS_INPUT_COUNT];        // 输入寄存器
 
 /* LED控制数据 */
-static uint8_t led_red = 0;                                 // 红色分量
-static uint8_t led_green = 0;                               // 绿色分量
-static uint8_t led_blue = 0;                                // 蓝色分量
-static uint16_t led_delay = 500;                            // 闪烁延时(ms)
+static uint8_t led_red = 0;                                 // 红色分量 (0-255)
+static uint8_t led_green = 0;                               // 绿色分量 (0-255)
+static uint8_t led_blue = 0;                                // 蓝色分量 (0-255)
+static uint16_t led_delay = 500;                            // 闪烁延时时间(ms)
 
 /* 私有函数声明 */
-static void RS485_GPIO_Init(void);
-static void RS485_USART_Init(void);
-static void RS485_Timer_Init(void);
-static void RS485_Process_Received_Frame(void);
-static void RS485_Reset_State(void);
-static uint32_t RS485_Get_Current_Time(void);
+static void RS485_GPIO_Init(void);                          // GPIO初始化
+static void RS485_USART_Init(void);                         // USART初始化
+static void RS485_Timer_Init(void);                         // 定时器初始化
+static void RS485_Process_Received_Frame(void);             // 处理接收到的帧
+static void RS485_Reset_State(void);                        // 重置状态
+static uint32_t RS485_Get_Current_Time(void);               // 获取当前时间
+
+/**
+ * @brief RS485数据接收处理函数
+ * @param data 接收到的数据缓冲区
+ * @param len 数据长度
+ * @note 在USART0中断中调用，处理RS485 Modbus数据
+ */
+void RS485_Slave_Process_Received_Data(uint8_t *data, uint16_t len)
+{
+    /* 逐字节处理接收到的数据 */
+    for(uint16_t i = 0; i < len; i++)
+    {
+        RS485_Slave_Receive_Byte(data[i]);
+    }
+    
+    /* 如果接收到数据，标记帧接收完成 */
+    if(len > 0 && g_rs485_slave.rx_len > 0)
+    {
+        g_rs485_slave.frame_received = true;
+        g_rs485_slave.state = RS485_STATE_PROCESSING;
+    }
+}
 
 /**
  * @brief RS485从机初始化
+ * @note 初始化硬件和软件状态，配置USART1用于RS485通讯
  */
 void RS485_Slave_Init(void)
 {
     /* 初始化全局结构体 */
     memset(&g_rs485_slave, 0, sizeof(rs485_slave_t));
-    g_rs485_slave.state = RS485_STATE_IDLE;
+    g_rs485_slave.state = RS485_STATE_IDLE;                    // 设置初始状态为空闲
     
     /* 初始化寄存器数据 */
-    memset(coils, 0, sizeof(coils));
-    memset(discrete_inputs, 0, sizeof(discrete_inputs));
-    memset(holding_registers, 0, sizeof(holding_registers));
-    memset(input_registers, 0, sizeof(input_registers));
+    memset(coils, 0, sizeof(coils));                           // 清零线圈状态
+    memset(discrete_inputs, 0, sizeof(discrete_inputs));       // 清零离散输入
+    memset(holding_registers, 0, sizeof(holding_registers));   // 清零保持寄存器
+    memset(input_registers, 0, sizeof(input_registers));       // 清零输入寄存器
     
     /* 初始化LED控制数据 */
-    led_red = 0;
-    led_green = 0;
-    led_blue = 0;
-    led_delay = 500;  // 默认500ms延时
+    led_red = 0;                                               // 红色分量初始为0
+    led_green = 0;                                             // 绿色分量初始为0
+    led_blue = 0;                                              // 蓝色分量初始为0
+    led_delay = 500;                                           // 默认500ms延时
     
     /* 同步到保持寄存器 */
-    holding_registers[0] = led_red;      // 0x0001 - 红色分量
-    holding_registers[1] = led_green;    // 0x0002 - 绿色分量
-    holding_registers[2] = led_blue;     // 0x0003 - 蓝色分量
-    holding_registers[3] = led_delay;    // 0x0004 - 延时时间
+    holding_registers[0] = led_red;                            // 0x0001 - 红色分量
+    holding_registers[1] = led_green;                          // 0x0002 - 绿色分量
+    holding_registers[2] = led_blue;                           // 0x0003 - 蓝色分量
+    holding_registers[3] = led_delay;                          // 0x0004 - 延时时间
     
     /* 初始化硬件 */
-    RS485_GPIO_Init();
-    RS485_USART_Init();
-    RS485_Timer_Init();
+    RS485_GPIO_Init();                                         // 初始化GPIO引脚
+    RS485_USART_Init();                                        // 初始化USART1
+    RS485_Timer_Init();                                        // 初始化定时器
     
     /* 用户初始化 */
-    RS485_Slave_User_Init();
+    RS485_Slave_User_Init();                                   // 调用用户初始化函数
 }
 
 /**
  * @brief RS485从机主处理函数
+ * @note 在主循环中调用，处理Modbus帧和用户逻辑
  */
 void RS485_Slave_Process(void)
 {
-    uint32_t current_time = RS485_Get_Current_Time();
+    uint32_t current_time = RS485_Get_Current_Time();          // 获取当前时间
     
     switch(g_rs485_slave.state)
     {
         case RS485_STATE_IDLE:
-            /* 空闲状态，等待数据 */
+            /* 空闲状态，等待数据接收 */
             break;
             
         case RS485_STATE_RECEIVING:
@@ -89,50 +116,54 @@ void RS485_Slave_Process(void)
             {
                 if(g_rs485_slave.rx_len > 0)
                 {
+                    /* 超时且有数据，标记帧接收完成 */
                     g_rs485_slave.frame_received = true;
                     g_rs485_slave.state = RS485_STATE_PROCESSING;
                 }
                 else
                 {
+                    /* 超时且无数据，重置状态 */
                     RS485_Reset_State();
                 }
             }
             break;
             
         case RS485_STATE_PROCESSING:
-            /* 处理接收到的帧 */
+            /* 处理接收到的Modbus帧 */
             RS485_Process_Received_Frame();
-            g_rs485_slave.state = RS485_STATE_IDLE;
+            g_rs485_slave.state = RS485_STATE_IDLE;            // 处理完成后回到空闲状态
             break;
             
         case RS485_STATE_SENDING:
-            /* 发送状态，等待发送完成 */
+            /* 发送状态，等待发送完成（在中断中处理） */
             break;
             
         case RS485_STATE_ERROR:
-            /* 错误状态，重置 */
+            /* 错误状态，重置系统 */
             RS485_Reset_State();
             break;
             
         default:
+            /* 未知状态，重置系统 */
             RS485_Reset_State();
             break;
     }
     
-    /* 用户处理 */
+    /* 调用用户处理函数 */
     RS485_Slave_User_Process();
 }
 
 /**
  * @brief 接收单字节数据
  * @param byte 接收到的字节
+ * @note 在USART1中断中调用，处理Modbus帧的字节接收
  */
 void RS485_Slave_Receive_Byte(uint8_t byte)
 {
-    uint32_t current_time = RS485_Get_Current_Time();
+    uint32_t current_time = RS485_Get_Current_Time();          // 获取当前时间
     
-    /* 检查帧间隔时间 */
-    if((current_time - g_rs485_slave.last_rx_time) > 3) // 3.5字符时间
+    /* 检查帧间隔时间（3.5字符时间） */
+    if((current_time - g_rs485_slave.last_rx_time) > 3)
     {
         /* 新帧开始，重置接收缓冲区 */
         g_rs485_slave.rx_len = 0;
@@ -141,15 +172,16 @@ void RS485_Slave_Receive_Byte(uint8_t byte)
     /* 检查缓冲区溢出 */
     if(g_rs485_slave.rx_len >= MODBUS_MAX_FRAME_LEN)
     {
+        /* 缓冲区溢出，重置状态 */
         RS485_Reset_State();
         return;
     }
     
-    /* 存储接收到的字节 */
+    /* 存储接收到的字节到缓冲区 */
     g_rs485_slave.rx_buffer[g_rs485_slave.rx_len++] = byte;
-    g_rs485_slave.last_rx_time = current_time;
+    g_rs485_slave.last_rx_time = current_time;                 // 更新最后接收时间
     
-    /* 更新状态 */
+    /* 更新状态为接收中 */
     if(g_rs485_slave.state == RS485_STATE_IDLE)
     {
         g_rs485_slave.state = RS485_STATE_RECEIVING;
@@ -160,15 +192,17 @@ void RS485_Slave_Receive_Byte(uint8_t byte)
  * @brief 发送响应数据
  * @param data 发送数据指针
  * @param len 数据长度
+ * @note 发送Modbus响应帧，自动处理方向控制和状态管理
  */
 void RS485_Slave_Send_Response(uint8_t *data, uint16_t len)
 {
+    /* 检查数据长度 */
     if(len > MODBUS_MAX_FRAME_LEN)
     {
         return;
     }
     
-    /* 设置发送方向 */
+    /* 设置RS485为发送方向 */
     RS485_Slave_Set_Direction(true);
     
     /* 复制数据到发送缓冲区 */
@@ -178,33 +212,34 @@ void RS485_Slave_Send_Response(uint8_t *data, uint16_t len)
     /* 发送数据 */
     for(uint16_t i = 0; i < len; i++)
     {
-        usart_data_transmit(RS485_USART, g_rs485_slave.tx_buffer[i]);
-        while(RESET == usart_flag_get(RS485_USART, USART_FLAG_TBE));
+        usart_data_transmit(USART0, g_rs485_slave.tx_buffer[i]);
+        while(RESET == usart_flag_get(USART0, USART_FLAG_TBE));  // 等待发送缓冲区空
     }
     
-    /* 等待发送完成 */
-    while(RESET == usart_flag_get(RS485_USART, USART_FLAG_TC));
-    
-    /* 设置接收方向 */
+    // /* 等待发送完成 */
+     //while(RESET == usart_flag_get(USART0, USART_FLAG_TC));
+    delay_us(150);
+    /* 设置RS485为接收方向 */
     RS485_Slave_Set_Direction(false);
     
-    /* 更新状态 */
+    /* 更新状态为空闲 */
     g_rs485_slave.state = RS485_STATE_IDLE;
 }
 
 /**
  * @brief 设置RS485方向控制
  * @param tx_enable true-发送模式，false-接收模式
+ * @note 控制RS485收发器的工作模式
  */
 void RS485_Slave_Set_Direction(bool tx_enable)
 {
     if(tx_enable)
     {
-        gpio_bit_set(RS485_DE_PORT, RS485_DE_PIN);    // 发送模式
+        gpio_bit_set(RS485_DE_PORT, RS485_DE_PIN);    // 设置发送模式（DE=1）
     }
     else
     {
-        gpio_bit_reset(RS485_DE_PORT, RS485_DE_PIN);  // 接收模式
+        gpio_bit_reset(RS485_DE_PORT, RS485_DE_PIN);  // 设置接收模式（DE=0）
     }
 }
 
@@ -213,23 +248,24 @@ void RS485_Slave_Set_Direction(bool tx_enable)
  * @param data 数据指针
  * @param len 数据长度
  * @return CRC校验值
+ * @note 使用Modbus标准CRC16算法计算校验值
  */
 uint16_t RS485_Slave_Calculate_CRC(uint8_t *data, uint16_t len)
 {
-    uint16_t crc = 0xFFFF;
+    uint16_t crc = 0xFFFF;                                   // CRC初始值
     
     for(uint16_t i = 0; i < len; i++)
     {
-        crc ^= data[i];
-        for(uint8_t j = 0; j < 8; j++)
+        crc ^= (uint16_t)data[i];                                      // 异或当前字节
+        for(uint8_t j = 0; j < 8; j++)                       // 处理8位
         {
-            if(crc & 0x0001)
+            if(crc & 0x0001)                                 // 检查最低位
             {
-                crc = (crc >> 1) ^ 0xA001;
+                crc = (crc >> 1) ^ 0xA001;                   // 右移并异或多项式
             }
             else
             {
-                crc = crc >> 1;
+                crc = crc >> 1;                              // 仅右移
             }
         }
     }
@@ -242,66 +278,75 @@ uint16_t RS485_Slave_Calculate_CRC(uint8_t *data, uint16_t len)
  * @param data 数据指针
  * @param len 数据长度
  * @return true-校验通过，false-校验失败
+ * @note 验证Modbus帧的CRC校验是否正确
  */
 bool RS485_Slave_Verify_CRC(uint8_t *data, uint16_t len)
 {
+    /* 检查数据长度是否足够包含CRC */
     if(len < MODBUS_CRC_LEN)
     {
         return false;
     }
     
+    /* 提取接收到的CRC值（大端字节序） */
     uint16_t received_crc = (data[len-1] << 8) | data[len-2];
+    
+    /* 计算数据的CRC值 */
     uint16_t calculated_crc = RS485_Slave_Calculate_CRC(data, len - MODBUS_CRC_LEN);
     
+    /* 比较CRC值 */
     return (received_crc == calculated_crc);
 }
 
 /**
  * @brief 处理Modbus帧
+ * @note 解析接收到的Modbus帧并执行相应的功能码处理
  */
 void RS485_Slave_Process_Modbus_Frame(void)
 {
-    if(g_rs485_slave.rx_len < 4) // 最小帧长度
+    /* 检查最小帧长度 */
+    if(g_rs485_slave.rx_len < 4)
     {
         return;
     }
     
-    /* 验证CRC */
+    /* 验证CRC校验 */
     if(!RS485_Slave_Verify_CRC(g_rs485_slave.rx_buffer, g_rs485_slave.rx_len))
     {
-        return;
+        return;  // CRC校验失败，丢弃帧
     }
     
-    /* 检查从机地址 */
+    /* 检查从机地址是否匹配 */
     if(g_rs485_slave.rx_buffer[0] != MODBUS_SLAVE_ADDR)
     {
-        return;
+        return;  // 地址不匹配，丢弃帧
     }
     
-    uint8_t function_code = g_rs485_slave.rx_buffer[1];
-    uint16_t start_addr = (g_rs485_slave.rx_buffer[2] << 8) | g_rs485_slave.rx_buffer[3];
-    uint16_t quantity = 0;
+    /* 提取功能码和起始地址 */
+    uint8_t function_code = g_rs485_slave.rx_buffer[1];        // 功能码
+    uint16_t start_addr = (g_rs485_slave.rx_buffer[2] << 8) | g_rs485_slave.rx_buffer[3];  // 起始地址（大端字节序）
+    uint16_t quantity = 0;                                     // 数量
     
-    /* 根据功能码处理 */
+    /* 根据功能码执行相应的处理 */
     switch(function_code)
     {
-        case MODBUS_FC_READ_COILS:
-            if(g_rs485_slave.rx_len >= 8)
-            {
-                quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
-                RS485_Slave_Handle_Read_Coils(start_addr, quantity);
-            }
-            break;
+        // case MODBUS_FC_READ_COILS:                             // 0x01 - 读线圈状态
+        //     if(g_rs485_slave.rx_len >= 8)
+        //     {
+        //         quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
+        //         RS485_Slave_Handle_Read_Coils(start_addr, quantity);
+        //     }
+        //     break;
             
-        case MODBUS_FC_READ_DISCRETE:
-            if(g_rs485_slave.rx_len >= 8)
-            {
-                quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
-                RS485_Slave_Handle_Read_Discrete(start_addr, quantity);
-            }
-            break;
+        // case MODBUS_FC_READ_DISCRETE:                          // 0x02 - 读离散输入
+        //     if(g_rs485_slave.rx_len >= 8)
+        //     {
+        //         quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
+        //         RS485_Slave_Handle_Read_Discrete(start_addr, quantity);
+        //     }
+        //     break;
             
-        case MODBUS_FC_READ_HOLDING:
+        case MODBUS_FC_READ_HOLDING:                           // 0x03 - 读保持寄存器
             if(g_rs485_slave.rx_len >= 8)
             {
                 quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
@@ -309,23 +354,23 @@ void RS485_Slave_Process_Modbus_Frame(void)
             }
             break;
             
-        case MODBUS_FC_READ_INPUT:
-            if(g_rs485_slave.rx_len >= 8)
-            {
-                quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
-                RS485_Slave_Handle_Read_Input(start_addr, quantity);
-            }
-            break;
+        // case MODBUS_FC_READ_INPUT:                             // 0x04 - 读输入寄存器
+        //     if(g_rs485_slave.rx_len >= 8)
+        //     {
+        //         quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
+        //         RS485_Slave_Handle_Read_Input(start_addr, quantity);
+        //     }
+        //     break;
             
-        case MODBUS_FC_WRITE_SINGLE_COIL:
-            if(g_rs485_slave.rx_len >= 8)
-            {
-                uint16_t value = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
-                RS485_Slave_Handle_Write_Single_Coil(start_addr, (value == 0xFF00));
-            }
-            break;
+        // case MODBUS_FC_WRITE_SINGLE_COIL:                     // 0x05 - 写单个线圈
+        //     if(g_rs485_slave.rx_len >= 8)
+        //     {
+        //         uint16_t value = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
+        //         RS485_Slave_Handle_Write_Single_Coil(start_addr, (value == 0xFF00));
+        //     }
+        //     break;
             
-        case MODBUS_FC_WRITE_SINGLE_REG:
+        case MODBUS_FC_WRITE_SINGLE_REG:                       // 0x06 - 写单个寄存器
             if(g_rs485_slave.rx_len >= 8)
             {
                 uint16_t value = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
@@ -333,33 +378,43 @@ void RS485_Slave_Process_Modbus_Frame(void)
             }
             break;
             
-        case MODBUS_FC_WRITE_MULTIPLE_COILS:
-            if(g_rs485_slave.rx_len >= 9)
-            {
-                quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
-                uint8_t byte_count = g_rs485_slave.rx_buffer[6];
-                if(g_rs485_slave.rx_len >= (9 + byte_count))
-                {
-                    RS485_Slave_Handle_Write_Multiple_Coils(start_addr, quantity, &g_rs485_slave.rx_buffer[7]);
-                }
-            }
-            break;
+        // case MODBUS_FC_WRITE_MULTIPLE_COILS:                   // 0x0F - 写多个线圈
+        //     if(g_rs485_slave.rx_len >= 9)
+        //     {
+        //         quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
+        //         uint8_t byte_count = g_rs485_slave.rx_buffer[6];
+        //         if(g_rs485_slave.rx_len >= (9 + byte_count))
+        //         {
+        //             RS485_Slave_Handle_Write_Multiple_Coils(start_addr, quantity, &g_rs485_slave.rx_buffer[7]);
+        //         }
+        //     }
+        //     break;
             
-        case MODBUS_FC_WRITE_MULTIPLE_REGS:
+        case MODBUS_FC_WRITE_MULTIPLE_REGS:                    // 0x10 - 写多个寄存器
             if(g_rs485_slave.rx_len >= 9)
             {
                 quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
                 uint8_t byte_count = g_rs485_slave.rx_buffer[6];
                 if(g_rs485_slave.rx_len >= (9 + byte_count))
-                {
-                    uint16_t *reg_data = (uint16_t*)&g_rs485_slave.rx_buffer[7];
-                    RS485_Slave_Handle_Write_Multiple_Registers(start_addr, quantity, reg_data);
+                {   
+                    // 分配内存存储多个寄存器数据
+                    uint16_t *reg_data = (uint16_t*)malloc(quantity * sizeof(uint16_t));
+                    if(reg_data != NULL)
+                    {
+                        // 大端字节序：高字节在前，低字节在后
+                        for(uint16_t i = 0; i < quantity; i++)
+                        {
+                            reg_data[i] = (g_rs485_slave.rx_buffer[7 + i*2] << 8) | g_rs485_slave.rx_buffer[8 + i*2];
+                        }
+                        RS485_Slave_Handle_Write_Multiple_Registers(start_addr, quantity, reg_data);
+                        free(reg_data);
+                    }
                 }
             }
             break;
             
         default:
-            /* 不支持的功能码 */
+            /* 不支持的功能码，发送异常响应 */
             RS485_Slave_Send_Exception(function_code, MODBUS_EXCEPTION_ILLEGAL_FUNCTION);
             break;
     }
@@ -780,17 +835,14 @@ void RS485_Slave_Send_Exception(uint8_t function_code, uint8_t exception_code)
 
 /**
  * @brief GPIO初始化
+ * @note 配置RS485方向控制引脚，USART0引脚已在usart0.c中配置
  */
 static void RS485_GPIO_Init(void)
 {
     /* 使能GPIO时钟 */
     rcu_periph_clock_enable(RCU_GPIOA);
     
-    /* 配置USART引脚 */
-    gpio_init(RS485_GPIO_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, RS485_TX_PIN);
-    gpio_init(RS485_GPIO_PORT, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, RS485_RX_PIN);
-    
-    /* 配置方向控制引脚 */
+    /* 配置RS485方向控制引脚 */
     gpio_init(RS485_DE_PORT, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, RS485_DE_PIN);
     gpio_bit_reset(RS485_DE_PORT, RS485_DE_PIN);  // 初始为接收模式
 }
@@ -801,24 +853,28 @@ static void RS485_GPIO_Init(void)
 static void RS485_USART_Init(void)
 {
     /* 使能USART时钟 */
-    rcu_periph_clock_enable(RCU_USART1);
+    rcu_periph_clock_enable(RCU_USART0);
     
     /* 配置USART参数 */
     usart_deinit(RS485_USART);
     usart_baudrate_set(RS485_USART, RS485_BAUDRATE);
     usart_receive_config(RS485_USART, USART_RECEIVE_ENABLE);
     usart_transmit_config(RS485_USART, USART_TRANSMIT_ENABLE);
-    usart_parity_config(RS485_USART, RS485_PARITY);
+    usart_parity_config(RS485_USART, USART_PM_NONE);
     usart_word_length_set(RS485_USART, USART_WL_8BIT);
     usart_stop_bit_set(RS485_USART, USART_STB_1BIT);
     usart_hardware_flow_rts_config(RS485_USART, USART_RTS_DISABLE);
     usart_hardware_flow_cts_config(RS485_USART, USART_CTS_DISABLE);
-    
+    usart_dma_receive_config(USART0, USART_RECEIVE_DMA_ENABLE);
+    usart_dma_transmit_config(USART0, USART_TRANSMIT_DMA_ENABLE);
     /* 使能USART */
     usart_enable(RS485_USART);
     
-    /* 使能接收中断 */
-    usart_interrupt_enable(RS485_USART, USART_INT_RBNE);
+    /* 使能接收中断和空闲中断 */
+    nvic_irq_enable(USART0_IRQn, 6, 0);	
+    usart_interrupt_enable(RS485_USART, USART_INT_RBNE);        // 接收数据中断
+    usart_interrupt_enable(RS485_USART, USART_INT_IDLE);        // 空闲中断（帧结束检测）
+    usart_interrupt_enable(RS485_USART, USART_INT_TC);          // 发送完成中断
 }
 
 /**

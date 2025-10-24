@@ -42,6 +42,7 @@ int main(void)
 	config = flash_config; // 濡傞渶鍖哄垎涓插彛/CAN鍙?鍒嗗埆鐢?
 
 	systick_config();
+	RS485_Slave_Init();
 	//Exterl_Dev_GPIO_Config();
 	Uart0Init(config.baudrate, &config); 
 	//Uart2Init(DF_UART2_BAUD_RARE); //脮媒脢陆掳氓 碌梅脢脭麓庐驴脷 
@@ -66,6 +67,8 @@ int main(void)
 	
 	// WS2812B初始化必须在最后，避免被其他GPIO配置覆盖
 	WS2812B_Init();
+	
+	//RS485_Slave_Init();
 
 	//delay_1ms(2000); // 等待2秒
 
@@ -176,7 +179,7 @@ int main(void)
         }
         if(u8Gu8TaskDelayRunTab[1])   							        //5ms
         {
-			KeyScan();
+						KeyScan();
             Timer5msProFunction();
             u8Gu8TaskDelayRunTab[1] = 0x00;
             u8Gu8TaskDelayTimeTab[1] = DF_TASK2_TIMER;                  //杩愯?屽畬涓�娆★紝閲嶆柊璁℃椂 5*1ms=5ms
