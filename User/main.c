@@ -113,7 +113,7 @@ int main(void)
         // {
         //     test = 3;// 校验失败
         // }
-		if(test == 0)
+		if(test == 10)
 		{
 			Color_LED(255, 0, 0);//GRB  255 
 		}

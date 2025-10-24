@@ -10,6 +10,7 @@
 #include "RS485_Slave.h"
 #include "systick.h"
 #include "Timer.h" 
+#include "../WS2812B/WS2812B.h"  // 包含WS2812B驱动头文件
 #include <string.h>
 #include <stdlib.h>
 #include <stddef.h>  // for NULL
@@ -952,12 +953,65 @@ void RS485_Slave_User_Process(void)
     static uint32_t last_blink_time = 0;
     uint32_t current_time = get_system_tick();
     
-    /* LED闪烁逻辑示例 */
-    if(led_delay > 0 && (current_time - last_blink_time) >= led_delay)
+    /* LED控制逻辑 */
+    if(led_delay == 0)
     {
-        last_blink_time = current_time;
+        /* 常亮模式：delay=0表示常亮 */
+        Color_LED(led_green, led_red, led_blue);
+    }
+    else if(led_delay > 0)
+    {
+        /* 闪烁模式：delay>0表示闪烁间隔(ms) */
+        if((current_time - last_blink_time) >= led_delay)
+        {
+            last_blink_time = current_time;
+            
+            /* 闪烁逻辑：交替显示颜色和关闭 */
+            static uint8_t blink_state = 0;
+            if(blink_state == 0)
+            {
+                /* 显示颜色 */
+                Color_LED(led_green, led_red, led_blue);
+                blink_state = 1;
+            }
+            else
+            {
+                /* 关闭LED */
+                Color_LED(0, 0, 0);
+                blink_state = 0;
+            }
+        }
+    }
+    // else if(led_delay == 0xFFFF)
+    // {
+    //     /* 特殊模式：彩虹循环效果 */
+    //     static uint8_t rainbow_index = 0;
+    //     static uint32_t last_rainbow_time = 0;
         
-        /* 这里可以调用LED控制函数 */
-        /* 例如: WS2812B_Set_Color(led_red, led_green, led_blue); */
+    //     if((current_time - last_rainbow_time) >= 50)  // 50ms间隔
+    //     {
+    //         last_rainbow_time = current_time;
+            
+    //         /* 彩虹颜色循环 */
+    //         uint8_t r, g, b;
+    //         rainbow_index = (rainbow_index + 1) % 6;
+            
+    //         switch(rainbow_index)
+    //         {
+    //             case 0: r = 255; g = 0;   b = 0;   break;  // 红色
+    //             case 1: r = 255; g = 127; b = 0;   break;  // 橙色
+    //             case 2: r = 255; g = 255; b = 0;   break;  // 黄色
+    //             case 3: r = 0;   g = 255; b = 0;   break;  // 绿色
+    //             case 4: r = 0;   g = 0;   b = 255; break;  // 蓝色
+    //             case 5: r = 127; g = 0;   b = 255; break;  // 紫色
+    //         }
+            
+    //         WS2812B_Set_Color(r, g, b);
+    //     }
+    // }
+    else
+    {
+        /* delay<0表示关闭LED */
+        Color_LED(0, 0, 0);
     }
 }
