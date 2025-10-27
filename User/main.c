@@ -53,7 +53,12 @@ int main(void)
 	can0_config(&config);	
 	//adc_config();
 	KeyInit();
-	
+	// 使能AFIO时钟
+	rcu_periph_clock_enable(RCU_AF);
+	// 使能GPIOB时钟
+	rcu_periph_clock_enable(RCU_GPIOB);
+   // 配置SWJ重映射，释放SWO引脚
+	gpio_pin_remap_config(GPIO_SWJ_SWDPENABLE_REMAP, ENABLE);
 	// PB3杩愯?屾寚绀虹伅鍒濆?嬪寲
 	gpio_init(GPIOB, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, GPIO_PIN_3);
 	gpio_bit_reset(GPIOB, GPIO_PIN_3);  // 鍒濆?嬬姸鎬佷负鐔勭伃

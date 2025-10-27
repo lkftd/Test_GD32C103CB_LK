@@ -23,10 +23,10 @@ void Timer1msProFunction(void)
     adc_pa4_voltage_mv = get_adc_pa4_voltage_mv();
     //printf("Volt_mv--%d\r\n",adc_pa4_voltage_mv);
 	
-    if(gpio_output_bit_get(GPIOB,GPIO_PIN_1))
-    {
-                printf("pb1--%d\r\n",1);
-    }	  
+    // if(gpio_output_bit_get(GPIOB,GPIO_PIN_1))
+    // {
+    //            // printf("pb1--%d\r\n",1);
+    // }	  
     if(++ u8delayCanTxCnt > 1)                                              //å®šæ—¶2msæ£€æŸ?CANå‘é€é˜Ÿåˆ?
     {
         u8delayCanTxCnt = 0;
@@ -95,22 +95,22 @@ void Timer50msProFunction(void)
         } 
         CanTestMsg();		
 		//Uart0DMASendFunction(u8Buffer,8);
-    }
-    
-    // PB3è¿è?ŒæŒ‡ç¤ºç¯æ§åˆ¶ - 500msäº?ï¼?500msç?
+    }		
+    //PB3è¿è?ŒæŒ‡ç¤ºç¯æ§åˆ¶ - 500msäº?ï¼?500msç?
     if(++ u8LedCnt >= 10)  // 50ms * 10 = 500ms
     {
         u8LedCnt = 0;
         // åˆ‡æ¢PB3çŠ¶æ€?
         if(gpio_output_bit_get(GPIOB, GPIO_PIN_3))
         {
-            gpio_bit_reset(GPIOB, GPIO_PIN_3);  // ç†„ç­
+            gpio_bit_reset(GPIOB, GPIO_PIN_3);  // ç†„ç­						
         }
         else
         {
             gpio_bit_set(GPIOB, GPIO_PIN_3);    // ç‚¹äº®
+					  
         }
-    }     
+    } 
 }
 //-----------------------------------------------------------
 //Description    : ï¿½ï¿½Ê±100msï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
@@ -122,8 +122,8 @@ void Timer50msProFunction(void)
 void Timer100msProFunction(void)
 {
     // è®¾ç½®è™šæ‹Ÿç«?å?0ï¼Œå¹¶è¾“å‡ºæ—¥å¿—ï¼Œå?‚æœä¸è?¾ç½®ï¼Œé»˜è®¤éƒ½ä¼šç”¨Terminal 0
-      // SEGGER_RTT_SetTerminal(0);
-      // SEGGER_RTT_printf(0, "Hello, SEGGER RTT Terminal 0!\r\n");
+       SEGGER_RTT_SetTerminal(0);
+    //    SEGGER_RTT_printf(0, "Hello, SEGGER RTT Terminal 0!\r\n");
       
       // è¯»å–å¹¶æ‰“å°PB6çš„çŠ¶æ€?
       // PB6ÒÑÅäÖÃÎªTIMER1_CH1Êä³ö£¬²»ÄÜ×÷ÎªÊäÈë¶ÁÈ¡

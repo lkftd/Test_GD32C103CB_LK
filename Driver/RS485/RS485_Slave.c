@@ -17,6 +17,7 @@
 
 /* 全局变量 */
 rs485_slave_t g_rs485_slave;                                // RS485从机状态结构体
+uint8_t u8RS485_Slave_Receive_0X10_CMD= 0;
 
 /* 寄存器数据存储 */
 static uint8_t coils[MODBUS_COIL_COUNT];                    // 线圈状态寄存器
@@ -28,7 +29,7 @@ static uint16_t input_registers[MODBUS_INPUT_COUNT];        // 输入寄存器
 static uint8_t led_red = 0;                                 // 红色分量 (0-255)
 static uint8_t led_green = 0;                               // 绿色分量 (0-255)
 static uint8_t led_blue = 0;                                // 蓝色分量 (0-255)
-static uint16_t led_delay = 500;                            // 闪烁延时时间(ms)
+static uint16_t led_delay = 0;                            // 闪烁延时时间(ms)
 
 /* 私有函数声明 */
 static void RS485_GPIO_Init(void);                          // GPIO初始化
@@ -78,9 +79,9 @@ void RS485_Slave_Init(void)
     
     /* 初始化LED控制数据 */
     led_red = 0;                                               // 红色分量初始为0
-    led_green = 0;                                             // 绿色分量初始为0
-    led_blue = 0;                                              // 蓝色分量初始为0
-    led_delay = 500;                                           // 默认500ms延时
+    led_green = 255;                                             // 绿色分量初始为0
+    led_blue = 75;                                              // 蓝色分量初始为0
+    led_delay = 0;                                           // 默认500ms延时
     
     /* 同步到保持寄存器 */
     holding_registers[0] = led_red;                            // 0x0001 - 红色分量
@@ -392,8 +393,10 @@ void RS485_Slave_Process_Modbus_Frame(void)
         //     break;
             
         case MODBUS_FC_WRITE_MULTIPLE_REGS:                    // 0x10 - 写多个寄存器
+            u8RS485_Slave_Receive_0X10_CMD=1;
             if(g_rs485_slave.rx_len >= 9)
             {
+
                 quantity = (g_rs485_slave.rx_buffer[4] << 8) | g_rs485_slave.rx_buffer[5];
                 uint8_t byte_count = g_rs485_slave.rx_buffer[6];
                 if(g_rs485_slave.rx_len >= (9 + byte_count))
@@ -952,12 +955,20 @@ void RS485_Slave_User_Process(void)
     /* 可以在这里处理LED闪烁逻辑 */
     static uint32_t last_blink_time = 0;
     uint32_t current_time = get_system_tick();
+    static uint8_t first_time = 0;
     
     /* LED控制逻辑 */
     if(led_delay == 0)
     {
-        /* 常亮模式：delay=0表示常亮 */
-        Color_LED(led_green, led_red, led_blue);
+        if((u8RS485_Slave_Receive_0X10_CMD == 1)||(first_time == 0)||(first_time = 100)||(first_time = 200))
+        {            
+            Color_LED(led_green, led_red, led_blue);
+            u8RS485_Slave_Receive_0X10_CMD = 0;
+        }
+        else
+        {
+            ;
+        }
     }
     else if(led_delay > 0)
     {
@@ -982,6 +993,7 @@ void RS485_Slave_User_Process(void)
             }
         }
     }
+    
     // else if(led_delay == 0xFFFF)
     // {
     //     /* 特殊模式：彩虹循环效果 */
@@ -1014,4 +1026,9 @@ void RS485_Slave_User_Process(void)
         /* delay<0表示关闭LED */
         Color_LED(0, 0, 0);
     }
+    if(first_time < 250)
+    {
+        first_time ++;
+    }
+        
 }

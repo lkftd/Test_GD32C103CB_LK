@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>GD32C10X</Define>
               <Undefine></Undefine>
-              <IncludePath>..\Driver\CAN;..\Driver\mx25L1606E;..\Driver\SPI;..\Driver\Timer;..\Driver\USART;..\Library\CMSIS;..\Library\CMSIS\GD\GD32C10x\Source\ARM;..\Library\CMSIS\GD\GD32C10x;..\Library\GD32C10x_standard_peripheral\Include;..\Library\GD32C10x_standard_peripheral\Source;..\Service\CRC;..\Service\extern_device;..\Service\Flash_Internal;..\User;..\User\CanUpgrade;..\User\UartUpgrade;..\Library\CMSIS\GD\GD32C10x\Include;..\Driver\ADC;..\Driver\FLASH;..\Driver\SEGGER\RTT;..\Driver\SEGGER\Config;..\Driver\WS2812B;..\Driver\RS485</IncludePath>
+              <IncludePath>..\Driver\CAN;..\Driver\mx25L1606E;..\Driver\SPI;..\Driver\Timer;..\Driver\USART;..\Library\CMSIS;..\Library\CMSIS\GD\GD32C10x\Source\ARM;..\Library\CMSIS\GD\GD32C10x;..\Library\GD32C10x_standard_peripheral\Include;..\Library\GD32C10x_standard_peripheral\Source;..\Service\CRC;..\Service\extern_device;..\Service\Flash_Internal;..\User;..\User\CanUpgrade;..\User\UartUpgrade;..\Library\CMSIS\GD\GD32C10x\Include;..\Driver\ADC;..\Driver\FLASH;..\Driver\SEGGER\RTT;..\Driver\SEGGER\Config;..\Driver\WS2812B;..\Driver\RS485;..\Library\GD32C10x_standard_peripheral\Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
