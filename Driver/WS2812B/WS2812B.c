@@ -267,7 +267,7 @@ void Simple_Fade (uint8_t r1, uint8_t g1, uint8_t bl, uint8_t r2, uint8_t g2, ui
             Set_LED_Color (led, curr_r, curr_g, curr_b);
         }
         WS2812_Update(); // 刷新显示
-        delay_1ms(30); // 每步延迟
+        delay_1ms(delay_ms); // 每步延迟
     }
 }
 

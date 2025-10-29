@@ -69,6 +69,7 @@
 #define LED_REG_GREEN                 0x0002       // 绿色分量 (G) - uint8  
 #define LED_REG_BLUE                  0x0003       // 蓝色分量 (B) - uint8
 #define LED_REG_DELAY                 0x0004       // 灯闪烁延时时间 (ms) - uint16
+#define LED_REG_BREATH_FLAG           0x0005       // 呼吸灯标志 - uint8
 
 /* 状态定义 */
 typedef enum {
@@ -130,6 +131,7 @@ uint8_t RS485_Get_LED_Red(void);
 uint8_t RS485_Get_LED_Green(void);
 uint8_t RS485_Get_LED_Blue(void);
 uint16_t RS485_Get_LED_Delay(void);
+uint8_t RS485_Get_Breath_Flag(void);
 
 /* 用户回调函数声明 */
 void RS485_Slave_User_Init(void);

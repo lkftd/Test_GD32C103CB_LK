@@ -30,6 +30,7 @@ static uint8_t led_red = 0;                                 // 红色分量 (0-255)
 static uint8_t led_green = 0;                               // 绿色分量 (0-255)
 static uint8_t led_blue = 0;                                // 蓝色分量 (0-255)
 static uint16_t led_delay = 0;                            // 闪烁延时时间(ms)
+static uint8_t breath_flag = 0;                            // 呼吸灯标志
 
 /* 私有函数声明 */
 static void RS485_GPIO_Init(void);                          // GPIO初始化
@@ -88,6 +89,8 @@ void RS485_Slave_Init(void)
     holding_registers[1] = led_green;                          // 0x0002 - 绿色分量
     holding_registers[2] = led_blue;                           // 0x0003 - 蓝色分量
     holding_registers[3] = led_delay;                          // 0x0004 - 延时时间
+    holding_registers[4] = breath_flag;                          // 0x0005 - 呼吸灯标志
+
     
     /* 初始化硬件 */
     RS485_GPIO_Init();                                         // 初始化GPIO引脚
@@ -678,7 +681,10 @@ void RS485_Slave_Handle_Write_Single_Register(uint16_t addr, uint16_t value)
         case LED_REG_DELAY:  // 0x0004 - 延时时间
             led_delay = value;
             break;
-            
+
+        case LED_REG_BREATH_FLAG:  // 0x0005 - 呼吸灯标志
+            breath_flag = (uint8_t)(value & 0xFF);
+            break;
         default:
             break;
     }
@@ -787,6 +793,10 @@ void RS485_Slave_Handle_Write_Multiple_Registers(uint16_t start_addr, uint16_t q
                 
             case LED_REG_DELAY:  // 0x0004 - 延时时间
                 led_delay = value;
+                break;
+
+            case LED_REG_BREATH_FLAG:  // 0x0005 - 呼吸灯标志
+                breath_flag = (uint8_t)(value & 0xFF);
                 break;
                 
             default:
@@ -942,6 +952,11 @@ uint16_t RS485_Get_LED_Delay(void)
     return led_delay;
 }
 
+uint8_t RS485_Get_Breath_Flag(void)
+{
+    return breath_flag;
+}
+
 /* 用户回调函数实现（空实现，用户可重写） */
 void RS485_Slave_User_Init(void)
 {
@@ -972,25 +987,40 @@ void RS485_Slave_User_Process(void)
     }
     else if(led_delay > 0)
     {
-        /* 闪烁模式：delay>0表示闪烁间隔(ms) */
-        if((current_time - last_blink_time) >= led_delay)
+        if(breath_flag == 0)
         {
-            last_blink_time = current_time;
-            
-            /* 闪烁逻辑：交替显示颜色和关闭 */
-            static uint8_t blink_state = 0;
-            if(blink_state == 0)
+            /* 闪烁模式：delay>0表示闪烁间隔(ms) */
+            if((current_time - last_blink_time) >= led_delay)
             {
-                /* 显示颜色 */
-                Color_LED(led_green, led_red, led_blue);
-                blink_state = 1;
+                last_blink_time = current_time;
+                
+                /* 闪烁逻辑：交替显示颜色和关闭 */
+                static uint8_t blink_state = 0;
+                if(blink_state == 0)
+                {
+                    /* 显示颜色 */
+                    Color_LED(led_green, led_red, led_blue);
+                    blink_state = 1;
+                }
+                else
+                {
+                    /* 关闭LED */
+                    Color_LED(0, 0, 0);
+                    blink_state = 0;
+                }
             }
-            else
-            {
-                /* 关闭LED */
-                Color_LED(0, 0, 0);
-                blink_state = 0;
-            }
+        }
+        else if(breath_flag == 1)
+        {
+						Simple_Fade (led_green, led_red, led_blue, 0, 0, 0, led_delay); 
+						delay_1ms(led_delay*5); //闂撮殧鏃堕棿			
+			
+						Simple_Fade (0, 0, 0, led_green, led_red, led_blue, led_delay); 
+						delay_1ms(led_delay*5); //闂撮殧鏃堕棿
+        }
+        else 
+        {
+            ;
         }
     }
     
