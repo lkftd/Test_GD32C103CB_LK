@@ -3,9 +3,9 @@
 <title>Static Call Graph - [./.rtt-studio/Debug\rtthread.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ./.rtt-studio/Debug\rtthread.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Wed Oct 29 12:01:45 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Wed Oct 29 15:18:17 2025
 <BR><P>
-<H3>Maximum Stack Usage =        552 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =        536 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
 main &rArr; Timer1msProFunction &rArr; RS485_Slave_Process &rArr; RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 <P>
@@ -677,19 +677,19 @@ Global Symbols
 <P><STRONG><a name="[8c]"></a>RS485_Slave_Calculate_CRC</STRONG> (Thumb, 58 bytes, Stack size 12 bytes, rs485_slave.o(i.RS485_Slave_Calculate_CRC))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = RS485_Slave_Calculate_CRC
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
+<BR>[Called By]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Verify_CRC
+<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Multiple_Registers
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Read_Holding
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Verify_CRC
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
 </UL>
 
 <P><STRONG><a name="[8a]"></a>RS485_Slave_Handle_Read_Holding</STRONG> (Thumb, 182 bytes, Stack size 288 bytes, rs485_slave.o(i.RS485_Slave_Handle_Read_Holding))
 <BR><BR>[Stack]<UL><LI>Max Depth = 344<LI>Call Chain = RS485_Slave_Handle_Read_Holding &rArr; RS485_Slave_Send_Exception &rArr; RS485_Slave_Send_Response &rArr; usart_flag_get
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
+<BR>[Calls]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
 </UL>
 <BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Process_Modbus_Frame
 </UL>
@@ -697,9 +697,9 @@ Global Symbols
 <P><STRONG><a name="[8e]"></a>RS485_Slave_Handle_Write_Multiple_Registers</STRONG> (Thumb, 252 bytes, Stack size 40 bytes, rs485_slave.o(i.RS485_Slave_Handle_Write_Multiple_Registers))
 <BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = RS485_Slave_Handle_Write_Multiple_Registers &rArr; RS485_Slave_Send_Exception &rArr; RS485_Slave_Send_Response &rArr; usart_flag_get
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
+<BR>[Calls]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
 </UL>
 <BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Process_Modbus_Frame
 </UL>
@@ -707,9 +707,9 @@ Global Symbols
 <P><STRONG><a name="[8f]"></a>RS485_Slave_Handle_Write_Single_Register</STRONG> (Thumb, 192 bytes, Stack size 32 bytes, rs485_slave.o(i.RS485_Slave_Handle_Write_Single_Register))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = RS485_Slave_Handle_Write_Single_Register &rArr; RS485_Slave_Send_Exception &rArr; RS485_Slave_Send_Response &rArr; usart_flag_get
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
+<BR>[Calls]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
 </UL>
 <BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Process_Modbus_Frame
 </UL>
@@ -728,7 +728,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[94]"></a>RS485_Slave_Process</STRONG> (Thumb, 104 bytes, Stack size 8 bytes, rs485_slave.o(i.RS485_Slave_Process))
-<BR><BR>[Stack]<UL><LI>Max Depth = 488<LI>Call Chain = RS485_Slave_Process &rArr; RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
+<BR><BR>[Stack]<UL><LI>Max Depth = 472<LI>Call Chain = RS485_Slave_Process &rArr; RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Reset_State
 <LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Process_Received_Frame
@@ -741,11 +741,11 @@ Global Symbols
 <P><STRONG><a name="[89]"></a>RS485_Slave_Process_Modbus_Frame</STRONG> (Thumb, 270 bytes, Stack size 24 bytes, rs485_slave.o(i.RS485_Slave_Process_Modbus_Frame))
 <BR><BR>[Stack]<UL><LI>Max Depth = 368<LI>Call Chain = RS485_Slave_Process_Modbus_Frame &rArr; RS485_Slave_Handle_Read_Holding &rArr; RS485_Slave_Send_Exception &rArr; RS485_Slave_Send_Response &rArr; usart_flag_get
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
+<BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Verify_CRC
+<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Multiple_Registers
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Read_Holding
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Verify_CRC
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;malloc
 <LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;free
 </UL>
@@ -772,13 +772,13 @@ Global Symbols
 <P><STRONG><a name="[8b]"></a>RS485_Slave_Send_Exception</STRONG> (Thumb, 82 bytes, Stack size 32 bytes, rs485_slave.o(i.RS485_Slave_Send_Exception))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = RS485_Slave_Send_Exception &rArr; RS485_Slave_Send_Response &rArr; usart_flag_get
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
+<BR>[Calls]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Response
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Calculate_CRC
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
+<BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Process_Modbus_Frame
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Multiple_Registers
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Read_Holding
-<LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Process_Modbus_Frame
 </UL>
 
 <P><STRONG><a name="[8d]"></a>RS485_Slave_Send_Response</STRONG> (Thumb, 94 bytes, Stack size 16 bytes, rs485_slave.o(i.RS485_Slave_Send_Response))
@@ -790,10 +790,10 @@ Global Symbols
 <LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Set_Direction
 <LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
+<BR>[Called By]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Single_Register
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Write_Multiple_Registers
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Handle_Read_Holding
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Send_Exception
 </UL>
 
 <P><STRONG><a name="[9c]"></a>RS485_Slave_Set_Direction</STRONG> (Thumb, 30 bytes, Stack size 8 bytes, rs485_slave.o(i.RS485_Slave_Set_Direction))
@@ -809,11 +809,10 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_Init
 </UL>
 
-<P><STRONG><a name="[96]"></a>RS485_Slave_User_Process</STRONG> (Thumb, 274 bytes, Stack size 24 bytes, rs485_slave.o(i.RS485_Slave_User_Process))
-<BR><BR>[Stack]<UL><LI>Max Depth = 480<LI>Call Chain = RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
+<P><STRONG><a name="[96]"></a>RS485_Slave_User_Process</STRONG> (Thumb, 218 bytes, Stack size 24 bytes, rs485_slave.o(i.RS485_Slave_User_Process))
+<BR><BR>[Stack]<UL><LI>Max Depth = 464<LI>Call Chain = RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_system_tick
-<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_1ms
 <LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Simple_Fade
 <LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Color_LED
 </UL>
@@ -899,11 +898,10 @@ Global Symbols
 <LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Color_LED
 </UL>
 
-<P><STRONG><a name="[a0]"></a>Simple_Fade</STRONG> (Thumb, 132 bytes, Stack size 56 bytes, ws2812b.o(i.Simple_Fade))
-<BR><BR>[Stack]<UL><LI>Max Depth = 456<LI>Call Chain = Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
+<P><STRONG><a name="[a0]"></a>Simple_Fade</STRONG> (Thumb, 380 bytes, Stack size 40 bytes, ws2812b.o(i.Simple_Fade))
+<BR><BR>[Stack]<UL><LI>Max Depth = 440<LI>Call Chain = Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_1ms
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;WS2812_Update
+<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;WS2812_Update
 <LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_LED_Color
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -989,7 +987,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[d0]"></a>Timer1msProFunction</STRONG> (Thumb, 50 bytes, Stack size 8 bytes, timer_pro.o(i.Timer1msProFunction))
-<BR><BR>[Stack]<UL><LI>Max Depth = 496<LI>Call Chain = Timer1msProFunction &rArr; RS485_Slave_Process &rArr; RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
+<BR><BR>[Stack]<UL><LI>Max Depth = 480<LI>Call Chain = Timer1msProFunction &rArr; RS485_Slave_Process &rArr; RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_adc_pa4_voltage_mv
 <LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_adc_pa4_raw_value
@@ -1350,11 +1348,9 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[76]"></a>delay_1ms</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, systick.o(i.delay_1ms))
-<BR><BR>[Called By]<UL><LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Simple_Fade
-<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Color_Wipe_DIY
+<BR><BR>[Called By]<UL><LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Color_Wipe_DIY
 <LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Color_Wipe
 <LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485_Slave_User_Process
 </UL>
 
 <P><STRONG><a name="[bc]"></a>delay_decrement</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, systick.o(i.delay_decrement))
@@ -1593,7 +1589,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[4a]"></a>main</STRONG> (Thumb, 596 bytes, Stack size 56 bytes, main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 552<LI>Call Chain = main &rArr; Timer1msProFunction &rArr; RS485_Slave_Process &rArr; RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
+<BR><BR>[Stack]<UL><LI>Max Depth = 536<LI>Call Chain = main &rArr; Timer1msProFunction &rArr; RS485_Slave_Process &rArr; RS485_Slave_User_Process &rArr; Simple_Fade &rArr; WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;systick_config
 <LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable

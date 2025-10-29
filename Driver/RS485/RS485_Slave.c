@@ -1013,10 +1013,10 @@ void RS485_Slave_User_Process(void)
         else if(breath_flag == 1)
         {
 						Simple_Fade (led_green, led_red, led_blue, 0, 0, 0, led_delay); 
-						delay_1ms(led_delay*5); //间隔时间			
+						//delay_1ms(led_delay*5); //间隔时间			
 			
-						Simple_Fade (0, 0, 0, led_green, led_red, led_blue, led_delay); 
-						delay_1ms(led_delay*5); //间隔时间
+						//Simple_Fade (0, 0, 0, led_green, led_red, led_blue, led_delay); 
+						//delay_1ms(led_delay*5); //间隔时间
         }
         else 
         {

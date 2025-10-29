@@ -243,32 +243,80 @@ void Color_Wipe_DIY (uint32_t delay) {
 
 // 颜色渐变效果:所有LED同步从起始色渐变到目标色
 // 参数: r1,gl,bl-起始颜色:r2,g2,b2-目标颜色: delay_ms-每步延迟(ms)
-void Simple_Fade (uint8_t r1, uint8_t g1, uint8_t bl, uint8_t r2, uint8_t g2, uint8_t b2, uint16_t delay_ms) {
-    uint8_t curr_r = r1; // 当前红色值 (从起始色开始)
-    uint8_t curr_g = g1; // 当前绿色值
-    uint8_t curr_b = bl; // 当前蓝色值
-    
-    // 循环直到所有颜色通道都达到目标值
-    while (curr_r != r2 || curr_g != g2 || curr_b != b2) {
-        // 红色通道逐步接近目标 (每次±1)
-        if (curr_r < r2) curr_r++;
-        else if (curr_r > r2) curr_r--;
-        
-        // 绿色通道逐步接近目标
-        if (curr_g < g2) curr_g++;
-        else if (curr_g > g2) curr_g--;
-        
-        // 蓝色通道逐步接近目标
-        if (curr_b < b2) curr_b++;
-        else if (curr_b > b2) curr_b--;
-        
-        // 所有LED同步更新为当前颜色
-        for (uint8_t led = 0; led < LED_NUM; led++) {
-            Set_LED_Color (led, curr_r, curr_g, curr_b);
-        }
-        WS2812_Update(); // 刷新显示
-        delay_1ms(delay_ms); // 每步延迟
+void Simple_Fade (uint8_t r1, uint8_t g1, uint8_t b1, uint8_t r2, uint8_t g2, uint8_t b2, uint16_t delay_ms) {
+    static uint8_t curr_r = 0; // 当前红色值 (从起始色开始)
+    static uint8_t curr_g = 0; // 当前绿色值
+    static uint8_t curr_b = 0; // 当前蓝色值
+    static uint8_t target_r = 0; // 目标红色值 (从起始色开始)
+    static uint8_t target_g = 0; // 目标绿色值
+    static uint8_t target_b = 0; // 目标蓝色值
+  
+    static uint8_t first_flag = 0;   
+    static uint16_t time_count = 0;
+    // 初始化当前颜色
+    if (0==first_flag) 
+    {
+        curr_r = r1;
+        curr_g = g1;
+        curr_b = b1;
+        target_r = r2;
+        target_g = g2;
+        target_b = b2;
+        first_flag = 1;
     }
+    if (2==first_flag)
+    {
+        curr_r = r2;
+        curr_g = g2;
+        curr_b = b2;
+        target_r = r1;
+        target_g = g1;
+        target_b = b1;
+        first_flag = 3;
+    }
+    
+    if (time_count < delay_ms) 
+    {
+        time_count++;
+    }
+    else 
+    {
+        // 循环直到所有颜色通道都达到目标值
+        if (curr_r != target_r || curr_g != target_g || curr_b != target_b) {
+            // 红色通道逐步接近目标 (每次±1)
+            if (curr_r < target_r) curr_r++;
+            else if (curr_r > target_r) curr_r--;
+            
+            // 绿色通道逐步接近目标
+            if (curr_g < target_g) curr_g++;
+            else if (curr_g > target_g) curr_g--;
+            
+            // 蓝色通道逐步接近目标
+            if (curr_b < target_b) curr_b++;
+            else if (curr_b > target_b) curr_b--;
+            
+            // 所有LED同步更新为当前颜色
+            for (uint8_t led = 0; led < LED_NUM; led++) {
+                Set_LED_Color (led, curr_r, curr_g, curr_b);
+            }
+            WS2812_Update(); // 刷新显示 
+            
+        }
+        else 
+        {
+            if(first_flag==1)
+            {
+                first_flag = 2;
+            }
+            else if(first_flag==3)
+            {
+                first_flag = 0;
+            }
+        }
+       
+        time_count = 0;
+    }
+
 }
 
 

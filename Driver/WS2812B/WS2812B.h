@@ -23,6 +23,6 @@ void WS2812_Update (void); // 更新LED数据
 void Color_LED (uint8_t red, uint8_t green, uint8_t blue); //固定颜色
 void Color_Wipe (uint8_t red, uint8_t green, uint8_t blue, uint32_t delay); //颜色固定流水灯效果
 void Color_Wipe_DIY (uint32_t delay); // 颜色可设定流水灯效果
-void Simple_Fade (uint8_t r1, uint8_t g1, uint8_t bl, uint8_t r2, uint8_t g2, uint8_t b2, uint16_t delay_ms); //颜色渐变
+void Simple_Fade (uint8_t r1, uint8_t g1, uint8_t b1, uint8_t r2, uint8_t g2, uint8_t b2, uint16_t delay_ms); //颜色渐变
 
 #endif
