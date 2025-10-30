@@ -27,7 +27,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -52,7 +52,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\User\CanRxTxTaskPro.c)(0x688894BB)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\canrxtxtaskpro.o --omf_browse ./.rtt-studio/debug\canrxtxtaskpro.crf --depend ./.rtt-studio/debug\canrxtxtaskpro.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -80,7 +80,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -105,7 +105,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\User\gd32c10x_it.c)(0x68354FEB)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_it.o --omf_browse ./.rtt-studio/debug\gd32c10x_it.crf --depend ./.rtt-studio/debug\gd32c10x_it.d)
 I (..\User\gd32c10x_it.h)(0x68354FEB)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -133,7 +133,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -166,7 +166,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -191,7 +191,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\User\systick.c)(0x68F5F56B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\systick.o --omf_browse ./.rtt-studio/debug\systick.crf --depend ./.rtt-studio/debug\systick.d)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
@@ -218,7 +218,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -251,7 +251,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -276,7 +276,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\User\KeyScan.c)(0x685A17B8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\keyscan.o --omf_browse ./.rtt-studio/debug\keyscan.crf --depend ./.rtt-studio/debug\keyscan.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -304,7 +304,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -329,7 +329,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Service\extern_device\extern_device_control.c)(0x68F5F56B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\extern_device_control.o --omf_browse ./.rtt-studio/debug\extern_device_control.crf --depend ./.rtt-studio/debug\extern_device_control.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -357,7 +357,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -382,7 +382,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Driver\CAN\CAN0.c)(0x68F5F56B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\can0.o --omf_browse ./.rtt-studio/debug\can0.crf --depend ./.rtt-studio/debug\can0.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -410,7 +410,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -435,7 +435,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Driver\CAN\CAN0_Queue.c)(0x6835502C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\can0_queue.o --omf_browse ./.rtt-studio/debug\can0_queue.crf --depend ./.rtt-studio/debug\can0_queue.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -463,7 +463,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -488,7 +488,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Driver\Timer\Timer.c)(0x68F5F56B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\timer.o --omf_browse ./.rtt-studio/debug\timer.crf --depend ./.rtt-studio/debug\timer.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -516,7 +516,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -541,7 +541,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Driver\USART\usart0.c)(0x68FB26E0)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\usart0.o --omf_browse ./.rtt-studio/debug\usart0.crf --depend ./.rtt-studio/debug\usart0.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -569,7 +569,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -594,7 +594,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 I (..\Driver\USART\../RS485/RS485_Slave.h)(0x69018442)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
 F (..\Driver\USART\usart1.c)(0x685A17B8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\usart1.o --omf_browse ./.rtt-studio/debug\usart1.crf --depend ./.rtt-studio/debug\usart1.d)
@@ -624,7 +624,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -649,7 +649,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Driver\ADC\ADC.c)(0x685B72F6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\adc.o --omf_browse ./.rtt-studio/debug\adc.crf --depend ./.rtt-studio/debug\adc.d)
 I (..\User\main.h)(0x68F5F56B)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -677,7 +677,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -702,7 +702,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Driver\FLASH\Flash.c)(0x685A1FBB)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\flash.o --omf_browse ./.rtt-studio/debug\flash.crf --depend ./.rtt-studio/debug\flash.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_fmc.h)(0x68355123)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -729,7 +729,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -755,7 +755,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 F (..\Driver\SEGGER\RTT\SEGGER_RTT.c)(0x67F8B4D3)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\segger_rtt.o --omf_browse ./.rtt-studio/debug\segger_rtt.crf --depend ./.rtt-studio/debug\segger_rtt.d)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
@@ -770,8 +770,8 @@ I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x60252374)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 F (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)()
-F (..\Driver\WS2812B\WS2812B.c)(0x6901BF62)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\ws2812b.o --omf_browse ./.rtt-studio/debug\ws2812b.crf --depend ./.rtt-studio/debug\ws2812b.d)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+F (..\Driver\WS2812B\WS2812B.c)(0x69034F25)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\ws2812b.o --omf_browse ./.rtt-studio/debug\ws2812b.crf --depend ./.rtt-studio/debug\ws2812b.d)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -797,7 +797,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -830,7 +830,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -857,7 +857,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6901BB45)
+I (..\Driver\WS2812B\WS2812B.h)(0x69033118)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stddef.h)(0x6025237E)
 F (..\Library\CMSIS\GD\GD32C10x\Source\system_gd32c10x.c)(0x68F752B8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\system_gd32c10x.o --omf_browse ./.rtt-studio/debug\system_gd32c10x.crf --depend ./.rtt-studio/debug\system_gd32c10x.d)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
@@ -885,7 +885,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -916,7 +916,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -947,7 +947,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_i2c.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -978,7 +978,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1010,7 +1010,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1041,7 +1041,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1072,7 +1072,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1103,7 +1103,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1134,7 +1134,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1167,7 +1167,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1197,7 +1197,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1228,7 +1228,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1259,7 +1259,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1290,7 +1290,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1321,7 +1321,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1353,7 +1353,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
@@ -1383,7 +1383,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_i2c.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1414,7 +1414,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1445,7 +1445,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_i2c.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
@@ -1476,13 +1476,13 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_i2c.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_timer.c)(0x6835512B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_timer.o --omf_browse ./.rtt-studio/debug\gd32c10x_timer.crf --depend ./.rtt-studio/debug\gd32c10x_timer.d)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x68F5A58E)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -1539,7 +1539,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
@@ -1570,7 +1570,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x68355125)
+I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)

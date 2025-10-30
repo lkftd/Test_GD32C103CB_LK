@@ -13,8 +13,8 @@
 
 // PWM时序参数(100MHz系统时钟)
 #define PWM_PERIOD 125               // 100MHz/125=800kHz 1.25us
-#define T0H 82                       // 0码高电平时间(0.4μs)
-#define T1H 42                       // 1码高电平时间(0.8μs)
+#define T0H 42                       // 0码高电平时间(0.4μs)
+#define T1H 82                       // 1码高电平时间(0.8μs)
 
 // 函数声明
 void WS2812B_Init(void);
