@@ -147,7 +147,7 @@ void WS2812_Update (void) {
     dma_flag_clear(DMA0, WS2812_DMA, DMA_FLAG_FTF);
     
     // 预加载第一个CCR值，减少DMA传输延迟
-    timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, dma_buffer[0]);
+    //timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, dma_buffer[0]);
     
     // 重新启动定时器，确保与DMA同步
     timer_enable(WS2812_TIM);
@@ -157,7 +157,7 @@ void WS2812_Update (void) {
     uint32_t timeout = 0xFFFF;
     //SEGGER_RTT_printf(0, "system_tick1: %d\n", (unsigned int)get_system_tick());
     while (!dma_flag_get(DMA0, WS2812_DMA, DMA_FLAG_FTF) && timeout--);
-    //SEGGER_RTT_printf(0, "system_tick2: %d\n", (unsigned int)get_system_tick());
+    SEGGER_RTT_printf(0, "timeout: %d\n", timeout);
     dma_flag_clear(DMA0, WS2812_DMA, DMA_FLAG_FTF);
     
     // 生效阶段:停止定时器+强制拉低引脚,发送 ≥50?s 复位信号,让 LED 显示目标颜色
@@ -200,6 +200,7 @@ void Color_Wipe (uint8_t red, uint8_t green, uint8_t blue, uint32_t delay) {
 
 // 自定义颜色序列: 存储每个LED的独立颜色
 // 结构: [LED编号][0=红,1=绿,2=蓝],值范围0~255
+/*
 const uint8_t color_sequence [LED_NUM] [3] = {
     {255, 0, 0}, // 灯0: 红色
     {255, 165, 0}, // 灯1: 橙色
@@ -211,7 +212,7 @@ const uint8_t color_sequence [LED_NUM] [3] = {
     {238, 130, 238}, // 灯7: 紫色
     {255, 255, 255} // 灯8: 白色
 };
-
+*/
 // 多彩流水灯效果: 每个LED按预设颜色依次点亮
 // 参数: delay-每步停留时间(ms)
 void Color_Wipe_DIY (uint32_t delay) {
@@ -221,7 +222,7 @@ void Color_Wipe_DIY (uint32_t delay) {
     }
     WS2812_Update();
     delay_1ms(delay / 2); // 短暂停顿
-    
+ /*   
     // 逐个点亮预设颜色的LED
     for (uint8_t i = 0; i < LED_NUM; i++) {
         // 从颜色序列中获取当前LED的颜色
@@ -232,7 +233,7 @@ void Color_Wipe_DIY (uint32_t delay) {
         WS2812_Update(); // 刷新显示
         delay_1ms(delay); // 停留指定时间
     }
-    
+   */ 
     // 流水完成后全灭
     for (uint8_t i = 0; i < LED_NUM; i++) {
         Set_LED_Color(i, 0, 0, 0);
