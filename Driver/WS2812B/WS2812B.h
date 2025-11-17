@@ -9,7 +9,7 @@
 #define WS2812_TIM TIMER3           // 使用定时器TIMER3
 #define WS2812_TIM_CH TIMER_CH_0    // 使用TIMER3的通道0
 #define WS2812_DMA DMA_CH0          // 使用DMA0通道0 (TIMER3 CH0对应通道)
-#define LED_NUM 100                  // 81位LED,修改为自己数量的值
+#define LED_NUM 2                  // 81位LED,修改为自己数量的值
 
 // PWM时序参数(100MHz系统时钟)
 #define PWM_PERIOD 125               // 100MHz/125=800kHz 1.25us
