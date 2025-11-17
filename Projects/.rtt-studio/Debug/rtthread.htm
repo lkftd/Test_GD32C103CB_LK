@@ -3,7 +3,7 @@
 <title>Static Call Graph - [./.rtt-studio/Debug\rtthread.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ./.rtt-studio/Debug\rtthread.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon Nov 17 15:49:34 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon Nov 17 16:52:40 2025
 <BR><P>
 <H3>Maximum Stack Usage =        528 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -916,7 +916,7 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup_gd32c10x.o(RESET)
 </UL>
 <P><STRONG><a name="[4b]"></a>SystemInit</STRONG> (Thumb, 326 bytes, Stack size 16 bytes, system_gd32c10x.o(i.SystemInit))
-<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = SystemInit &rArr; system_clock_config &rArr; system_clock_120m_hxtal
+<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = SystemInit &rArr; system_clock_config &rArr; system_clock_100m_hxtal
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvic_vector_table_set
 <LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_config
@@ -1187,7 +1187,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[ec]"></a>WS2812_DMA_Init</STRONG> (Thumb, 110 bytes, Stack size 32 bytes, ws2812b.o(i.WS2812_DMA_Init))
+<P><STRONG><a name="[ec]"></a>WS2812_DMA_Init</STRONG> (Thumb, 112 bytes, Stack size 32 bytes, ws2812b.o(i.WS2812_DMA_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = WS2812_DMA_Init &rArr; dma_init
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rcu_periph_clock_enable
@@ -1200,7 +1200,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;WS2812B_Init
 </UL>
 
-<P><STRONG><a name="[74]"></a>WS2812_Update</STRONG> (Thumb, 180 bytes, Stack size 8 bytes, ws2812b.o(i.WS2812_Update))
+<P><STRONG><a name="[74]"></a>WS2812_Update</STRONG> (Thumb, 182 bytes, Stack size 8 bytes, ws2812b.o(i.WS2812_Update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 392<LI>Call Chain = WS2812_Update &rArr; SEGGER_RTT_printf &rArr; SEGGER_RTT_vprintf &rArr; _PrintInt &rArr; _PrintUnsigned &rArr; _StoreChar &rArr; SEGGER_RTT_Write &rArr; SEGGER_RTT_WriteNoLock &rArr; _WriteBlocking
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;timer_enable
@@ -2035,16 +2035,16 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[4b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemInit
 </UL>
 
-<P><STRONG><a name="[10d]"></a>system_clock_120m_hxtal</STRONG> (Thumb, 234 bytes, Stack size 8 bytes, system_gd32c10x.o(i.system_clock_120m_hxtal))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = system_clock_120m_hxtal
+<P><STRONG><a name="[10d]"></a>system_clock_100m_hxtal</STRONG> (Thumb, 234 bytes, Stack size 8 bytes, system_gd32c10x.o(i.system_clock_100m_hxtal))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = system_clock_100m_hxtal
 </UL>
 <BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_config
 </UL>
 
 <P><STRONG><a name="[be]"></a>system_clock_config</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, system_gd32c10x.o(i.system_clock_config))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = system_clock_config &rArr; system_clock_120m_hxtal
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = system_clock_config &rArr; system_clock_100m_hxtal
 </UL>
-<BR>[Calls]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_120m_hxtal
+<BR>[Calls]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_clock_100m_hxtal
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemInit
 </UL>

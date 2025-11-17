@@ -2,7 +2,7 @@ Dependencies for Project 'APP', Target 'APP': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
 F (..\User\main.c)(0x6916C43D)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\main.o --omf_browse ./.rtt-studio/debug\main.crf --depend ./.rtt-studio/debug\main.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -52,10 +52,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\User\CanRxTxTaskPro.c)(0x6916C43D)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\canrxtxtaskpro.o --omf_browse ./.rtt-studio/debug\canrxtxtaskpro.crf --depend ./.rtt-studio/debug\canrxtxtaskpro.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -105,10 +105,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\User\gd32c10x_it.c)(0x68354FEB)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_it.o --omf_browse ./.rtt-studio/debug\gd32c10x_it.crf --depend ./.rtt-studio/debug\gd32c10x_it.d)
 I (..\User\gd32c10x_it.h)(0x68354FEB)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -141,7 +141,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 I (..\User\systick.h)(0x68F5F56B)
 F (..\User\InquireDevMsg.c)(0x688890A9)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\inquiredevmsg.o --omf_browse ./.rtt-studio/debug\inquiredevmsg.crf --depend ./.rtt-studio/debug\inquiredevmsg.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -191,9 +191,9 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\User\systick.c)(0x68F5F56B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\systick.o --omf_browse ./.rtt-studio/debug\systick.crf --depend ./.rtt-studio/debug\systick.d)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -226,7 +226,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 I (..\User\systick.h)(0x68F5F56B)
 F (..\User\Timer_pro.c)(0x6916C43D)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\timer_pro.o --omf_browse ./.rtt-studio/debug\timer_pro.crf --depend ./.rtt-studio/debug\timer_pro.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -276,10 +276,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\User\KeyScan.c)(0x685A17B8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\keyscan.o --omf_browse ./.rtt-studio/debug\keyscan.crf --depend ./.rtt-studio/debug\keyscan.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -329,10 +329,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Service\extern_device\extern_device_control.c)(0x68F5F56B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\extern_device_control.o --omf_browse ./.rtt-studio/debug\extern_device_control.crf --depend ./.rtt-studio/debug\extern_device_control.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -382,10 +382,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Driver\CAN\CAN0.c)(0x6916C43D)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\can0.o --omf_browse ./.rtt-studio/debug\can0.crf --depend ./.rtt-studio/debug\can0.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -435,10 +435,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Driver\CAN\CAN0_Queue.c)(0x6835502C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\can0_queue.o --omf_browse ./.rtt-studio/debug\can0_queue.crf --depend ./.rtt-studio/debug\can0_queue.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -488,10 +488,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Driver\Timer\Timer.c)(0x68F5F56B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\timer.o --omf_browse ./.rtt-studio/debug\timer.crf --depend ./.rtt-studio/debug\timer.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -541,10 +541,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Driver\USART\usart0.c)(0x6916C43D)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\usart0.o --omf_browse ./.rtt-studio/debug\usart0.crf --depend ./.rtt-studio/debug\usart0.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -594,12 +594,12 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 I (..\Driver\USART\../RS485/RS485_Slave.h)(0x6916C43D)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
 F (..\Driver\USART\usart1.c)(0x685A17B8)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\usart1.o --omf_browse ./.rtt-studio/debug\usart1.crf --depend ./.rtt-studio/debug\usart1.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -649,10 +649,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Driver\ADC\ADC.c)(0x685B72F6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\adc.o --omf_browse ./.rtt-studio/debug\adc.crf --depend ./.rtt-studio/debug\adc.d)
 I (..\User\main.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -702,10 +702,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Driver\FLASH\Flash.c)(0x685A1FBB)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\flash.o --omf_browse ./.rtt-studio/debug\flash.crf --depend ./.rtt-studio/debug\flash.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_fmc.h)(0x68355123)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -755,7 +755,7 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 F (..\Driver\SEGGER\RTT\SEGGER_RTT.c)(0x67F8B4D3)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\segger_rtt.o --omf_browse ./.rtt-studio/debug\segger_rtt.crf --depend ./.rtt-studio/debug\segger_rtt.d)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
@@ -770,9 +770,9 @@ I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x60252374)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 F (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)()
-F (..\Driver\WS2812B\WS2812B.c)(0x691AD38B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\ws2812b.o --omf_browse ./.rtt-studio/debug\ws2812b.crf --depend ./.rtt-studio/debug\ws2812b.d)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+F (..\Driver\WS2812B\WS2812B.c)(0x691AD3D7)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\ws2812b.o --omf_browse ./.rtt-studio/debug\ws2812b.crf --depend ./.rtt-studio/debug\ws2812b.d)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -805,7 +805,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 I (..\User\systick.h)(0x68F5F56B)
 F (..\Driver\RS485\RS485_Slave.c)(0x6916C43D)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\rs485_slave.o --omf_browse ./.rtt-studio/debug\rs485_slave.crf --depend ./.rtt-studio/debug\rs485_slave.d)
 I (..\Driver\RS485\RS485_Slave.h)(0x6916C43D)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -857,10 +857,10 @@ I (..\User\InquireDevMsg.h)(0x68354FEB)
 I (..\Driver\SEGGER\RTT\SEGGER_RTT.h)(0x67F8B4D3)
 I (..\Driver\SEGGER\Config\SEGGER_RTT_Conf.h)(0x67F8B4D3)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x60252376)
-I (..\Driver\WS2812B\WS2812B.h)(0x6916CDE7)
+I (..\Driver\WS2812B\WS2812B.h)(0x691AE255)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stddef.h)(0x6025237E)
-F (..\Library\CMSIS\GD\GD32C10x\Source\system_gd32c10x.c)(0x6916C716)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\system_gd32c10x.o --omf_browse ./.rtt-studio/debug\system_gd32c10x.crf --depend ./.rtt-studio/debug\system_gd32c10x.d)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+F (..\Library\CMSIS\GD\GD32C10x\Source\system_gd32c10x.c)(0x691ADFC3)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\system_gd32c10x.o --omf_browse ./.rtt-studio/debug\system_gd32c10x.crf --depend ./.rtt-studio/debug\system_gd32c10x.d)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -892,7 +892,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_adc.c)(0x68355126)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_adc.o --omf_browse ./.rtt-studio/debug\gd32c10x_adc.crf --depend ./.rtt-studio/debug\gd32c10x_adc.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_adc.h)(0x68355120)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -923,7 +923,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_bkp.c)(0x68355126)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_bkp.o --omf_browse ./.rtt-studio/debug\gd32c10x_bkp.crf --depend ./.rtt-studio/debug\gd32c10x_bkp.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_bkp.h)(0x68355120)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -954,7 +954,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_can.c)(0x68394DCC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_can.o --omf_browse ./.rtt-studio/debug\gd32c10x_can.crf --depend ./.rtt-studio/debug\gd32c10x_can.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_can.h)(0x68355120)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -986,7 +986,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x60252374)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_crc.c)(0x68355127)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_crc.o --omf_browse ./.rtt-studio/debug\gd32c10x_crc.crf --depend ./.rtt-studio/debug\gd32c10x_crc.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_crc.h)(0x68355121)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1017,7 +1017,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_ctc.c)(0x68355127)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_ctc.o --omf_browse ./.rtt-studio/debug\gd32c10x_ctc.crf --depend ./.rtt-studio/debug\gd32c10x_ctc.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_ctc.h)(0x68355121)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1048,7 +1048,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_dac.c)(0x68355127)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_dac.o --omf_browse ./.rtt-studio/debug\gd32c10x_dac.crf --depend ./.rtt-studio/debug\gd32c10x_dac.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_dac.h)(0x68355121)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1079,7 +1079,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_dbg.c)(0x68355128)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_dbg.o --omf_browse ./.rtt-studio/debug\gd32c10x_dbg.crf --depend ./.rtt-studio/debug\gd32c10x_dbg.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_dbg.h)(0x68355121)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1110,7 +1110,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_dma.c)(0x68355128)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_dma.o --omf_browse ./.rtt-studio/debug\gd32c10x_dma.crf --depend ./.rtt-studio/debug\gd32c10x_dma.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_dma.h)(0x68355122)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1142,7 +1142,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60252374)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_exmc.c)(0x68355128)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_exmc.o --omf_browse ./.rtt-studio/debug\gd32c10x_exmc.crf --depend ./.rtt-studio/debug\gd32c10x_exmc.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1173,7 +1173,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_exti.c)(0x68355128)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_exti.o --omf_browse ./.rtt-studio/debug\gd32c10x_exti.crf --depend ./.rtt-studio/debug\gd32c10x_exti.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exti.h)(0x68355122)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1204,7 +1204,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_fmc.c)(0x68355129)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_fmc.o --omf_browse ./.rtt-studio/debug\gd32c10x_fmc.crf --depend ./.rtt-studio/debug\gd32c10x_fmc.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_fmc.h)(0x68355123)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1235,7 +1235,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_fwdgt.c)(0x68355129)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_fwdgt.o --omf_browse ./.rtt-studio/debug\gd32c10x_fwdgt.crf --depend ./.rtt-studio/debug\gd32c10x_fwdgt.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_fwdgt.h)(0x68355123)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1266,7 +1266,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_gpio.c)(0x68355129)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_gpio.o --omf_browse ./.rtt-studio/debug\gd32c10x_gpio.crf --depend ./.rtt-studio/debug\gd32c10x_gpio.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_gpio.h)(0x68355123)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1297,7 +1297,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_i2c.c)(0x6835512A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_i2c.o --omf_browse ./.rtt-studio/debug\gd32c10x_i2c.crf --depend ./.rtt-studio/debug\gd32c10x_i2c.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_i2c.h)(0x68355124)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1328,7 +1328,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_misc.c)(0x6835512A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_misc.o --omf_browse ./.rtt-studio/debug\gd32c10x_misc.crf --depend ./.rtt-studio/debug\gd32c10x_misc.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1359,7 +1359,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_pmu.c)(0x6835512A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_pmu.o --omf_browse ./.rtt-studio/debug\gd32c10x_pmu.crf --depend ./.rtt-studio/debug\gd32c10x_pmu.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_pmu.h)(0x68355124)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1390,7 +1390,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_rcu.c)(0x6835512A)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_rcu.o --omf_browse ./.rtt-studio/debug\gd32c10x_rcu.crf --depend ./.rtt-studio/debug\gd32c10x_rcu.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rcu.h)(0x68355124)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1421,7 +1421,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_rtc.c)(0x6835512B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_rtc.o --omf_browse ./.rtt-studio/debug\gd32c10x_rtc.crf --depend ./.rtt-studio/debug\gd32c10x_rtc.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_rtc.h)(0x68355124)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1452,7 +1452,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_spi.c)(0x6835512B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_spi.o --omf_browse ./.rtt-studio/debug\gd32c10x_spi.crf --depend ./.rtt-studio/debug\gd32c10x_spi.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_spi.h)(0x68355125)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1483,7 +1483,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_timer.c)(0x6835512B)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_timer.o --omf_browse ./.rtt-studio/debug\gd32c10x_timer.crf --depend ./.rtt-studio/debug\gd32c10x_timer.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_timer.h)(0x69032DF8)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1514,7 +1514,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_usart.c)(0x6835512C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_usart.o --omf_browse ./.rtt-studio/debug\gd32c10x_usart.crf --depend ./.rtt-studio/debug\gd32c10x_usart.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_usart.h)(0x68355125)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
@@ -1545,7 +1545,7 @@ I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_misc.h)(0x68355124)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_exmc.h)(0x68355122)
 F (..\Library\GD32C10x_standard_peripheral\Source\gd32c10x_wwdgt.c)(0x6835512C)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 -Otime --apcs=interwork --split_sections -I ..\Driver\CAN -I ..\Driver\mx25L1606E -I ..\Driver\SPI -I ..\Driver\Timer -I ..\Driver\USART -I ..\Library\CMSIS -I ..\Library\CMSIS\GD\GD32C10x\Source\ARM -I ..\Library\CMSIS\GD\GD32C10x -I ..\Library\GD32C10x_standard_peripheral\Include -I ..\Library\GD32C10x_standard_peripheral\Source -I ..\Service\CRC -I ..\Service\extern_device -I ..\Service\Flash_Internal -I ..\User -I ..\User\CanUpgrade -I ..\User\UartUpgrade -I ..\Library\CMSIS\GD\GD32C10x\Include -I ..\Driver\ADC -I ..\Driver\FLASH -I ..\Driver\SEGGER\RTT -I ..\Driver\SEGGER\Config -I ..\Driver\WS2812B -I ..\Driver\RS485 -I ..\Library\GD32C10x_standard_peripheral\Include-I.\RTE\_APP-ID:\Keil_v536\Keil_v5\ARM\CMSIS\5.8.0\CMSIS\Core\Include-ID:\Keil_v536\Keil_v5\GigaDevice\GD32C10x_DFP\1.3.0\Device\Include-D__UVISION_VERSION="538" -D_RTE_ -DGD32C10x -D_RTE_ -DGD32C10X-o ./.rtt-studio/debug\gd32c10x_wwdgt.o --omf_browse ./.rtt-studio/debug\gd32c10x_wwdgt.crf --depend ./.rtt-studio/debug\gd32c10x_wwdgt.d)
 I (..\Library\GD32C10x_standard_peripheral\Include\gd32c10x_wwdgt.h)(0x68355125)
-I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x6916C6BB)
+I (..\Library\CMSIS\GD\GD32C10x\Include\gd32c10x.h)(0x691ADF85)
 I (..\Library\CMSIS\core_cm4.h)(0x6835503C)
 I (D:\Keil_v536\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Library\CMSIS\core_cmInstr.h)(0x6835502D)
