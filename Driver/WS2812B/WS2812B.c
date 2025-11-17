@@ -165,6 +165,8 @@ void WS2812_Update (void) {
     timer_disable(WS2812_TIM);
     timer_counter_value_config(WS2812_TIM, 0);
 	  timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0);
+    //软触发一次更新事件，让活动 CCR 变成 0
+    timer_event_software_generate(WS2812_TIM, TIMER_EVENT_SRC_UPG);
     gpio_bit_reset(WS2812_PORT, WS2812_PIN);
     delay_us(500);
     //SEGGER_RTT_printf(0, "system_tick3: %d\n", (unsigned int)get_system_tick());
