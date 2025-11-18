@@ -171,7 +171,7 @@ int main(void)
 			//test = 0;
 		}
          CanRxTxMsgProTask();
-         check_voltage_and_control_pb1();
+        // check_voltage_and_control_pb1();
 				 //PA8=gpio_output_bit_get(GPIOA,GPIO_PIN_8);
 		    //printf("Volt_mv--%d\r\n",actual_volt_mv);
         /***********************************************************************************

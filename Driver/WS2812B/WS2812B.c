@@ -158,22 +158,23 @@ void WS2812_Update (void) {
     uint32_t timeout = 0xFFFF;
     //SEGGER_RTT_printf(0, "system_tick1: %d\n", (unsigned int)get_system_tick());
     while (!dma_flag_get(DMA0, WS2812_DMA, DMA_FLAG_FTF) && timeout--);
-    SEGGER_RTT_printf(0, "timeout: %d\n", timeout);
+    //SEGGER_RTT_printf(0, "timeout: %d\n", timeout);
+    delay_us(1);
     dma_flag_clear(DMA0, WS2812_DMA, DMA_FLAG_FTF);
     
-    // 生效阶段:停止定时器+强制拉低引脚,发送 ≥50?s 复位信号,让 LED 显示目标颜色
+    // 生效阶段:停止定时器+强制拉低引脚,发送 ≥50us 复位信号,让 LED 显示目标颜色
     timer_disable(WS2812_TIM);
     timer_counter_value_config(WS2812_TIM, 0);
 	  timer_channel_output_pulse_value_config(WS2812_TIM, WS2812_TIM_CH, 0);
     //软触发一次更新事件，让活动 CCR 变成 0
     timer_event_software_generate(WS2812_TIM, TIMER_EVENT_SRC_UPG);
     gpio_bit_reset(WS2812_PORT, WS2812_PIN);
-    delay_us(500);
+    delay_us(60);
     //SEGGER_RTT_printf(0, "system_tick3: %d\n", (unsigned int)get_system_tick());
     // 重置定时器参数,为下一次颜色更新做准备         
-    timer_counter_value_config(WS2812_TIM, 0);
-    dma_channel_enable(DMA0, WS2812_DMA);
-    timer_enable(WS2812_TIM);
+    //timer_counter_value_config(WS2812_TIM, 0);
+    //dma_channel_enable(DMA0, WS2812_DMA);
+    //timer_enable(WS2812_TIM);
 }
 
 // 固定颜色效果:所有LED显示相同颜色(RGB全0即是全灭)
