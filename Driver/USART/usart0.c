@@ -401,6 +401,11 @@ void USART0_IRQHandler(void)
             // 处理RS485 Modbus数据
             RS485_Slave_Process_Received_Data(u8Uart0RxBuffer, u16RceLen);
         }
+        else if(u16RceLen > 0 && u8Uart0RxBuffer[0] == 0X5F && u8Uart0RxBuffer[1] == 0XF5 && u8Uart0RxBuffer[2] == 0X02)
+        {
+            // 处理OTA数据
+            upgrade_fun(u8Uart0RxBuffer);
+        }
 
         // 閲嶆柊閰嶇疆DMA鎺ユ敹
         dma_memory_address_config(DMA0, DMA_CH4,(uint32_t)u8Uart0RxBuffer);

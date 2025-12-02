@@ -145,6 +145,7 @@ Section Cross References
     usart0.o(i.USART0_IRQHandler) refers to gd32c10x_dma.o(i.dma_channel_disable) for dma_channel_disable
     usart0.o(i.USART0_IRQHandler) refers to gd32c10x_dma.o(i.dma_transfer_number_get) for dma_transfer_number_get
     usart0.o(i.USART0_IRQHandler) refers to rs485_slave.o(i.RS485_Slave_Process_Received_Data) for RS485_Slave_Process_Received_Data
+    usart0.o(i.USART0_IRQHandler) refers to ota_485.o(i.upgrade_fun) for upgrade_fun
     usart0.o(i.USART0_IRQHandler) refers to gd32c10x_dma.o(i.dma_memory_address_config) for dma_memory_address_config
     usart0.o(i.USART0_IRQHandler) refers to gd32c10x_dma.o(i.dma_transfer_number_config) for dma_transfer_number_config
     usart0.o(i.USART0_IRQHandler) refers to gd32c10x_dma.o(i.dma_flag_clear) for dma_flag_clear
@@ -559,6 +560,40 @@ Section Cross References
     rs485_slave.o(i.RS485_USART_Init) refers to gd32c10x_usart.o(i.usart_enable) for usart_enable
     rs485_slave.o(i.RS485_USART_Init) refers to gd32c10x_misc.o(i.nvic_irq_enable) for nvic_irq_enable
     rs485_slave.o(i.RS485_USART_Init) refers to gd32c10x_usart.o(i.usart_interrupt_enable) for usart_interrupt_enable
+    onchipflash.o(i.Flash_ErasePage) refers to gd32c10x_fmc.o(i.fmc_unlock) for fmc_unlock
+    onchipflash.o(i.Flash_ErasePage) refers to gd32c10x_fmc.o(i.fmc_flag_clear) for fmc_flag_clear
+    onchipflash.o(i.Flash_ErasePage) refers to gd32c10x_fmc.o(i.fmc_page_erase) for fmc_page_erase
+    onchipflash.o(i.Flash_ErasePage) refers to gd32c10x_fmc.o(i.fmc_lock) for fmc_lock
+    onchipflash.o(i.Flash_Word_Program) refers to gd32c10x_fmc.o(i.fmc_flag_clear) for fmc_flag_clear
+    onchipflash.o(i.Flash_Word_Program) refers to gd32c10x_fmc.o(i.fmc_word_program) for fmc_word_program
+    onchipflash.o(i.crc16ForModbus) refers to onchipflash.o(.constdata) for crc16Table
+    onchipflash.o(i.flash_opt_write) refers to gd32c10x_fmc.o(i.fmc_unlock) for fmc_unlock
+    onchipflash.o(i.flash_opt_write) refers to gd32c10x_fmc.o(i.fmc_flag_clear) for fmc_flag_clear
+    onchipflash.o(i.flash_opt_write) refers to onchipflash.o(i.flash_program_words) for flash_program_words
+    onchipflash.o(i.flash_opt_write) refers to gd32c10x_fmc.o(i.fmc_lock) for fmc_lock
+    onchipflash.o(i.flash_program_words) refers to gd32c10x_fmc.o(i.fmc_word_program) for fmc_word_program
+    onchipflash.o(i.flash_program_words) refers to gd32c10x_fmc.o(i.fmc_flag_clear) for fmc_flag_clear
+    onchipflash.o(i.flash_savepara) refers to memseta.o(.text) for __aeabi_memclr4
+    onchipflash.o(i.flash_savepara) refers to onchipflash.o(i.crc16ForModbus) for crc16ForModbus
+    onchipflash.o(i.flash_savepara) refers to printfa.o(i.__0printf) for __2printf
+    onchipflash.o(i.flash_savepara) refers to onchipflash.o(i.fmc_write_data) for fmc_write_data
+    onchipflash.o(i.flash_savepara) refers to onchipflash.o(i.flash_opt_read) for flash_opt_read
+    onchipflash.o(i.flash_savepara) refers to onchipflash.o(.bss) for gb_para
+    onchipflash.o(i.fmc_write_data) refers to gd32c10x_fmc.o(i.fmc_unlock) for fmc_unlock
+    onchipflash.o(i.fmc_write_data) refers to gd32c10x_fmc.o(i.fmc_flag_clear) for fmc_flag_clear
+    onchipflash.o(i.fmc_write_data) refers to gd32c10x_fmc.o(i.fmc_page_erase) for fmc_page_erase
+    onchipflash.o(i.fmc_write_data) refers to onchipflash.o(i.flash_program_words) for flash_program_words
+    onchipflash.o(i.fmc_write_data) refers to gd32c10x_fmc.o(i.fmc_lock) for fmc_lock
+    ota_485.o(i.upgrade_fun) refers to memseta.o(.text) for __aeabi_memclr4
+    ota_485.o(i.upgrade_fun) refers to onchipflash.o(i.crc16ForModbus) for crc16ForModbus
+    ota_485.o(i.upgrade_fun) refers to usart0.o(i.Uart0DMASendFunction) for Uart0DMASendFunction
+    ota_485.o(i.upgrade_fun) refers to printfa.o(i.__0printf) for __2printf
+    ota_485.o(i.upgrade_fun) refers to onchipflash.o(i.fmc_write_data) for fmc_write_data
+    ota_485.o(i.upgrade_fun) refers to onchipflash.o(.bss) for gb_para
+    ota_485.o(i.upgrade_fun) refers to ota_485.o(.data) for save_page_num
+    ota_485.o(i.upgrade_fun) refers to ota_485.o(.bss) for FlashWriteBuff
+    ota_485.o(i.upgrade_fun) refers to onchipflash.o(i.flash_savepara) for flash_savepara
+    ota_485.o(i.upgrade_fun) refers to onchipflash.o(i.flash_opt_read) for flash_opt_read
     system_gd32c10x.o(i.SystemCoreClockUpdate) refers to system_gd32c10x.o(.data) for SystemCoreClock
     system_gd32c10x.o(i.SystemInit) refers to system_gd32c10x.o(i._soft_delay_) for _soft_delay_
     system_gd32c10x.o(i.SystemInit) refers to system_gd32c10x.o(i.system_clock_config) for system_clock_config
@@ -1084,6 +1119,14 @@ Removing Unused input sections from the image.
     Removing rs485_slave.o(i.RS485_Slave_Handle_Read_Input), (188 bytes).
     Removing rs485_slave.o(i.RS485_Slave_Handle_Write_Multiple_Coils), (232 bytes).
     Removing rs485_slave.o(i.RS485_Slave_Handle_Write_Single_Coil), (164 bytes).
+    Removing onchipflash.o(.rev16_text), (4 bytes).
+    Removing onchipflash.o(.revsh_text), (4 bytes).
+    Removing onchipflash.o(i.Flash_ErasePage), (66 bytes).
+    Removing onchipflash.o(i.Flash_Word_Program), (84 bytes).
+    Removing onchipflash.o(i.flash_opt_write), (56 bytes).
+    Removing onchipflash.o(i.fmc_read_data), (6 bytes).
+    Removing ota_485.o(.rev16_text), (4 bytes).
+    Removing ota_485.o(.revsh_text), (4 bytes).
     Removing system_gd32c10x.o(.rev16_text), (4 bytes).
     Removing system_gd32c10x.o(.revsh_text), (4 bytes).
     Removing system_gd32c10x.o(i.SystemCoreClockUpdate), (416 bytes).
@@ -1282,7 +1325,6 @@ Removing Unused input sections from the image.
     Removing gd32c10x_fmc.o(i.fmc_dbus_enable), (20 bytes).
     Removing gd32c10x_fmc.o(i.fmc_dbus_reset), (20 bytes).
     Removing gd32c10x_fmc.o(i.fmc_doubleword_program), (100 bytes).
-    Removing gd32c10x_fmc.o(i.fmc_flag_clear), (12 bytes).
     Removing gd32c10x_fmc.o(i.fmc_flag_get), (20 bytes).
     Removing gd32c10x_fmc.o(i.fmc_ibus_disable), (20 bytes).
     Removing gd32c10x_fmc.o(i.fmc_ibus_enable), (20 bytes).
@@ -1291,16 +1333,10 @@ Removing Unused input sections from the image.
     Removing gd32c10x_fmc.o(i.fmc_interrupt_enable), (16 bytes).
     Removing gd32c10x_fmc.o(i.fmc_interrupt_flag_clear), (12 bytes).
     Removing gd32c10x_fmc.o(i.fmc_interrupt_flag_get), (20 bytes).
-    Removing gd32c10x_fmc.o(i.fmc_lock), (20 bytes).
     Removing gd32c10x_fmc.o(i.fmc_mass_erase), (68 bytes).
-    Removing gd32c10x_fmc.o(i.fmc_page_erase), (80 bytes).
     Removing gd32c10x_fmc.o(i.fmc_prefetch_disable), (20 bytes).
     Removing gd32c10x_fmc.o(i.fmc_prefetch_enable), (20 bytes).
     Removing gd32c10x_fmc.o(i.fmc_program_width_set), (24 bytes).
-    Removing gd32c10x_fmc.o(i.fmc_ready_wait), (34 bytes).
-    Removing gd32c10x_fmc.o(i.fmc_state_get), (64 bytes).
-    Removing gd32c10x_fmc.o(i.fmc_unlock), (36 bytes).
-    Removing gd32c10x_fmc.o(i.fmc_word_program), (64 bytes).
     Removing gd32c10x_fmc.o(i.fmc_wscnt_set), (24 bytes).
     Removing gd32c10x_fmc.o(i.ob_data_get), (16 bytes).
     Removing gd32c10x_fmc.o(i.ob_data_program), (196 bytes).
@@ -1604,7 +1640,7 @@ Removing Unused input sections from the image.
     Removing d2f.o(.text), (56 bytes).
     Removing fepilogue.o(.text), (110 bytes).
 
-612 unused section(s) (total 99526 bytes) removed from the image.
+613 unused section(s) (total 99444 bytes) removed from the image.
 
 ==============================================================================
 
@@ -1616,46 +1652,46 @@ Image Symbol Table
 
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isspace_c.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  ctype_c.o ABSOLUTE
-    ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
-    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocra.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloca.o ABSOLUTE
-    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocr.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocra.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloc.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocr.o ABSOLUTE
     ../clib/microlib/malloc/mvars.c          0x00000000   Number         0  mvars.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
     ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
     ../clib/microlib/string/memcmp.c         0x00000000   Number         0  memcmp.o ABSOLUTE
-    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
     ../clib/microlib/string/strcmp.c         0x00000000   Number         0  strcmp.o ABSOLUTE
     ../clib/microlib/string/strlen.c         0x00000000   Number         0  strlen.o ABSOLUTE
@@ -1663,19 +1699,19 @@ Image Symbol Table
     ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
     ../clib/microlib/stubs.s                 0x00000000   Number         0  useno.o ABSOLUTE
     ../clib/scanf.c                          0x00000000   Number         0  _sgetc.o ABSOLUTE
-    ../clib/scanf.c                          0x00000000   Number         0  _scanf.o ABSOLUTE
-    ../clib/scanf.c                          0x00000000   Number         0  __0sscanf.o ABSOLUTE
-    ../clib/scanf.c                          0x00000000   Number         0  _scanf_int.o ABSOLUTE
     ../clib/scanf.c                          0x00000000   Number         0  scanf_char.o ABSOLUTE
     ../clib/scanf.c                          0x00000000   Number         0  _chval.o ABSOLUTE
-    ../clib/scanf.c                          0x00000000   Number         0  _scanf_str.o ABSOLUTE
+    ../clib/scanf.c                          0x00000000   Number         0  _scanf.o ABSOLUTE
+    ../clib/scanf.c                          0x00000000   Number         0  _scanf_int.o ABSOLUTE
     ../clib/scanf.c                          0x00000000   Number         0  scanf_fp.o ABSOLUTE
+    ../clib/scanf.c                          0x00000000   Number         0  __0sscanf.o ABSOLUTE
+    ../clib/scanf.c                          0x00000000   Number         0  _scanf_str.o ABSOLUTE
     ../fplib/microlib/d2f.c                  0x00000000   Number         0  d2f.o ABSOLUTE
     ../fplib/microlib/f2d.c                  0x00000000   Number         0  f2d.o ABSOLUTE
     ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
     ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
-    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
     ../fplib/microlib/fpflt.c                0x00000000   Number         0  dfltul.o ABSOLUTE
     ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
@@ -1683,6 +1719,8 @@ Image Symbol Table
     ..\Driver\CAN\CAN0.c                     0x00000000   Number         0  can0.o ABSOLUTE
     ..\Driver\CAN\CAN0_Queue.c               0x00000000   Number         0  can0_queue.o ABSOLUTE
     ..\Driver\FLASH\Flash.c                  0x00000000   Number         0  flash.o ABSOLUTE
+    ..\Driver\Flash_Internal\OTA_485.c       0x00000000   Number         0  ota_485.o ABSOLUTE
+    ..\Driver\Flash_Internal\onchipflash.c   0x00000000   Number         0  onchipflash.o ABSOLUTE
     ..\Driver\RS485\RS485_Slave.c            0x00000000   Number         0  rs485_slave.o ABSOLUTE
     ..\Driver\SEGGER\RTT\SEGGER_RTT.c        0x00000000   Number         0  segger_rtt.o ABSOLUTE
     ..\Driver\SEGGER\RTT\SEGGER_RTT_printf.c 0x00000000   Number         0  segger_rtt_printf.o ABSOLUTE
@@ -1726,6 +1764,8 @@ Image Symbol Table
     ..\\Driver\\CAN\\CAN0.c                  0x00000000   Number         0  can0.o ABSOLUTE
     ..\\Driver\\CAN\\CAN0_Queue.c            0x00000000   Number         0  can0_queue.o ABSOLUTE
     ..\\Driver\\FLASH\\Flash.c               0x00000000   Number         0  flash.o ABSOLUTE
+    ..\\Driver\\Flash_Internal\\OTA_485.c    0x00000000   Number         0  ota_485.o ABSOLUTE
+    ..\\Driver\\Flash_Internal\\onchipflash.c 0x00000000   Number         0  onchipflash.o ABSOLUTE
     ..\\Driver\\RS485\\RS485_Slave.c         0x00000000   Number         0  rs485_slave.o ABSOLUTE
     ..\\Driver\\Timer\\Timer.c               0x00000000   Number         0  timer.o ABSOLUTE
     ..\\Driver\\USART\\usart0.c              0x00000000   Number         0  usart0.o ABSOLUTE
@@ -1877,144 +1917,162 @@ Image Symbol Table
     i.Timer50msProFunction                   0x08001fe8   Section        0  timer_pro.o(i.Timer50msProFunction)
     i.Timer5msProFunction                    0x08002068   Section        0  timer_pro.o(i.Timer5msProFunction)
     i.USART0_IRQHandler                      0x0800206c   Section        0  usart0.o(i.USART0_IRQHandler)
-    i.USART1_IRQHandler                      0x08002108   Section        0  usart1.o(i.USART1_IRQHandler)
-    i.Uart0DMASendFunction                   0x0800218c   Section        0  usart0.o(i.Uart0DMASendFunction)
-    i.Uart0DmaRxInit                         0x08002224   Section        0  usart0.o(i.Uart0DmaRxInit)
-    i.Uart0DmaTxInit                         0x080022a0   Section        0  usart0.o(i.Uart0DmaTxInit)
-    i.Uart0Init                              0x0800232c   Section        0  usart0.o(i.Uart0Init)
-    i.Uart1DmaRxInit                         0x080024d4   Section        0  usart1.o(i.Uart1DmaRxInit)
-    i.Uart1DmaTxInit                         0x08002550   Section        0  usart1.o(i.Uart1DmaTxInit)
-    i.Uart1Init                              0x080025e0   Section        0  usart1.o(i.Uart1Init)
-    i.UsageFault_Handler                     0x080026ac   Section        0  gd32c10x_it.o(i.UsageFault_Handler)
-    i.WS2812B_Init                           0x080026b0   Section        0  ws2812b.o(i.WS2812B_Init)
-    i.WS2812_DMA_Init                        0x080026cc   Section        0  ws2812b.o(i.WS2812_DMA_Init)
-    i.WS2812_Update                          0x08002748   Section        0  ws2812b.o(i.WS2812_Update)
-    i._DoInit                                0x080027fc   Section        0  segger_rtt.o(i._DoInit)
-    _DoInit                                  0x080027fd   Thumb Code    82  segger_rtt.o(i._DoInit)
-    i._GetAvailWriteSpace                    0x0800286c   Section        0  segger_rtt.o(i._GetAvailWriteSpace)
-    _GetAvailWriteSpace                      0x0800286d   Thumb Code    28  segger_rtt.o(i._GetAvailWriteSpace)
-    i._PrintInt                              0x08002888   Section        0  segger_rtt_printf.o(i._PrintInt)
-    _PrintInt                                0x08002889   Thumb Code   236  segger_rtt_printf.o(i._PrintInt)
-    i._PrintUnsigned                         0x08002974   Section        0  segger_rtt_printf.o(i._PrintUnsigned)
-    _PrintUnsigned                           0x08002975   Thumb Code   230  segger_rtt_printf.o(i._PrintUnsigned)
-    i._StoreChar                             0x08002a60   Section        0  segger_rtt_printf.o(i._StoreChar)
-    _StoreChar                               0x08002a61   Thumb Code    68  segger_rtt_printf.o(i._StoreChar)
-    i._WriteBlocking                         0x08002aa4   Section        0  segger_rtt.o(i._WriteBlocking)
-    _WriteBlocking                           0x08002aa5   Thumb Code   118  segger_rtt.o(i._WriteBlocking)
-    i._WriteNoCheck                          0x08002b1a   Section        0  segger_rtt.o(i._WriteNoCheck)
-    _WriteNoCheck                            0x08002b1b   Thumb Code    88  segger_rtt.o(i._WriteNoCheck)
-    i.__0printf                              0x08002b74   Section        0  printfa.o(i.__0printf)
-    i.__scatterload_copy                     0x08002b94   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x08002ba2   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x08002ba4   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i._fp_digits                             0x08002bb4   Section        0  printfa.o(i._fp_digits)
-    _fp_digits                               0x08002bb5   Thumb Code   366  printfa.o(i._fp_digits)
-    i._printf_core                           0x08002d38   Section        0  printfa.o(i._printf_core)
-    _printf_core                             0x08002d39   Thumb Code  1704  printfa.o(i._printf_core)
-    i._printf_post_padding                   0x080033ec   Section        0  printfa.o(i._printf_post_padding)
-    _printf_post_padding                     0x080033ed   Thumb Code    36  printfa.o(i._printf_post_padding)
-    i._printf_pre_padding                    0x08003410   Section        0  printfa.o(i._printf_pre_padding)
-    _printf_pre_padding                      0x08003411   Thumb Code    46  printfa.o(i._printf_pre_padding)
-    i._soft_delay_                           0x0800343e   Section        0  system_gd32c10x.o(i._soft_delay_)
-    _soft_delay_                             0x0800343f   Thumb Code    28  system_gd32c10x.o(i._soft_delay_)
-    i.can0_config                            0x0800345c   Section        0  can0.o(i.can0_config)
-    i.can0_gpio_config                       0x080035d8   Section        0  can0.o(i.can0_gpio_config)
-    i.can_deinit                             0x08003614   Section        0  gd32c10x_can.o(i.can_deinit)
-    i.can_fd_init                            0x08003648   Section        0  gd32c10x_can.o(i.can_fd_init)
-    i.can_filter_init                        0x0800373c   Section        0  gd32c10x_can.o(i.can_filter_init)
-    i.can_filter_mask_mode_init              0x0800384c   Section        0  gd32c10x_can.o(i.can_filter_mask_mode_init)
-    i.can_init                               0x08003954   Section        0  gd32c10x_can.o(i.can_init)
-    i.can_interrupt_enable                   0x08003af8   Section        0  gd32c10x_can.o(i.can_interrupt_enable)
-    i.can_message_receive                    0x08003b00   Section        0  gd32c10x_can.o(i.can_message_receive)
-    i.can_message_transmit                   0x08003cc4   Section        0  gd32c10x_can.o(i.can_message_transmit)
-    i.can_struct_para_init                   0x08003f38   Section        0  gd32c10x_can.o(i.can_struct_para_init)
-    i.delay_1ms                              0x0800401c   Section        0  systick.o(i.delay_1ms)
-    i.delay_decrement                        0x08004030   Section        0  systick.o(i.delay_decrement)
-    i.delay_us                               0x08004048   Section        0  systick.o(i.delay_us)
-    i.dma_channel_disable                    0x0800411c   Section        0  gd32c10x_dma.o(i.dma_channel_disable)
-    i.dma_channel_enable                     0x0800414e   Section        0  gd32c10x_dma.o(i.dma_channel_enable)
-    i.dma_circulation_disable                0x08004180   Section        0  gd32c10x_dma.o(i.dma_circulation_disable)
-    i.dma_deinit                             0x080041b2   Section        0  gd32c10x_dma.o(i.dma_deinit)
-    i.dma_flag_clear                         0x08004222   Section        0  gd32c10x_dma.o(i.dma_flag_clear)
-    i.dma_flag_get                           0x08004232   Section        0  gd32c10x_dma.o(i.dma_flag_get)
-    i.dma_init                               0x0800424a   Section        0  gd32c10x_dma.o(i.dma_init)
-    i.dma_interrupt_enable                   0x08004378   Section        0  gd32c10x_dma.o(i.dma_interrupt_enable)
-    i.dma_interrupt_flag_clear               0x080043aa   Section        0  gd32c10x_dma.o(i.dma_interrupt_flag_clear)
-    i.dma_interrupt_flag_get                 0x080043ba   Section        0  gd32c10x_dma.o(i.dma_interrupt_flag_get)
-    i.dma_memory_address_config              0x0800443c   Section        0  gd32c10x_dma.o(i.dma_memory_address_config)
-    i.dma_memory_to_memory_disable           0x08004460   Section        0  gd32c10x_dma.o(i.dma_memory_to_memory_disable)
-    i.dma_periph_and_channel_check           0x08004494   Section        0  gd32c10x_dma.o(i.dma_periph_and_channel_check)
-    dma_periph_and_channel_check             0x08004495   Thumb Code    18  gd32c10x_dma.o(i.dma_periph_and_channel_check)
-    i.dma_transfer_number_config             0x080044ac   Section        0  gd32c10x_dma.o(i.dma_transfer_number_config)
-    i.dma_transfer_number_get                0x080044d2   Section        0  gd32c10x_dma.o(i.dma_transfer_number_get)
-    i.flash_read_struct                      0x080044f4   Section        0  flash.o(i.flash_read_struct)
-    i.fputc                                  0x08004508   Section        0  usart1.o(i.fputc)
-    i.free                                   0x0800452c   Section        0  malloc.o(i.free)
-    i.get_adc_pa4_raw_value                  0x0800457c   Section        0  adc.o(i.get_adc_pa4_raw_value)
-    i.get_adc_pa4_voltage_mv                 0x08004588   Section        0  adc.o(i.get_adc_pa4_voltage_mv)
-    i.get_system_tick                        0x08004594   Section        0  timer.o(i.get_system_tick)
-    i.gpio_bit_reset                         0x080045a0   Section        0  gd32c10x_gpio.o(i.gpio_bit_reset)
-    i.gpio_bit_set                           0x080045a4   Section        0  gd32c10x_gpio.o(i.gpio_bit_set)
-    i.gpio_init                              0x080045a8   Section        0  gd32c10x_gpio.o(i.gpio_init)
-    i.gpio_input_bit_get                     0x08004664   Section        0  gd32c10x_gpio.o(i.gpio_input_bit_get)
-    i.gpio_output_bit_get                    0x08004674   Section        0  gd32c10x_gpio.o(i.gpio_output_bit_get)
-    i.gpio_pin_remap_config                  0x08004684   Section        0  gd32c10x_gpio.o(i.gpio_pin_remap_config)
-    i.main                                   0x08004714   Section        0  main.o(i.main)
-    i.malloc                                 0x0800499c   Section        0  malloc.o(i.malloc)
-    i.nvic_irq_enable                        0x08004a08   Section        0  gd32c10x_misc.o(i.nvic_irq_enable)
-    i.nvic_priority_group_set                0x08004ab4   Section        0  gd32c10x_misc.o(i.nvic_priority_group_set)
-    i.nvic_vector_table_set                  0x08004ac8   Section        0  gd32c10x_misc.o(i.nvic_vector_table_set)
-    i.rcu_clock_freq_get                     0x08004ae0   Section        0  gd32c10x_rcu.o(i.rcu_clock_freq_get)
-    i.rcu_periph_clock_enable                0x08004c64   Section        0  gd32c10x_rcu.o(i.rcu_periph_clock_enable)
-    i.rcu_periph_reset_disable               0x08004c84   Section        0  gd32c10x_rcu.o(i.rcu_periph_reset_disable)
-    i.rcu_periph_reset_enable                0x08004ca4   Section        0  gd32c10x_rcu.o(i.rcu_periph_reset_enable)
-    i.system_clock_100m_hxtal                0x08004cc4   Section        0  system_gd32c10x.o(i.system_clock_100m_hxtal)
-    system_clock_100m_hxtal                  0x08004cc5   Thumb Code   234  system_gd32c10x.o(i.system_clock_100m_hxtal)
-    i.system_clock_config                    0x08004dc8   Section        0  system_gd32c10x.o(i.system_clock_config)
-    system_clock_config                      0x08004dc9   Thumb Code     8  system_gd32c10x.o(i.system_clock_config)
-    i.systick_config                         0x08004dd0   Section        0  systick.o(i.systick_config)
-    i.timer_auto_reload_shadow_enable        0x08004e20   Section        0  gd32c10x_timer.o(i.timer_auto_reload_shadow_enable)
-    i.timer_channel_dma_request_source_select 0x08004e2a   Section        0  gd32c10x_timer.o(i.timer_channel_dma_request_source_select)
-    i.timer_channel_output_config            0x08004e44   Section        0  gd32c10x_timer.o(i.timer_channel_output_config)
-    i.timer_channel_output_fast_config       0x08005030   Section        0  gd32c10x_timer.o(i.timer_channel_output_fast_config)
-    i.timer_channel_output_mode_config       0x0800508a   Section        0  gd32c10x_timer.o(i.timer_channel_output_mode_config)
-    i.timer_channel_output_pulse_value_config 0x080050e4   Section        0  gd32c10x_timer.o(i.timer_channel_output_pulse_value_config)
-    i.timer_channel_output_shadow_config     0x0800510a   Section        0  gd32c10x_timer.o(i.timer_channel_output_shadow_config)
-    i.timer_counter_value_config             0x08005164   Section        0  gd32c10x_timer.o(i.timer_counter_value_config)
-    i.timer_deinit                           0x08005168   Section        0  gd32c10x_timer.o(i.timer_deinit)
-    i.timer_disable                          0x080052ec   Section        0  gd32c10x_timer.o(i.timer_disable)
-    i.timer_dma_enable                       0x080052f6   Section        0  gd32c10x_timer.o(i.timer_dma_enable)
-    i.timer_enable                           0x080052fe   Section        0  gd32c10x_timer.o(i.timer_enable)
-    i.timer_event_software_generate          0x08005308   Section        0  gd32c10x_timer.o(i.timer_event_software_generate)
-    i.timer_flag_clear                       0x08005310   Section        0  gd32c10x_timer.o(i.timer_flag_clear)
-    i.timer_init                             0x08005318   Section        0  gd32c10x_timer.o(i.timer_init)
-    i.timer_interrupt_enable                 0x080053bc   Section        0  gd32c10x_timer.o(i.timer_interrupt_enable)
-    i.usart_baudrate_set                     0x080053c4   Section        0  gd32c10x_usart.o(i.usart_baudrate_set)
-    i.usart_data_receive                     0x08005454   Section        0  gd32c10x_usart.o(i.usart_data_receive)
-    i.usart_data_transmit                    0x0800545e   Section        0  gd32c10x_usart.o(i.usart_data_transmit)
-    i.usart_deinit                           0x08005468   Section        0  gd32c10x_usart.o(i.usart_deinit)
-    i.usart_dma_receive_config               0x080054f8   Section        0  gd32c10x_usart.o(i.usart_dma_receive_config)
-    i.usart_dma_transmit_config              0x0800550c   Section        0  gd32c10x_usart.o(i.usart_dma_transmit_config)
-    i.usart_enable                           0x08005520   Section        0  gd32c10x_usart.o(i.usart_enable)
-    i.usart_flag_get                         0x0800552a   Section        0  gd32c10x_usart.o(i.usart_flag_get)
-    i.usart_hardware_flow_cts_config         0x08005548   Section        0  gd32c10x_usart.o(i.usart_hardware_flow_cts_config)
-    i.usart_hardware_flow_rts_config         0x0800555c   Section        0  gd32c10x_usart.o(i.usart_hardware_flow_rts_config)
-    i.usart_interrupt_disable                0x08005570   Section        0  gd32c10x_usart.o(i.usart_interrupt_disable)
-    i.usart_interrupt_enable                 0x0800558a   Section        0  gd32c10x_usart.o(i.usart_interrupt_enable)
-    i.usart_interrupt_flag_clear             0x080055a4   Section        0  gd32c10x_usart.o(i.usart_interrupt_flag_clear)
-    i.usart_interrupt_flag_get               0x080055b6   Section        0  gd32c10x_usart.o(i.usart_interrupt_flag_get)
-    i.usart_parity_config                    0x080055ee   Section        0  gd32c10x_usart.o(i.usart_parity_config)
-    i.usart_receive_config                   0x080055fe   Section        0  gd32c10x_usart.o(i.usart_receive_config)
-    i.usart_stop_bit_set                     0x08005612   Section        0  gd32c10x_usart.o(i.usart_stop_bit_set)
-    i.usart_transmit_config                  0x08005622   Section        0  gd32c10x_usart.o(i.usart_transmit_config)
-    i.usart_word_length_set                  0x08005636   Section        0  gd32c10x_usart.o(i.usart_word_length_set)
-    .constdata                               0x08005648   Section        8  inquiredevmsg.o(.constdata)
-    .constdata                               0x08005650   Section       33  segger_rtt.o(.constdata)
-    _aTerminalId                             0x08005650   Data          16  segger_rtt.o(.constdata)
-    _aInitStr                                0x08005660   Data          17  segger_rtt.o(.constdata)
-    .constdata                               0x08005671   Section       16  segger_rtt_printf.o(.constdata)
-    _aV2C                                    0x08005671   Data          16  segger_rtt_printf.o(.constdata)
-    .constdata                               0x08005681   Section        7  gd32c10x_can.o(.constdata)
+    i.USART1_IRQHandler                      0x0800212c   Section        0  usart1.o(i.USART1_IRQHandler)
+    i.Uart0DMASendFunction                   0x080021b0   Section        0  usart0.o(i.Uart0DMASendFunction)
+    i.Uart0DmaRxInit                         0x08002248   Section        0  usart0.o(i.Uart0DmaRxInit)
+    i.Uart0DmaTxInit                         0x080022c4   Section        0  usart0.o(i.Uart0DmaTxInit)
+    i.Uart0Init                              0x08002350   Section        0  usart0.o(i.Uart0Init)
+    i.Uart1DmaRxInit                         0x080024f8   Section        0  usart1.o(i.Uart1DmaRxInit)
+    i.Uart1DmaTxInit                         0x08002574   Section        0  usart1.o(i.Uart1DmaTxInit)
+    i.Uart1Init                              0x08002604   Section        0  usart1.o(i.Uart1Init)
+    i.UsageFault_Handler                     0x080026d0   Section        0  gd32c10x_it.o(i.UsageFault_Handler)
+    i.WS2812B_Init                           0x080026d4   Section        0  ws2812b.o(i.WS2812B_Init)
+    i.WS2812_DMA_Init                        0x080026f0   Section        0  ws2812b.o(i.WS2812_DMA_Init)
+    i.WS2812_Update                          0x0800276c   Section        0  ws2812b.o(i.WS2812_Update)
+    i._DoInit                                0x08002820   Section        0  segger_rtt.o(i._DoInit)
+    _DoInit                                  0x08002821   Thumb Code    82  segger_rtt.o(i._DoInit)
+    i._GetAvailWriteSpace                    0x08002890   Section        0  segger_rtt.o(i._GetAvailWriteSpace)
+    _GetAvailWriteSpace                      0x08002891   Thumb Code    28  segger_rtt.o(i._GetAvailWriteSpace)
+    i._PrintInt                              0x080028ac   Section        0  segger_rtt_printf.o(i._PrintInt)
+    _PrintInt                                0x080028ad   Thumb Code   236  segger_rtt_printf.o(i._PrintInt)
+    i._PrintUnsigned                         0x08002998   Section        0  segger_rtt_printf.o(i._PrintUnsigned)
+    _PrintUnsigned                           0x08002999   Thumb Code   230  segger_rtt_printf.o(i._PrintUnsigned)
+    i._StoreChar                             0x08002a84   Section        0  segger_rtt_printf.o(i._StoreChar)
+    _StoreChar                               0x08002a85   Thumb Code    68  segger_rtt_printf.o(i._StoreChar)
+    i._WriteBlocking                         0x08002ac8   Section        0  segger_rtt.o(i._WriteBlocking)
+    _WriteBlocking                           0x08002ac9   Thumb Code   118  segger_rtt.o(i._WriteBlocking)
+    i._WriteNoCheck                          0x08002b3e   Section        0  segger_rtt.o(i._WriteNoCheck)
+    _WriteNoCheck                            0x08002b3f   Thumb Code    88  segger_rtt.o(i._WriteNoCheck)
+    i.__0printf                              0x08002b98   Section        0  printfa.o(i.__0printf)
+    i.__scatterload_copy                     0x08002bb8   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08002bc6   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08002bc8   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i._fp_digits                             0x08002bd8   Section        0  printfa.o(i._fp_digits)
+    _fp_digits                               0x08002bd9   Thumb Code   366  printfa.o(i._fp_digits)
+    i._printf_core                           0x08002d5c   Section        0  printfa.o(i._printf_core)
+    _printf_core                             0x08002d5d   Thumb Code  1704  printfa.o(i._printf_core)
+    i._printf_post_padding                   0x08003410   Section        0  printfa.o(i._printf_post_padding)
+    _printf_post_padding                     0x08003411   Thumb Code    36  printfa.o(i._printf_post_padding)
+    i._printf_pre_padding                    0x08003434   Section        0  printfa.o(i._printf_pre_padding)
+    _printf_pre_padding                      0x08003435   Thumb Code    46  printfa.o(i._printf_pre_padding)
+    i._soft_delay_                           0x08003462   Section        0  system_gd32c10x.o(i._soft_delay_)
+    _soft_delay_                             0x08003463   Thumb Code    28  system_gd32c10x.o(i._soft_delay_)
+    i.can0_config                            0x08003480   Section        0  can0.o(i.can0_config)
+    i.can0_gpio_config                       0x080035fc   Section        0  can0.o(i.can0_gpio_config)
+    i.can_deinit                             0x08003638   Section        0  gd32c10x_can.o(i.can_deinit)
+    i.can_fd_init                            0x0800366c   Section        0  gd32c10x_can.o(i.can_fd_init)
+    i.can_filter_init                        0x08003760   Section        0  gd32c10x_can.o(i.can_filter_init)
+    i.can_filter_mask_mode_init              0x08003870   Section        0  gd32c10x_can.o(i.can_filter_mask_mode_init)
+    i.can_init                               0x08003978   Section        0  gd32c10x_can.o(i.can_init)
+    i.can_interrupt_enable                   0x08003b1c   Section        0  gd32c10x_can.o(i.can_interrupt_enable)
+    i.can_message_receive                    0x08003b24   Section        0  gd32c10x_can.o(i.can_message_receive)
+    i.can_message_transmit                   0x08003ce8   Section        0  gd32c10x_can.o(i.can_message_transmit)
+    i.can_struct_para_init                   0x08003f5c   Section        0  gd32c10x_can.o(i.can_struct_para_init)
+    i.crc16ForModbus                         0x08004040   Section        0  onchipflash.o(i.crc16ForModbus)
+    i.delay_1ms                              0x0800406c   Section        0  systick.o(i.delay_1ms)
+    i.delay_decrement                        0x08004080   Section        0  systick.o(i.delay_decrement)
+    i.delay_us                               0x08004098   Section        0  systick.o(i.delay_us)
+    i.dma_channel_disable                    0x0800416c   Section        0  gd32c10x_dma.o(i.dma_channel_disable)
+    i.dma_channel_enable                     0x0800419e   Section        0  gd32c10x_dma.o(i.dma_channel_enable)
+    i.dma_circulation_disable                0x080041d0   Section        0  gd32c10x_dma.o(i.dma_circulation_disable)
+    i.dma_deinit                             0x08004202   Section        0  gd32c10x_dma.o(i.dma_deinit)
+    i.dma_flag_clear                         0x08004272   Section        0  gd32c10x_dma.o(i.dma_flag_clear)
+    i.dma_flag_get                           0x08004282   Section        0  gd32c10x_dma.o(i.dma_flag_get)
+    i.dma_init                               0x0800429a   Section        0  gd32c10x_dma.o(i.dma_init)
+    i.dma_interrupt_enable                   0x080043c8   Section        0  gd32c10x_dma.o(i.dma_interrupt_enable)
+    i.dma_interrupt_flag_clear               0x080043fa   Section        0  gd32c10x_dma.o(i.dma_interrupt_flag_clear)
+    i.dma_interrupt_flag_get                 0x0800440a   Section        0  gd32c10x_dma.o(i.dma_interrupt_flag_get)
+    i.dma_memory_address_config              0x0800448c   Section        0  gd32c10x_dma.o(i.dma_memory_address_config)
+    i.dma_memory_to_memory_disable           0x080044b0   Section        0  gd32c10x_dma.o(i.dma_memory_to_memory_disable)
+    i.dma_periph_and_channel_check           0x080044e4   Section        0  gd32c10x_dma.o(i.dma_periph_and_channel_check)
+    dma_periph_and_channel_check             0x080044e5   Thumb Code    18  gd32c10x_dma.o(i.dma_periph_and_channel_check)
+    i.dma_transfer_number_config             0x080044fc   Section        0  gd32c10x_dma.o(i.dma_transfer_number_config)
+    i.dma_transfer_number_get                0x08004522   Section        0  gd32c10x_dma.o(i.dma_transfer_number_get)
+    i.flash_opt_read                         0x08004544   Section        0  onchipflash.o(i.flash_opt_read)
+    i.flash_program_words                    0x0800459c   Section        0  onchipflash.o(i.flash_program_words)
+    flash_program_words                      0x0800459d   Thumb Code   140  onchipflash.o(i.flash_program_words)
+    i.flash_read_struct                      0x08004628   Section        0  flash.o(i.flash_read_struct)
+    i.flash_savepara                         0x0800463c   Section        0  onchipflash.o(i.flash_savepara)
+    i.fmc_flag_clear                         0x08004764   Section        0  gd32c10x_fmc.o(i.fmc_flag_clear)
+    i.fmc_lock                               0x08004770   Section        0  gd32c10x_fmc.o(i.fmc_lock)
+    i.fmc_page_erase                         0x08004784   Section        0  gd32c10x_fmc.o(i.fmc_page_erase)
+    i.fmc_ready_wait                         0x080047d4   Section        0  gd32c10x_fmc.o(i.fmc_ready_wait)
+    fmc_ready_wait                           0x080047d5   Thumb Code    34  gd32c10x_fmc.o(i.fmc_ready_wait)
+    i.fmc_state_get                          0x080047f8   Section        0  gd32c10x_fmc.o(i.fmc_state_get)
+    fmc_state_get                            0x080047f9   Thumb Code    58  gd32c10x_fmc.o(i.fmc_state_get)
+    i.fmc_unlock                             0x08004838   Section        0  gd32c10x_fmc.o(i.fmc_unlock)
+    i.fmc_word_program                       0x0800485c   Section        0  gd32c10x_fmc.o(i.fmc_word_program)
+    i.fmc_write_data                         0x0800489c   Section        0  onchipflash.o(i.fmc_write_data)
+    i.fputc                                  0x08004918   Section        0  usart1.o(i.fputc)
+    i.free                                   0x0800493c   Section        0  malloc.o(i.free)
+    i.get_adc_pa4_raw_value                  0x0800498c   Section        0  adc.o(i.get_adc_pa4_raw_value)
+    i.get_adc_pa4_voltage_mv                 0x08004998   Section        0  adc.o(i.get_adc_pa4_voltage_mv)
+    i.get_system_tick                        0x080049a4   Section        0  timer.o(i.get_system_tick)
+    i.gpio_bit_reset                         0x080049b0   Section        0  gd32c10x_gpio.o(i.gpio_bit_reset)
+    i.gpio_bit_set                           0x080049b4   Section        0  gd32c10x_gpio.o(i.gpio_bit_set)
+    i.gpio_init                              0x080049b8   Section        0  gd32c10x_gpio.o(i.gpio_init)
+    i.gpio_input_bit_get                     0x08004a74   Section        0  gd32c10x_gpio.o(i.gpio_input_bit_get)
+    i.gpio_output_bit_get                    0x08004a84   Section        0  gd32c10x_gpio.o(i.gpio_output_bit_get)
+    i.gpio_pin_remap_config                  0x08004a94   Section        0  gd32c10x_gpio.o(i.gpio_pin_remap_config)
+    i.main                                   0x08004b24   Section        0  main.o(i.main)
+    i.malloc                                 0x08004dac   Section        0  malloc.o(i.malloc)
+    i.nvic_irq_enable                        0x08004e18   Section        0  gd32c10x_misc.o(i.nvic_irq_enable)
+    i.nvic_priority_group_set                0x08004ec4   Section        0  gd32c10x_misc.o(i.nvic_priority_group_set)
+    i.nvic_vector_table_set                  0x08004ed8   Section        0  gd32c10x_misc.o(i.nvic_vector_table_set)
+    i.rcu_clock_freq_get                     0x08004ef0   Section        0  gd32c10x_rcu.o(i.rcu_clock_freq_get)
+    i.rcu_periph_clock_enable                0x08005074   Section        0  gd32c10x_rcu.o(i.rcu_periph_clock_enable)
+    i.rcu_periph_reset_disable               0x08005094   Section        0  gd32c10x_rcu.o(i.rcu_periph_reset_disable)
+    i.rcu_periph_reset_enable                0x080050b4   Section        0  gd32c10x_rcu.o(i.rcu_periph_reset_enable)
+    i.system_clock_100m_hxtal                0x080050d4   Section        0  system_gd32c10x.o(i.system_clock_100m_hxtal)
+    system_clock_100m_hxtal                  0x080050d5   Thumb Code   234  system_gd32c10x.o(i.system_clock_100m_hxtal)
+    i.system_clock_config                    0x080051d8   Section        0  system_gd32c10x.o(i.system_clock_config)
+    system_clock_config                      0x080051d9   Thumb Code     8  system_gd32c10x.o(i.system_clock_config)
+    i.systick_config                         0x080051e0   Section        0  systick.o(i.systick_config)
+    i.timer_auto_reload_shadow_enable        0x08005230   Section        0  gd32c10x_timer.o(i.timer_auto_reload_shadow_enable)
+    i.timer_channel_dma_request_source_select 0x0800523a   Section        0  gd32c10x_timer.o(i.timer_channel_dma_request_source_select)
+    i.timer_channel_output_config            0x08005254   Section        0  gd32c10x_timer.o(i.timer_channel_output_config)
+    i.timer_channel_output_fast_config       0x08005440   Section        0  gd32c10x_timer.o(i.timer_channel_output_fast_config)
+    i.timer_channel_output_mode_config       0x0800549a   Section        0  gd32c10x_timer.o(i.timer_channel_output_mode_config)
+    i.timer_channel_output_pulse_value_config 0x080054f4   Section        0  gd32c10x_timer.o(i.timer_channel_output_pulse_value_config)
+    i.timer_channel_output_shadow_config     0x0800551a   Section        0  gd32c10x_timer.o(i.timer_channel_output_shadow_config)
+    i.timer_counter_value_config             0x08005574   Section        0  gd32c10x_timer.o(i.timer_counter_value_config)
+    i.timer_deinit                           0x08005578   Section        0  gd32c10x_timer.o(i.timer_deinit)
+    i.timer_disable                          0x080056fc   Section        0  gd32c10x_timer.o(i.timer_disable)
+    i.timer_dma_enable                       0x08005706   Section        0  gd32c10x_timer.o(i.timer_dma_enable)
+    i.timer_enable                           0x0800570e   Section        0  gd32c10x_timer.o(i.timer_enable)
+    i.timer_event_software_generate          0x08005718   Section        0  gd32c10x_timer.o(i.timer_event_software_generate)
+    i.timer_flag_clear                       0x08005720   Section        0  gd32c10x_timer.o(i.timer_flag_clear)
+    i.timer_init                             0x08005728   Section        0  gd32c10x_timer.o(i.timer_init)
+    i.timer_interrupt_enable                 0x080057cc   Section        0  gd32c10x_timer.o(i.timer_interrupt_enable)
+    i.upgrade_fun                            0x080057d4   Section        0  ota_485.o(i.upgrade_fun)
+    i.usart_baudrate_set                     0x08006004   Section        0  gd32c10x_usart.o(i.usart_baudrate_set)
+    i.usart_data_receive                     0x08006094   Section        0  gd32c10x_usart.o(i.usart_data_receive)
+    i.usart_data_transmit                    0x0800609e   Section        0  gd32c10x_usart.o(i.usart_data_transmit)
+    i.usart_deinit                           0x080060a8   Section        0  gd32c10x_usart.o(i.usart_deinit)
+    i.usart_dma_receive_config               0x08006138   Section        0  gd32c10x_usart.o(i.usart_dma_receive_config)
+    i.usart_dma_transmit_config              0x0800614c   Section        0  gd32c10x_usart.o(i.usart_dma_transmit_config)
+    i.usart_enable                           0x08006160   Section        0  gd32c10x_usart.o(i.usart_enable)
+    i.usart_flag_get                         0x0800616a   Section        0  gd32c10x_usart.o(i.usart_flag_get)
+    i.usart_hardware_flow_cts_config         0x08006188   Section        0  gd32c10x_usart.o(i.usart_hardware_flow_cts_config)
+    i.usart_hardware_flow_rts_config         0x0800619c   Section        0  gd32c10x_usart.o(i.usart_hardware_flow_rts_config)
+    i.usart_interrupt_disable                0x080061b0   Section        0  gd32c10x_usart.o(i.usart_interrupt_disable)
+    i.usart_interrupt_enable                 0x080061ca   Section        0  gd32c10x_usart.o(i.usart_interrupt_enable)
+    i.usart_interrupt_flag_clear             0x080061e4   Section        0  gd32c10x_usart.o(i.usart_interrupt_flag_clear)
+    i.usart_interrupt_flag_get               0x080061f6   Section        0  gd32c10x_usart.o(i.usart_interrupt_flag_get)
+    i.usart_parity_config                    0x0800622e   Section        0  gd32c10x_usart.o(i.usart_parity_config)
+    i.usart_receive_config                   0x0800623e   Section        0  gd32c10x_usart.o(i.usart_receive_config)
+    i.usart_stop_bit_set                     0x08006252   Section        0  gd32c10x_usart.o(i.usart_stop_bit_set)
+    i.usart_transmit_config                  0x08006262   Section        0  gd32c10x_usart.o(i.usart_transmit_config)
+    i.usart_word_length_set                  0x08006276   Section        0  gd32c10x_usart.o(i.usart_word_length_set)
+    .constdata                               0x08006288   Section        8  inquiredevmsg.o(.constdata)
+    .constdata                               0x08006290   Section       33  segger_rtt.o(.constdata)
+    _aTerminalId                             0x08006290   Data          16  segger_rtt.o(.constdata)
+    _aInitStr                                0x080062a0   Data          17  segger_rtt.o(.constdata)
+    .constdata                               0x080062b1   Section       16  segger_rtt_printf.o(.constdata)
+    _aV2C                                    0x080062b1   Data          16  segger_rtt_printf.o(.constdata)
+    .constdata                               0x080062c2   Section      512  onchipflash.o(.constdata)
+    crc16Table                               0x080062c2   Data         512  onchipflash.o(.constdata)
+    .constdata                               0x080064c2   Section        7  gd32c10x_can.o(.constdata)
     .data                                    0x20000000   Section       67  main.o(.data)
     .data                                    0x20000044   Section        6  canrxtxtaskpro.o(.data)
     u16ReceiveIndex                          0x20000046   Data           2  canrxtxtaskpro.o(.data)
@@ -2063,25 +2121,28 @@ Image Symbol Table
     last_blink_time                          0x200000a0   Data           4  rs485_slave.o(.data)
     first_time                               0x200000a4   Data           1  rs485_slave.o(.data)
     blink_state                              0x200000a5   Data           1  rs485_slave.o(.data)
-    .data                                    0x200000a8   Section        4  system_gd32c10x.o(.data)
-    .data                                    0x200000ac   Section        4  mvars.o(.data)
-    .data                                    0x200000b0   Section        4  mvars.o(.data)
-    .bss                                     0x200000b4   Section      256  canrxtxtaskpro.o(.bss)
-    u8ReceiveBuffer                          0x200000b4   Data         256  canrxtxtaskpro.o(.bss)
-    .bss                                     0x200001b4   Section     2416  can0_queue.o(.bss)
-    .bss                                     0x20000b24   Section     2096  usart0.o(.bss)
-    .bss                                     0x20001354   Section     2200  usart1.o(.bss)
-    .bss                                     0x20001bec   Section     1208  segger_rtt.o(.bss)
-    _acUpBuffer                              0x20001c94   Data        1024  segger_rtt.o(.bss)
-    _acDownBuffer                            0x20002094   Data          16  segger_rtt.o(.bss)
-    .bss                                     0x200020a4   Section     5760  ws2812b.o(.bss)
-    .bss                                     0x20003724   Section      752  rs485_slave.o(.bss)
-    coils                                    0x20003934   Data          16  rs485_slave.o(.bss)
-    discrete_inputs                          0x20003944   Data          16  rs485_slave.o(.bss)
-    holding_registers                        0x20003954   Data         160  rs485_slave.o(.bss)
-    input_registers                          0x200039f4   Data          32  rs485_slave.o(.bss)
-    HEAP                                     0x20003a18   Section     2048  startup_gd32c10x.o(HEAP)
-    STACK                                    0x20004218   Section     2048  startup_gd32c10x.o(STACK)
+    .data                                    0x200000a8   Section       20  ota_485.o(.data)
+    .data                                    0x200000bc   Section        4  system_gd32c10x.o(.data)
+    .data                                    0x200000c0   Section        4  mvars.o(.data)
+    .data                                    0x200000c4   Section        4  mvars.o(.data)
+    .bss                                     0x200000c8   Section      256  canrxtxtaskpro.o(.bss)
+    u8ReceiveBuffer                          0x200000c8   Data         256  canrxtxtaskpro.o(.bss)
+    .bss                                     0x200001c8   Section     2416  can0_queue.o(.bss)
+    .bss                                     0x20000b38   Section     2096  usart0.o(.bss)
+    .bss                                     0x20001368   Section     2200  usart1.o(.bss)
+    .bss                                     0x20001c00   Section     1208  segger_rtt.o(.bss)
+    _acUpBuffer                              0x20001ca8   Data        1024  segger_rtt.o(.bss)
+    _acDownBuffer                            0x200020a8   Data          16  segger_rtt.o(.bss)
+    .bss                                     0x200020b8   Section     5760  ws2812b.o(.bss)
+    .bss                                     0x20003738   Section      752  rs485_slave.o(.bss)
+    coils                                    0x20003948   Data          16  rs485_slave.o(.bss)
+    discrete_inputs                          0x20003958   Data          16  rs485_slave.o(.bss)
+    holding_registers                        0x20003968   Data         160  rs485_slave.o(.bss)
+    input_registers                          0x20003a08   Data          32  rs485_slave.o(.bss)
+    .bss                                     0x20003a28   Section       28  onchipflash.o(.bss)
+    .bss                                     0x20003a44   Section     1024  ota_485.o(.bss)
+    HEAP                                     0x20003e48   Section     2048  startup_gd32c10x.o(HEAP)
+    STACK                                    0x20004648   Section     2048  startup_gd32c10x.o(STACK)
 
     Global Symbols
 
@@ -2314,115 +2375,125 @@ Image Symbol Table
     Timer25msProFunction                     0x08001fe5   Thumb Code     2  timer_pro.o(i.Timer25msProFunction)
     Timer50msProFunction                     0x08001fe9   Thumb Code   110  timer_pro.o(i.Timer50msProFunction)
     Timer5msProFunction                      0x08002069   Thumb Code     2  timer_pro.o(i.Timer5msProFunction)
-    USART0_IRQHandler                        0x0800206d   Thumb Code   134  usart0.o(i.USART0_IRQHandler)
-    USART1_IRQHandler                        0x08002109   Thumb Code   112  usart1.o(i.USART1_IRQHandler)
-    Uart0DMASendFunction                     0x0800218d   Thumb Code   134  usart0.o(i.Uart0DMASendFunction)
-    Uart0DmaRxInit                           0x08002225   Thumb Code   112  usart0.o(i.Uart0DmaRxInit)
-    Uart0DmaTxInit                           0x080022a1   Thumb Code   126  usart0.o(i.Uart0DmaTxInit)
-    Uart0Init                                0x0800232d   Thumb Code   396  usart0.o(i.Uart0Init)
-    Uart1DmaRxInit                           0x080024d5   Thumb Code   112  usart1.o(i.Uart1DmaRxInit)
-    Uart1DmaTxInit                           0x08002551   Thumb Code   130  usart1.o(i.Uart1DmaTxInit)
-    Uart1Init                                0x080025e1   Thumb Code   196  usart1.o(i.Uart1Init)
-    UsageFault_Handler                       0x080026ad   Thumb Code     4  gd32c10x_it.o(i.UsageFault_Handler)
-    WS2812B_Init                             0x080026b1   Thumb Code    24  ws2812b.o(i.WS2812B_Init)
-    WS2812_DMA_Init                          0x080026cd   Thumb Code   112  ws2812b.o(i.WS2812_DMA_Init)
-    WS2812_Update                            0x08002749   Thumb Code   162  ws2812b.o(i.WS2812_Update)
-    __0printf                                0x08002b75   Thumb Code    22  printfa.o(i.__0printf)
-    __1printf                                0x08002b75   Thumb Code     0  printfa.o(i.__0printf)
-    __2printf                                0x08002b75   Thumb Code     0  printfa.o(i.__0printf)
-    __c89printf                              0x08002b75   Thumb Code     0  printfa.o(i.__0printf)
-    printf                                   0x08002b75   Thumb Code     0  printfa.o(i.__0printf)
-    __scatterload_copy                       0x08002b95   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x08002ba3   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x08002ba5   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    can0_config                              0x0800345d   Thumb Code   336  can0.o(i.can0_config)
-    can0_gpio_config                         0x080035d9   Thumb Code    56  can0.o(i.can0_gpio_config)
-    can_deinit                               0x08003615   Thumb Code    46  gd32c10x_can.o(i.can_deinit)
-    can_fd_init                              0x08003649   Thumb Code   244  gd32c10x_can.o(i.can_fd_init)
-    can_filter_init                          0x0800373d   Thumb Code   262  gd32c10x_can.o(i.can_filter_init)
-    can_filter_mask_mode_init                0x0800384d   Thumb Code   264  gd32c10x_can.o(i.can_filter_mask_mode_init)
-    can_init                                 0x08003955   Thumb Code   420  gd32c10x_can.o(i.can_init)
-    can_interrupt_enable                     0x08003af9   Thumb Code     8  gd32c10x_can.o(i.can_interrupt_enable)
-    can_message_receive                      0x08003b01   Thumb Code   448  gd32c10x_can.o(i.can_message_receive)
-    can_message_transmit                     0x08003cc5   Thumb Code   620  gd32c10x_can.o(i.can_message_transmit)
-    can_struct_para_init                     0x08003f39   Thumb Code   226  gd32c10x_can.o(i.can_struct_para_init)
-    delay_1ms                                0x0800401d   Thumb Code    16  systick.o(i.delay_1ms)
-    delay_decrement                          0x08004031   Thumb Code    18  systick.o(i.delay_decrement)
-    delay_us                                 0x08004049   Thumb Code   212  systick.o(i.delay_us)
-    dma_channel_disable                      0x0800411d   Thumb Code    50  gd32c10x_dma.o(i.dma_channel_disable)
-    dma_channel_enable                       0x0800414f   Thumb Code    50  gd32c10x_dma.o(i.dma_channel_enable)
-    dma_circulation_disable                  0x08004181   Thumb Code    50  gd32c10x_dma.o(i.dma_circulation_disable)
-    dma_deinit                               0x080041b3   Thumb Code   112  gd32c10x_dma.o(i.dma_deinit)
-    dma_flag_clear                           0x08004223   Thumb Code    16  gd32c10x_dma.o(i.dma_flag_clear)
-    dma_flag_get                             0x08004233   Thumb Code    24  gd32c10x_dma.o(i.dma_flag_get)
-    dma_init                                 0x0800424b   Thumb Code   302  gd32c10x_dma.o(i.dma_init)
-    dma_interrupt_enable                     0x08004379   Thumb Code    50  gd32c10x_dma.o(i.dma_interrupt_enable)
-    dma_interrupt_flag_clear                 0x080043ab   Thumb Code    16  gd32c10x_dma.o(i.dma_interrupt_flag_clear)
-    dma_interrupt_flag_get                   0x080043bb   Thumb Code   130  gd32c10x_dma.o(i.dma_interrupt_flag_get)
-    dma_memory_address_config                0x0800443d   Thumb Code    36  gd32c10x_dma.o(i.dma_memory_address_config)
-    dma_memory_to_memory_disable             0x08004461   Thumb Code    50  gd32c10x_dma.o(i.dma_memory_to_memory_disable)
-    dma_transfer_number_config               0x080044ad   Thumb Code    38  gd32c10x_dma.o(i.dma_transfer_number_config)
-    dma_transfer_number_get                  0x080044d3   Thumb Code    34  gd32c10x_dma.o(i.dma_transfer_number_get)
-    flash_read_struct                        0x080044f5   Thumb Code    20  flash.o(i.flash_read_struct)
-    fputc                                    0x08004509   Thumb Code    32  usart1.o(i.fputc)
-    free                                     0x0800452d   Thumb Code    76  malloc.o(i.free)
-    get_adc_pa4_raw_value                    0x0800457d   Thumb Code     6  adc.o(i.get_adc_pa4_raw_value)
-    get_adc_pa4_voltage_mv                   0x08004589   Thumb Code     6  adc.o(i.get_adc_pa4_voltage_mv)
-    get_system_tick                          0x08004595   Thumb Code     6  timer.o(i.get_system_tick)
-    gpio_bit_reset                           0x080045a1   Thumb Code     4  gd32c10x_gpio.o(i.gpio_bit_reset)
-    gpio_bit_set                             0x080045a5   Thumb Code     4  gd32c10x_gpio.o(i.gpio_bit_set)
-    gpio_init                                0x080045a9   Thumb Code   188  gd32c10x_gpio.o(i.gpio_init)
-    gpio_input_bit_get                       0x08004665   Thumb Code    16  gd32c10x_gpio.o(i.gpio_input_bit_get)
-    gpio_output_bit_get                      0x08004675   Thumb Code    16  gd32c10x_gpio.o(i.gpio_output_bit_get)
-    gpio_pin_remap_config                    0x08004685   Thumb Code   138  gd32c10x_gpio.o(i.gpio_pin_remap_config)
-    main                                     0x08004715   Thumb Code   592  main.o(i.main)
-    malloc                                   0x0800499d   Thumb Code    92  malloc.o(i.malloc)
-    nvic_irq_enable                          0x08004a09   Thumb Code   162  gd32c10x_misc.o(i.nvic_irq_enable)
-    nvic_priority_group_set                  0x08004ab5   Thumb Code    10  gd32c10x_misc.o(i.nvic_priority_group_set)
-    nvic_vector_table_set                    0x08004ac9   Thumb Code    16  gd32c10x_misc.o(i.nvic_vector_table_set)
-    rcu_clock_freq_get                       0x08004ae1   Thumb Code   352  gd32c10x_rcu.o(i.rcu_clock_freq_get)
-    rcu_periph_clock_enable                  0x08004c65   Thumb Code    28  gd32c10x_rcu.o(i.rcu_periph_clock_enable)
-    rcu_periph_reset_disable                 0x08004c85   Thumb Code    28  gd32c10x_rcu.o(i.rcu_periph_reset_disable)
-    rcu_periph_reset_enable                  0x08004ca5   Thumb Code    28  gd32c10x_rcu.o(i.rcu_periph_reset_enable)
-    systick_config                           0x08004dd1   Thumb Code    74  systick.o(i.systick_config)
-    timer_auto_reload_shadow_enable          0x08004e21   Thumb Code    10  gd32c10x_timer.o(i.timer_auto_reload_shadow_enable)
-    timer_channel_dma_request_source_select  0x08004e2b   Thumb Code    26  gd32c10x_timer.o(i.timer_channel_dma_request_source_select)
-    timer_channel_output_config              0x08004e45   Thumb Code   484  gd32c10x_timer.o(i.timer_channel_output_config)
-    timer_channel_output_fast_config         0x08005031   Thumb Code    90  gd32c10x_timer.o(i.timer_channel_output_fast_config)
-    timer_channel_output_mode_config         0x0800508b   Thumb Code    90  gd32c10x_timer.o(i.timer_channel_output_mode_config)
-    timer_channel_output_pulse_value_config  0x080050e5   Thumb Code    38  gd32c10x_timer.o(i.timer_channel_output_pulse_value_config)
-    timer_channel_output_shadow_config       0x0800510b   Thumb Code    90  gd32c10x_timer.o(i.timer_channel_output_shadow_config)
-    timer_counter_value_config               0x08005165   Thumb Code     4  gd32c10x_timer.o(i.timer_counter_value_config)
-    timer_deinit                             0x08005169   Thumb Code   374  gd32c10x_timer.o(i.timer_deinit)
-    timer_disable                            0x080052ed   Thumb Code    10  gd32c10x_timer.o(i.timer_disable)
-    timer_dma_enable                         0x080052f7   Thumb Code     8  gd32c10x_timer.o(i.timer_dma_enable)
-    timer_enable                             0x080052ff   Thumb Code    10  gd32c10x_timer.o(i.timer_enable)
-    timer_event_software_generate            0x08005309   Thumb Code     8  gd32c10x_timer.o(i.timer_event_software_generate)
-    timer_flag_clear                         0x08005311   Thumb Code     6  gd32c10x_timer.o(i.timer_flag_clear)
-    timer_init                               0x08005319   Thumb Code   134  gd32c10x_timer.o(i.timer_init)
-    timer_interrupt_enable                   0x080053bd   Thumb Code     8  gd32c10x_timer.o(i.timer_interrupt_enable)
-    usart_baudrate_set                       0x080053c5   Thumb Code   136  gd32c10x_usart.o(i.usart_baudrate_set)
-    usart_data_receive                       0x08005455   Thumb Code    10  gd32c10x_usart.o(i.usart_data_receive)
-    usart_data_transmit                      0x0800545f   Thumb Code     8  gd32c10x_usart.o(i.usart_data_transmit)
-    usart_deinit                             0x08005469   Thumb Code   136  gd32c10x_usart.o(i.usart_deinit)
-    usart_dma_receive_config                 0x080054f9   Thumb Code    20  gd32c10x_usart.o(i.usart_dma_receive_config)
-    usart_dma_transmit_config                0x0800550d   Thumb Code    20  gd32c10x_usart.o(i.usart_dma_transmit_config)
-    usart_enable                             0x08005521   Thumb Code    10  gd32c10x_usart.o(i.usart_enable)
-    usart_flag_get                           0x0800552b   Thumb Code    30  gd32c10x_usart.o(i.usart_flag_get)
-    usart_hardware_flow_cts_config           0x08005549   Thumb Code    20  gd32c10x_usart.o(i.usart_hardware_flow_cts_config)
-    usart_hardware_flow_rts_config           0x0800555d   Thumb Code    20  gd32c10x_usart.o(i.usart_hardware_flow_rts_config)
-    usart_interrupt_disable                  0x08005571   Thumb Code    26  gd32c10x_usart.o(i.usart_interrupt_disable)
-    usart_interrupt_enable                   0x0800558b   Thumb Code    26  gd32c10x_usart.o(i.usart_interrupt_enable)
-    usart_interrupt_flag_clear               0x080055a5   Thumb Code    18  gd32c10x_usart.o(i.usart_interrupt_flag_clear)
-    usart_interrupt_flag_get                 0x080055b7   Thumb Code    56  gd32c10x_usart.o(i.usart_interrupt_flag_get)
-    usart_parity_config                      0x080055ef   Thumb Code    16  gd32c10x_usart.o(i.usart_parity_config)
-    usart_receive_config                     0x080055ff   Thumb Code    20  gd32c10x_usart.o(i.usart_receive_config)
-    usart_stop_bit_set                       0x08005613   Thumb Code    16  gd32c10x_usart.o(i.usart_stop_bit_set)
-    usart_transmit_config                    0x08005623   Thumb Code    20  gd32c10x_usart.o(i.usart_transmit_config)
-    usart_word_length_set                    0x08005637   Thumb Code    16  gd32c10x_usart.o(i.usart_word_length_set)
-    g_can_fdlength_table                     0x08005681   Data           7  gd32c10x_can.o(.constdata)
-    Region$$Table$$Base                      0x08005688   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x080056a8   Number         0  anon$$obj.o(Region$$Table)
+    USART0_IRQHandler                        0x0800206d   Thumb Code   172  usart0.o(i.USART0_IRQHandler)
+    USART1_IRQHandler                        0x0800212d   Thumb Code   112  usart1.o(i.USART1_IRQHandler)
+    Uart0DMASendFunction                     0x080021b1   Thumb Code   134  usart0.o(i.Uart0DMASendFunction)
+    Uart0DmaRxInit                           0x08002249   Thumb Code   112  usart0.o(i.Uart0DmaRxInit)
+    Uart0DmaTxInit                           0x080022c5   Thumb Code   126  usart0.o(i.Uart0DmaTxInit)
+    Uart0Init                                0x08002351   Thumb Code   396  usart0.o(i.Uart0Init)
+    Uart1DmaRxInit                           0x080024f9   Thumb Code   112  usart1.o(i.Uart1DmaRxInit)
+    Uart1DmaTxInit                           0x08002575   Thumb Code   130  usart1.o(i.Uart1DmaTxInit)
+    Uart1Init                                0x08002605   Thumb Code   196  usart1.o(i.Uart1Init)
+    UsageFault_Handler                       0x080026d1   Thumb Code     4  gd32c10x_it.o(i.UsageFault_Handler)
+    WS2812B_Init                             0x080026d5   Thumb Code    24  ws2812b.o(i.WS2812B_Init)
+    WS2812_DMA_Init                          0x080026f1   Thumb Code   112  ws2812b.o(i.WS2812_DMA_Init)
+    WS2812_Update                            0x0800276d   Thumb Code   162  ws2812b.o(i.WS2812_Update)
+    __0printf                                0x08002b99   Thumb Code    22  printfa.o(i.__0printf)
+    __1printf                                0x08002b99   Thumb Code     0  printfa.o(i.__0printf)
+    __2printf                                0x08002b99   Thumb Code     0  printfa.o(i.__0printf)
+    __c89printf                              0x08002b99   Thumb Code     0  printfa.o(i.__0printf)
+    printf                                   0x08002b99   Thumb Code     0  printfa.o(i.__0printf)
+    __scatterload_copy                       0x08002bb9   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08002bc7   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08002bc9   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    can0_config                              0x08003481   Thumb Code   336  can0.o(i.can0_config)
+    can0_gpio_config                         0x080035fd   Thumb Code    56  can0.o(i.can0_gpio_config)
+    can_deinit                               0x08003639   Thumb Code    46  gd32c10x_can.o(i.can_deinit)
+    can_fd_init                              0x0800366d   Thumb Code   244  gd32c10x_can.o(i.can_fd_init)
+    can_filter_init                          0x08003761   Thumb Code   262  gd32c10x_can.o(i.can_filter_init)
+    can_filter_mask_mode_init                0x08003871   Thumb Code   264  gd32c10x_can.o(i.can_filter_mask_mode_init)
+    can_init                                 0x08003979   Thumb Code   420  gd32c10x_can.o(i.can_init)
+    can_interrupt_enable                     0x08003b1d   Thumb Code     8  gd32c10x_can.o(i.can_interrupt_enable)
+    can_message_receive                      0x08003b25   Thumb Code   448  gd32c10x_can.o(i.can_message_receive)
+    can_message_transmit                     0x08003ce9   Thumb Code   620  gd32c10x_can.o(i.can_message_transmit)
+    can_struct_para_init                     0x08003f5d   Thumb Code   226  gd32c10x_can.o(i.can_struct_para_init)
+    crc16ForModbus                           0x08004041   Thumb Code    38  onchipflash.o(i.crc16ForModbus)
+    delay_1ms                                0x0800406d   Thumb Code    16  systick.o(i.delay_1ms)
+    delay_decrement                          0x08004081   Thumb Code    18  systick.o(i.delay_decrement)
+    delay_us                                 0x08004099   Thumb Code   212  systick.o(i.delay_us)
+    dma_channel_disable                      0x0800416d   Thumb Code    50  gd32c10x_dma.o(i.dma_channel_disable)
+    dma_channel_enable                       0x0800419f   Thumb Code    50  gd32c10x_dma.o(i.dma_channel_enable)
+    dma_circulation_disable                  0x080041d1   Thumb Code    50  gd32c10x_dma.o(i.dma_circulation_disable)
+    dma_deinit                               0x08004203   Thumb Code   112  gd32c10x_dma.o(i.dma_deinit)
+    dma_flag_clear                           0x08004273   Thumb Code    16  gd32c10x_dma.o(i.dma_flag_clear)
+    dma_flag_get                             0x08004283   Thumb Code    24  gd32c10x_dma.o(i.dma_flag_get)
+    dma_init                                 0x0800429b   Thumb Code   302  gd32c10x_dma.o(i.dma_init)
+    dma_interrupt_enable                     0x080043c9   Thumb Code    50  gd32c10x_dma.o(i.dma_interrupt_enable)
+    dma_interrupt_flag_clear                 0x080043fb   Thumb Code    16  gd32c10x_dma.o(i.dma_interrupt_flag_clear)
+    dma_interrupt_flag_get                   0x0800440b   Thumb Code   130  gd32c10x_dma.o(i.dma_interrupt_flag_get)
+    dma_memory_address_config                0x0800448d   Thumb Code    36  gd32c10x_dma.o(i.dma_memory_address_config)
+    dma_memory_to_memory_disable             0x080044b1   Thumb Code    50  gd32c10x_dma.o(i.dma_memory_to_memory_disable)
+    dma_transfer_number_config               0x080044fd   Thumb Code    38  gd32c10x_dma.o(i.dma_transfer_number_config)
+    dma_transfer_number_get                  0x08004523   Thumb Code    34  gd32c10x_dma.o(i.dma_transfer_number_get)
+    flash_opt_read                           0x08004545   Thumb Code    88  onchipflash.o(i.flash_opt_read)
+    flash_read_struct                        0x08004629   Thumb Code    20  flash.o(i.flash_read_struct)
+    flash_savepara                           0x0800463d   Thumb Code   180  onchipflash.o(i.flash_savepara)
+    fmc_flag_clear                           0x08004765   Thumb Code     6  gd32c10x_fmc.o(i.fmc_flag_clear)
+    fmc_lock                                 0x08004771   Thumb Code    14  gd32c10x_fmc.o(i.fmc_lock)
+    fmc_page_erase                           0x08004785   Thumb Code    74  gd32c10x_fmc.o(i.fmc_page_erase)
+    fmc_unlock                               0x08004839   Thumb Code    22  gd32c10x_fmc.o(i.fmc_unlock)
+    fmc_word_program                         0x0800485d   Thumb Code    58  gd32c10x_fmc.o(i.fmc_word_program)
+    fmc_write_data                           0x0800489d   Thumb Code   124  onchipflash.o(i.fmc_write_data)
+    fputc                                    0x08004919   Thumb Code    32  usart1.o(i.fputc)
+    free                                     0x0800493d   Thumb Code    76  malloc.o(i.free)
+    get_adc_pa4_raw_value                    0x0800498d   Thumb Code     6  adc.o(i.get_adc_pa4_raw_value)
+    get_adc_pa4_voltage_mv                   0x08004999   Thumb Code     6  adc.o(i.get_adc_pa4_voltage_mv)
+    get_system_tick                          0x080049a5   Thumb Code     6  timer.o(i.get_system_tick)
+    gpio_bit_reset                           0x080049b1   Thumb Code     4  gd32c10x_gpio.o(i.gpio_bit_reset)
+    gpio_bit_set                             0x080049b5   Thumb Code     4  gd32c10x_gpio.o(i.gpio_bit_set)
+    gpio_init                                0x080049b9   Thumb Code   188  gd32c10x_gpio.o(i.gpio_init)
+    gpio_input_bit_get                       0x08004a75   Thumb Code    16  gd32c10x_gpio.o(i.gpio_input_bit_get)
+    gpio_output_bit_get                      0x08004a85   Thumb Code    16  gd32c10x_gpio.o(i.gpio_output_bit_get)
+    gpio_pin_remap_config                    0x08004a95   Thumb Code   138  gd32c10x_gpio.o(i.gpio_pin_remap_config)
+    main                                     0x08004b25   Thumb Code   592  main.o(i.main)
+    malloc                                   0x08004dad   Thumb Code    92  malloc.o(i.malloc)
+    nvic_irq_enable                          0x08004e19   Thumb Code   162  gd32c10x_misc.o(i.nvic_irq_enable)
+    nvic_priority_group_set                  0x08004ec5   Thumb Code    10  gd32c10x_misc.o(i.nvic_priority_group_set)
+    nvic_vector_table_set                    0x08004ed9   Thumb Code    16  gd32c10x_misc.o(i.nvic_vector_table_set)
+    rcu_clock_freq_get                       0x08004ef1   Thumb Code   352  gd32c10x_rcu.o(i.rcu_clock_freq_get)
+    rcu_periph_clock_enable                  0x08005075   Thumb Code    28  gd32c10x_rcu.o(i.rcu_periph_clock_enable)
+    rcu_periph_reset_disable                 0x08005095   Thumb Code    28  gd32c10x_rcu.o(i.rcu_periph_reset_disable)
+    rcu_periph_reset_enable                  0x080050b5   Thumb Code    28  gd32c10x_rcu.o(i.rcu_periph_reset_enable)
+    systick_config                           0x080051e1   Thumb Code    74  systick.o(i.systick_config)
+    timer_auto_reload_shadow_enable          0x08005231   Thumb Code    10  gd32c10x_timer.o(i.timer_auto_reload_shadow_enable)
+    timer_channel_dma_request_source_select  0x0800523b   Thumb Code    26  gd32c10x_timer.o(i.timer_channel_dma_request_source_select)
+    timer_channel_output_config              0x08005255   Thumb Code   484  gd32c10x_timer.o(i.timer_channel_output_config)
+    timer_channel_output_fast_config         0x08005441   Thumb Code    90  gd32c10x_timer.o(i.timer_channel_output_fast_config)
+    timer_channel_output_mode_config         0x0800549b   Thumb Code    90  gd32c10x_timer.o(i.timer_channel_output_mode_config)
+    timer_channel_output_pulse_value_config  0x080054f5   Thumb Code    38  gd32c10x_timer.o(i.timer_channel_output_pulse_value_config)
+    timer_channel_output_shadow_config       0x0800551b   Thumb Code    90  gd32c10x_timer.o(i.timer_channel_output_shadow_config)
+    timer_counter_value_config               0x08005575   Thumb Code     4  gd32c10x_timer.o(i.timer_counter_value_config)
+    timer_deinit                             0x08005579   Thumb Code   374  gd32c10x_timer.o(i.timer_deinit)
+    timer_disable                            0x080056fd   Thumb Code    10  gd32c10x_timer.o(i.timer_disable)
+    timer_dma_enable                         0x08005707   Thumb Code     8  gd32c10x_timer.o(i.timer_dma_enable)
+    timer_enable                             0x0800570f   Thumb Code    10  gd32c10x_timer.o(i.timer_enable)
+    timer_event_software_generate            0x08005719   Thumb Code     8  gd32c10x_timer.o(i.timer_event_software_generate)
+    timer_flag_clear                         0x08005721   Thumb Code     6  gd32c10x_timer.o(i.timer_flag_clear)
+    timer_init                               0x08005729   Thumb Code   134  gd32c10x_timer.o(i.timer_init)
+    timer_interrupt_enable                   0x080057cd   Thumb Code     8  gd32c10x_timer.o(i.timer_interrupt_enable)
+    upgrade_fun                              0x080057d5   Thumb Code  2020  ota_485.o(i.upgrade_fun)
+    usart_baudrate_set                       0x08006005   Thumb Code   136  gd32c10x_usart.o(i.usart_baudrate_set)
+    usart_data_receive                       0x08006095   Thumb Code    10  gd32c10x_usart.o(i.usart_data_receive)
+    usart_data_transmit                      0x0800609f   Thumb Code     8  gd32c10x_usart.o(i.usart_data_transmit)
+    usart_deinit                             0x080060a9   Thumb Code   136  gd32c10x_usart.o(i.usart_deinit)
+    usart_dma_receive_config                 0x08006139   Thumb Code    20  gd32c10x_usart.o(i.usart_dma_receive_config)
+    usart_dma_transmit_config                0x0800614d   Thumb Code    20  gd32c10x_usart.o(i.usart_dma_transmit_config)
+    usart_enable                             0x08006161   Thumb Code    10  gd32c10x_usart.o(i.usart_enable)
+    usart_flag_get                           0x0800616b   Thumb Code    30  gd32c10x_usart.o(i.usart_flag_get)
+    usart_hardware_flow_cts_config           0x08006189   Thumb Code    20  gd32c10x_usart.o(i.usart_hardware_flow_cts_config)
+    usart_hardware_flow_rts_config           0x0800619d   Thumb Code    20  gd32c10x_usart.o(i.usart_hardware_flow_rts_config)
+    usart_interrupt_disable                  0x080061b1   Thumb Code    26  gd32c10x_usart.o(i.usart_interrupt_disable)
+    usart_interrupt_enable                   0x080061cb   Thumb Code    26  gd32c10x_usart.o(i.usart_interrupt_enable)
+    usart_interrupt_flag_clear               0x080061e5   Thumb Code    18  gd32c10x_usart.o(i.usart_interrupt_flag_clear)
+    usart_interrupt_flag_get                 0x080061f7   Thumb Code    56  gd32c10x_usart.o(i.usart_interrupt_flag_get)
+    usart_parity_config                      0x0800622f   Thumb Code    16  gd32c10x_usart.o(i.usart_parity_config)
+    usart_receive_config                     0x0800623f   Thumb Code    20  gd32c10x_usart.o(i.usart_receive_config)
+    usart_stop_bit_set                       0x08006253   Thumb Code    16  gd32c10x_usart.o(i.usart_stop_bit_set)
+    usart_transmit_config                    0x08006263   Thumb Code    20  gd32c10x_usart.o(i.usart_transmit_config)
+    usart_word_length_set                    0x08006277   Thumb Code    16  gd32c10x_usart.o(i.usart_word_length_set)
+    g_can_fdlength_table                     0x080064c2   Data           7  gd32c10x_can.o(.constdata)
+    Region$$Table$$Base                      0x080064cc   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080064ec   Number         0  anon$$obj.o(Region$$Table)
     u8Gu8TaskDelayTimeTab                    0x20000000   Data           6  main.o(.data)
     u8Gu8TaskDelayRunTab                     0x20000006   Data           6  main.o(.data)
     u32GetTest                               0x2000000c   Data           4  main.o(.data)
@@ -2443,21 +2514,28 @@ Image Symbol Table
     adc_pa4_raw_value                        0x2000007c   Data           2  adc.o(.data)
     actual_volt_mv                           0x20000088   Data           4  adc.o(.data)
     u8RS485_Slave_Receive_0X10_CMD           0x20000098   Data           1  rs485_slave.o(.data)
-    SystemCoreClock                          0x200000a8   Data           4  system_gd32c10x.o(.data)
-    __microlib_freelist                      0x200000ac   Data           4  mvars.o(.data)
-    __microlib_freelist_initialised          0x200000b0   Data           4  mvars.o(.data)
-    StCan0TxQueueMsg                         0x200001b4   Data        1208  can0_queue.o(.bss)
-    StCan0RxQueueMsg                         0x2000066c   Data        1208  can0_queue.o(.bss)
-    u8Uart0TxBuffer                          0x20000b24   Data        1048  usart0.o(.bss)
-    u8Uart0RxBuffer                          0x20000f3c   Data        1048  usart0.o(.bss)
-    u8Uart1TxBuffer                          0x20001354   Data        1100  usart1.o(.bss)
-    u8Uart1RxBuffer                          0x200017a0   Data        1100  usart1.o(.bss)
-    _SEGGER_RTT                              0x20001bec   Data         168  segger_rtt.o(.bss)
-    dma_buffer                               0x200020a4   Data        5760  ws2812b.o(.bss)
-    g_rs485_slave                            0x20003724   Data         528  rs485_slave.o(.bss)
-    __heap_base                              0x20003a18   Data           0  startup_gd32c10x.o(HEAP)
-    __heap_limit                             0x20004218   Data           0  startup_gd32c10x.o(HEAP)
-    __initial_sp                             0x20004a18   Data           0  startup_gd32c10x.o(STACK)
+    save_page_num                            0x200000a8   Data           4  ota_485.o(.data)
+    save_bytes_num                           0x200000ac   Data           4  ota_485.o(.data)
+    Wb_count                                 0x200000b0   Data           4  ota_485.o(.data)
+    ug_index                                 0x200000b4   Data           4  ota_485.o(.data)
+    Full_page_count                          0x200000b8   Data           4  ota_485.o(.data)
+    SystemCoreClock                          0x200000bc   Data           4  system_gd32c10x.o(.data)
+    __microlib_freelist                      0x200000c0   Data           4  mvars.o(.data)
+    __microlib_freelist_initialised          0x200000c4   Data           4  mvars.o(.data)
+    StCan0TxQueueMsg                         0x200001c8   Data        1208  can0_queue.o(.bss)
+    StCan0RxQueueMsg                         0x20000680   Data        1208  can0_queue.o(.bss)
+    u8Uart0TxBuffer                          0x20000b38   Data        1048  usart0.o(.bss)
+    u8Uart0RxBuffer                          0x20000f50   Data        1048  usart0.o(.bss)
+    u8Uart1TxBuffer                          0x20001368   Data        1100  usart1.o(.bss)
+    u8Uart1RxBuffer                          0x200017b4   Data        1100  usart1.o(.bss)
+    _SEGGER_RTT                              0x20001c00   Data         168  segger_rtt.o(.bss)
+    dma_buffer                               0x200020b8   Data        5760  ws2812b.o(.bss)
+    g_rs485_slave                            0x20003738   Data         528  rs485_slave.o(.bss)
+    gb_para                                  0x20003a28   Data          28  onchipflash.o(.bss)
+    FlashWriteBuff                           0x20003a44   Data        1024  ota_485.o(.bss)
+    __heap_base                              0x20003e48   Data           0  startup_gd32c10x.o(HEAP)
+    __heap_limit                             0x20004648   Data           0  startup_gd32c10x.o(HEAP)
+    __initial_sp                             0x20004e48   Data           0  startup_gd32c10x.o(STACK)
 
 
 
@@ -2467,41 +2545,41 @@ Memory Map of the image
 
   Image Entry point : 0x08000151
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x0000575c, Max: 0x00020000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000065b4, Max: 0x00020000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000056a8, Max: 0x00020000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000064ec, Max: 0x00020000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x08000000   0x08000000   0x00000150   Data   RO         5069    RESET               startup_gd32c10x.o
-    0x08000150   0x08000150   0x00000000   Code   RO         5074  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x08000150   0x08000150   0x00000004   Code   RO         5392    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x08000154   0x08000154   0x00000004   Code   RO         5395    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x08000158   0x08000158   0x00000000   Code   RO         5397    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x08000158   0x08000158   0x00000000   Code   RO         5399    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x08000158   0x08000158   0x00000008   Code   RO         5400    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x08000160   0x08000160   0x00000004   Code   RO         5407    .ARM.Collect$$$$0000000E  mc_w.l(entry12b.o)
-    0x08000164   0x08000164   0x00000000   Code   RO         5402    .ARM.Collect$$$$0000000F  mc_w.l(entry10a.o)
-    0x08000164   0x08000164   0x00000000   Code   RO         5404    .ARM.Collect$$$$00000011  mc_w.l(entry11a.o)
-    0x08000164   0x08000164   0x00000004   Code   RO         5393    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
-    0x08000168   0x08000168   0x00000024   Code   RO         5070    .text               startup_gd32c10x.o
-    0x0800018c   0x0800018c   0x00000024   Code   RO         5077    .text               mc_w.l(memcpya.o)
-    0x080001b0   0x080001b0   0x00000024   Code   RO         5079    .text               mc_w.l(memseta.o)
-    0x080001d4   0x080001d4   0x0000001c   Code   RO         5085    .text               mc_w.l(strcmp.o)
-    0x080001f0   0x080001f0   0x0000002c   Code   RO         5408    .text               mc_w.l(uidiv.o)
-    0x0800021c   0x0800021c   0x00000062   Code   RO         5410    .text               mc_w.l(uldiv.o)
-    0x0800027e   0x0800027e   0x00000000   Code   RO         5420    .text               mc_w.l(iusefp.o)
-    0x0800027e   0x0800027e   0x0000014e   Code   RO         5421    .text               mf_w.l(dadd.o)
-    0x080003cc   0x080003cc   0x000000e4   Code   RO         5423    .text               mf_w.l(dmul.o)
-    0x080004b0   0x080004b0   0x000000de   Code   RO         5425    .text               mf_w.l(ddiv.o)
-    0x0800058e   0x0800058e   0x00000030   Code   RO         5429    .text               mf_w.l(dfixul.o)
+    0x08000000   0x08000000   0x00000150   Data   RO         5181    RESET               startup_gd32c10x.o
+    0x08000150   0x08000150   0x00000000   Code   RO         5186  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08000150   0x08000150   0x00000004   Code   RO         5504    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x08000154   0x08000154   0x00000004   Code   RO         5507    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x08000158   0x08000158   0x00000000   Code   RO         5509    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x08000158   0x08000158   0x00000000   Code   RO         5511    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x08000158   0x08000158   0x00000008   Code   RO         5512    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08000160   0x08000160   0x00000004   Code   RO         5519    .ARM.Collect$$$$0000000E  mc_w.l(entry12b.o)
+    0x08000164   0x08000164   0x00000000   Code   RO         5514    .ARM.Collect$$$$0000000F  mc_w.l(entry10a.o)
+    0x08000164   0x08000164   0x00000000   Code   RO         5516    .ARM.Collect$$$$00000011  mc_w.l(entry11a.o)
+    0x08000164   0x08000164   0x00000004   Code   RO         5505    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000168   0x08000168   0x00000024   Code   RO         5182    .text               startup_gd32c10x.o
+    0x0800018c   0x0800018c   0x00000024   Code   RO         5189    .text               mc_w.l(memcpya.o)
+    0x080001b0   0x080001b0   0x00000024   Code   RO         5191    .text               mc_w.l(memseta.o)
+    0x080001d4   0x080001d4   0x0000001c   Code   RO         5197    .text               mc_w.l(strcmp.o)
+    0x080001f0   0x080001f0   0x0000002c   Code   RO         5520    .text               mc_w.l(uidiv.o)
+    0x0800021c   0x0800021c   0x00000062   Code   RO         5522    .text               mc_w.l(uldiv.o)
+    0x0800027e   0x0800027e   0x00000000   Code   RO         5532    .text               mc_w.l(iusefp.o)
+    0x0800027e   0x0800027e   0x0000014e   Code   RO         5533    .text               mf_w.l(dadd.o)
+    0x080003cc   0x080003cc   0x000000e4   Code   RO         5535    .text               mf_w.l(dmul.o)
+    0x080004b0   0x080004b0   0x000000de   Code   RO         5537    .text               mf_w.l(ddiv.o)
+    0x0800058e   0x0800058e   0x00000030   Code   RO         5541    .text               mf_w.l(dfixul.o)
     0x080005be   0x080005be   0x00000002   PAD
-    0x080005c0   0x080005c0   0x00000030   Code   RO         5431    .text               mf_w.l(cdrcmple.o)
-    0x080005f0   0x080005f0   0x00000024   Code   RO         5435    .text               mc_w.l(init.o)
-    0x08000614   0x08000614   0x0000001e   Code   RO         5437    .text               mc_w.l(llshl.o)
-    0x08000632   0x08000632   0x00000020   Code   RO         5439    .text               mc_w.l(llushr.o)
-    0x08000652   0x08000652   0x00000024   Code   RO         5441    .text               mc_w.l(llsshr.o)
-    0x08000676   0x08000676   0x000000ba   Code   RO         5449    .text               mf_w.l(depilogue.o)
+    0x080005c0   0x080005c0   0x00000030   Code   RO         5543    .text               mf_w.l(cdrcmple.o)
+    0x080005f0   0x080005f0   0x00000024   Code   RO         5547    .text               mc_w.l(init.o)
+    0x08000614   0x08000614   0x0000001e   Code   RO         5549    .text               mc_w.l(llshl.o)
+    0x08000632   0x08000632   0x00000020   Code   RO         5551    .text               mc_w.l(llushr.o)
+    0x08000652   0x08000652   0x00000024   Code   RO         5553    .text               mc_w.l(llsshr.o)
+    0x08000676   0x08000676   0x000000ba   Code   RO         5561    .text               mf_w.l(depilogue.o)
     0x08000730   0x08000730   0x00000004   Code   RO          239    i.BusFault_Handler  gd32c10x_it.o
     0x08000734   0x08000734   0x00000028   Code   RO          505    i.CAN0_RX0_IRQHandler  can0.o
     0x0800075c   0x0800075c   0x0000003a   Code   RO          196    i.CalculateCRC16    canrxtxtaskpro.o
@@ -2569,7 +2647,7 @@ Memory Map of the image
     0x08001a28   0x08001a28   0x00000058   Code   RO         1202    i.Set_LED_Color     ws2812b.o
     0x08001a80   0x08001a80   0x0000019c   Code   RO         1203    i.Simple_Fade       ws2812b.o
     0x08001c1c   0x08001c1c   0x00000008   Code   RO          246    i.SysTick_Handler   gd32c10x_it.o
-    0x08001c24   0x08001c24   0x00000154   Code   RO         1476    i.SystemInit        system_gd32c10x.o
+    0x08001c24   0x08001c24   0x00000154   Code   RO         1588    i.SystemInit        system_gd32c10x.o
     0x08001d78   0x08001d78   0x00000064   Code   RO          637    i.TIM1_Init         timer.o
     0x08001ddc   0x08001ddc   0x00000134   Code   RO         1204    i.TIM3_PWM_Init     ws2812b.o
     0x08001f10   0x08001f10   0x00000074   Code   RO          639    i.TIMER1_IRQHandler  timer.o
@@ -2582,174 +2660,194 @@ Memory Map of the image
     0x08001fe8   0x08001fe8   0x00000080   Code   RO          387    i.Timer50msProFunction  timer_pro.o
     0x08002068   0x08002068   0x00000002   Code   RO          388    i.Timer5msProFunction  timer_pro.o
     0x0800206a   0x0800206a   0x00000002   PAD
-    0x0800206c   0x0800206c   0x0000009c   Code   RO          684    i.USART0_IRQHandler  usart0.o
-    0x08002108   0x08002108   0x00000084   Code   RO          765    i.USART1_IRQHandler  usart1.o
-    0x0800218c   0x0800218c   0x00000098   Code   RO          685    i.Uart0DMASendFunction  usart0.o
-    0x08002224   0x08002224   0x0000007c   Code   RO          686    i.Uart0DmaRxInit    usart0.o
-    0x080022a0   0x080022a0   0x0000008c   Code   RO          687    i.Uart0DmaTxInit    usart0.o
-    0x0800232c   0x0800232c   0x000001a8   Code   RO          688    i.Uart0Init         usart0.o
-    0x080024d4   0x080024d4   0x0000007c   Code   RO          767    i.Uart1DmaRxInit    usart1.o
-    0x08002550   0x08002550   0x00000090   Code   RO          768    i.Uart1DmaTxInit    usart1.o
-    0x080025e0   0x080025e0   0x000000cc   Code   RO          769    i.Uart1Init         usart1.o
-    0x080026ac   0x080026ac   0x00000004   Code   RO          247    i.UsageFault_Handler  gd32c10x_it.o
-    0x080026b0   0x080026b0   0x0000001c   Code   RO         1205    i.WS2812B_Init      ws2812b.o
-    0x080026cc   0x080026cc   0x0000007c   Code   RO         1206    i.WS2812_DMA_Init   ws2812b.o
-    0x08002748   0x08002748   0x000000b4   Code   RO         1207    i.WS2812_Update     ws2812b.o
-    0x080027fc   0x080027fc   0x00000070   Code   RO          958    i._DoInit           segger_rtt.o
-    0x0800286c   0x0800286c   0x0000001c   Code   RO          959    i._GetAvailWriteSpace  segger_rtt.o
-    0x08002888   0x08002888   0x000000ec   Code   RO         1165    i._PrintInt         segger_rtt_printf.o
-    0x08002974   0x08002974   0x000000ec   Code   RO         1166    i._PrintUnsigned    segger_rtt_printf.o
-    0x08002a60   0x08002a60   0x00000044   Code   RO         1167    i._StoreChar        segger_rtt_printf.o
-    0x08002aa4   0x08002aa4   0x00000076   Code   RO          961    i._WriteBlocking    segger_rtt.o
-    0x08002b1a   0x08002b1a   0x00000058   Code   RO          962    i._WriteNoCheck     segger_rtt.o
-    0x08002b72   0x08002b72   0x00000002   PAD
-    0x08002b74   0x08002b74   0x00000020   Code   RO         5324    i.__0printf         mc_w.l(printfa.o)
-    0x08002b94   0x08002b94   0x0000000e   Code   RO         5456    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x08002ba2   0x08002ba2   0x00000002   Code   RO         5457    i.__scatterload_null  mc_w.l(handlers.o)
-    0x08002ba4   0x08002ba4   0x0000000e   Code   RO         5458    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x08002bb2   0x08002bb2   0x00000002   PAD
-    0x08002bb4   0x08002bb4   0x00000184   Code   RO         5331    i._fp_digits        mc_w.l(printfa.o)
-    0x08002d38   0x08002d38   0x000006b4   Code   RO         5332    i._printf_core      mc_w.l(printfa.o)
-    0x080033ec   0x080033ec   0x00000024   Code   RO         5333    i._printf_post_padding  mc_w.l(printfa.o)
-    0x08003410   0x08003410   0x0000002e   Code   RO         5334    i._printf_pre_padding  mc_w.l(printfa.o)
-    0x0800343e   0x0800343e   0x0000001c   Code   RO         1477    i._soft_delay_      system_gd32c10x.o
-    0x0800345a   0x0800345a   0x00000002   PAD
-    0x0800345c   0x0800345c   0x0000017c   Code   RO          506    i.can0_config       can0.o
-    0x080035d8   0x080035d8   0x0000003c   Code   RO          508    i.can0_gpio_config  can0.o
-    0x08003614   0x08003614   0x00000034   Code   RO         1907    i.can_deinit        gd32c10x_can.o
-    0x08003648   0x08003648   0x000000f4   Code   RO         1911    i.can_fd_init       gd32c10x_can.o
-    0x0800373c   0x0800373c   0x00000110   Code   RO         1913    i.can_filter_init   gd32c10x_can.o
-    0x0800384c   0x0800384c   0x00000108   Code   RO         1914    i.can_filter_mask_mode_init  gd32c10x_can.o
-    0x08003954   0x08003954   0x000001a4   Code   RO         1917    i.can_init          gd32c10x_can.o
-    0x08003af8   0x08003af8   0x00000008   Code   RO         1919    i.can_interrupt_enable  gd32c10x_can.o
-    0x08003b00   0x08003b00   0x000001c4   Code   RO         1922    i.can_message_receive  gd32c10x_can.o
-    0x08003cc4   0x08003cc4   0x00000274   Code   RO         1923    i.can_message_transmit  gd32c10x_can.o
-    0x08003f38   0x08003f38   0x000000e2   Code   RO         1927    i.can_struct_para_init  gd32c10x_can.o
-    0x0800401a   0x0800401a   0x00000002   PAD
-    0x0800401c   0x0800401c   0x00000014   Code   RO          335    i.delay_1ms         systick.o
-    0x08004030   0x08004030   0x00000018   Code   RO          336    i.delay_decrement   systick.o
-    0x08004048   0x08004048   0x000000d4   Code   RO          337    i.delay_us          systick.o
-    0x0800411c   0x0800411c   0x00000032   Code   RO         2505    i.dma_channel_disable  gd32c10x_dma.o
-    0x0800414e   0x0800414e   0x00000032   Code   RO         2506    i.dma_channel_enable  gd32c10x_dma.o
-    0x08004180   0x08004180   0x00000032   Code   RO         2507    i.dma_circulation_disable  gd32c10x_dma.o
-    0x080041b2   0x080041b2   0x00000070   Code   RO         2509    i.dma_deinit        gd32c10x_dma.o
-    0x08004222   0x08004222   0x00000010   Code   RO         2510    i.dma_flag_clear    gd32c10x_dma.o
-    0x08004232   0x08004232   0x00000018   Code   RO         2511    i.dma_flag_get      gd32c10x_dma.o
-    0x0800424a   0x0800424a   0x0000012e   Code   RO         2512    i.dma_init          gd32c10x_dma.o
-    0x08004378   0x08004378   0x00000032   Code   RO         2514    i.dma_interrupt_enable  gd32c10x_dma.o
-    0x080043aa   0x080043aa   0x00000010   Code   RO         2515    i.dma_interrupt_flag_clear  gd32c10x_dma.o
-    0x080043ba   0x080043ba   0x00000082   Code   RO         2516    i.dma_interrupt_flag_get  gd32c10x_dma.o
-    0x0800443c   0x0800443c   0x00000024   Code   RO         2517    i.dma_memory_address_config  gd32c10x_dma.o
-    0x08004460   0x08004460   0x00000032   Code   RO         2520    i.dma_memory_to_memory_disable  gd32c10x_dma.o
-    0x08004492   0x08004492   0x00000002   PAD
-    0x08004494   0x08004494   0x00000018   Code   RO         2524    i.dma_periph_and_channel_check  gd32c10x_dma.o
-    0x080044ac   0x080044ac   0x00000026   Code   RO         2531    i.dma_transfer_number_config  gd32c10x_dma.o
-    0x080044d2   0x080044d2   0x00000022   Code   RO         2532    i.dma_transfer_number_get  gd32c10x_dma.o
-    0x080044f4   0x080044f4   0x00000014   Code   RO          896    i.flash_read_struct  flash.o
-    0x08004508   0x08004508   0x00000024   Code   RO          773    i.fputc             usart1.o
-    0x0800452c   0x0800452c   0x00000050   Code   RO         5352    i.free              mc_w.l(malloc.o)
-    0x0800457c   0x0800457c   0x0000000c   Code   RO          852    i.get_adc_pa4_raw_value  adc.o
-    0x08004588   0x08004588   0x0000000c   Code   RO          853    i.get_adc_pa4_voltage_mv  adc.o
-    0x08004594   0x08004594   0x0000000c   Code   RO          641    i.get_system_tick   timer.o
-    0x080045a0   0x080045a0   0x00000004   Code   RO         3111    i.gpio_bit_reset    gd32c10x_gpio.o
-    0x080045a4   0x080045a4   0x00000004   Code   RO         3112    i.gpio_bit_set      gd32c10x_gpio.o
-    0x080045a8   0x080045a8   0x000000bc   Code   RO         3121    i.gpio_init         gd32c10x_gpio.o
-    0x08004664   0x08004664   0x00000010   Code   RO         3122    i.gpio_input_bit_get  gd32c10x_gpio.o
-    0x08004674   0x08004674   0x00000010   Code   RO         3124    i.gpio_output_bit_get  gd32c10x_gpio.o
-    0x08004684   0x08004684   0x00000090   Code   RO         3127    i.gpio_pin_remap_config  gd32c10x_gpio.o
-    0x08004714   0x08004714   0x00000288   Code   RO            3    i.main              main.o
-    0x0800499c   0x0800499c   0x0000006c   Code   RO         5353    i.malloc            mc_w.l(malloc.o)
-    0x08004a08   0x08004a08   0x000000ac   Code   RO         3463    i.nvic_irq_enable   gd32c10x_misc.o
-    0x08004ab4   0x08004ab4   0x00000014   Code   RO         3464    i.nvic_priority_group_set  gd32c10x_misc.o
-    0x08004ac8   0x08004ac8   0x00000018   Code   RO         3465    i.nvic_vector_table_set  gd32c10x_misc.o
-    0x08004ae0   0x08004ae0   0x00000184   Code   RO         3620    i.rcu_clock_freq_get  gd32c10x_rcu.o
-    0x08004c64   0x08004c64   0x00000020   Code   RO         3640    i.rcu_periph_clock_enable  gd32c10x_rcu.o
-    0x08004c84   0x08004c84   0x00000020   Code   RO         3643    i.rcu_periph_reset_disable  gd32c10x_rcu.o
-    0x08004ca4   0x08004ca4   0x00000020   Code   RO         3644    i.rcu_periph_reset_enable  gd32c10x_rcu.o
-    0x08004cc4   0x08004cc4   0x00000104   Code   RO         1479    i.system_clock_100m_hxtal  system_gd32c10x.o
-    0x08004dc8   0x08004dc8   0x00000008   Code   RO         1480    i.system_clock_config  system_gd32c10x.o
-    0x08004dd0   0x08004dd0   0x00000050   Code   RO          338    i.systick_config    systick.o
-    0x08004e20   0x08004e20   0x0000000a   Code   RO         4254    i.timer_auto_reload_shadow_enable  gd32c10x_timer.o
-    0x08004e2a   0x08004e2a   0x0000001a   Code   RO         4267    i.timer_channel_dma_request_source_select  gd32c10x_timer.o
-    0x08004e44   0x08004e44   0x000001ec   Code   RO         4271    i.timer_channel_output_config  gd32c10x_timer.o
-    0x08005030   0x08005030   0x0000005a   Code   RO         4272    i.timer_channel_output_fast_config  gd32c10x_timer.o
-    0x0800508a   0x0800508a   0x0000005a   Code   RO         4273    i.timer_channel_output_mode_config  gd32c10x_timer.o
-    0x080050e4   0x080050e4   0x00000026   Code   RO         4275    i.timer_channel_output_pulse_value_config  gd32c10x_timer.o
-    0x0800510a   0x0800510a   0x0000005a   Code   RO         4276    i.timer_channel_output_shadow_config  gd32c10x_timer.o
-    0x08005164   0x08005164   0x00000004   Code   RO         4283    i.timer_counter_value_config  gd32c10x_timer.o
-    0x08005168   0x08005168   0x00000184   Code   RO         4284    i.timer_deinit      gd32c10x_timer.o
-    0x080052ec   0x080052ec   0x0000000a   Code   RO         4285    i.timer_disable     gd32c10x_timer.o
-    0x080052f6   0x080052f6   0x00000008   Code   RO         4287    i.timer_dma_enable  gd32c10x_timer.o
-    0x080052fe   0x080052fe   0x0000000a   Code   RO         4289    i.timer_enable      gd32c10x_timer.o
-    0x08005308   0x08005308   0x00000008   Code   RO         4290    i.timer_event_software_generate  gd32c10x_timer.o
-    0x08005310   0x08005310   0x00000006   Code   RO         4296    i.timer_flag_clear  gd32c10x_timer.o
-    0x08005316   0x08005316   0x00000002   PAD
-    0x08005318   0x08005318   0x000000a4   Code   RO         4299    i.timer_init        gd32c10x_timer.o
-    0x080053bc   0x080053bc   0x00000008   Code   RO         4306    i.timer_interrupt_enable  gd32c10x_timer.o
-    0x080053c4   0x080053c4   0x00000090   Code   RO         4694    i.usart_baudrate_set  gd32c10x_usart.o
-    0x08005454   0x08005454   0x0000000a   Code   RO         4697    i.usart_data_receive  gd32c10x_usart.o
-    0x0800545e   0x0800545e   0x00000008   Code   RO         4698    i.usart_data_transmit  gd32c10x_usart.o
-    0x08005466   0x08005466   0x00000002   PAD
-    0x08005468   0x08005468   0x00000090   Code   RO         4699    i.usart_deinit      gd32c10x_usart.o
-    0x080054f8   0x080054f8   0x00000014   Code   RO         4701    i.usart_dma_receive_config  gd32c10x_usart.o
-    0x0800550c   0x0800550c   0x00000014   Code   RO         4702    i.usart_dma_transmit_config  gd32c10x_usart.o
-    0x08005520   0x08005520   0x0000000a   Code   RO         4703    i.usart_enable      gd32c10x_usart.o
-    0x0800552a   0x0800552a   0x0000001e   Code   RO         4705    i.usart_flag_get    gd32c10x_usart.o
-    0x08005548   0x08005548   0x00000014   Code   RO         4710    i.usart_hardware_flow_cts_config  gd32c10x_usart.o
-    0x0800555c   0x0800555c   0x00000014   Code   RO         4711    i.usart_hardware_flow_rts_config  gd32c10x_usart.o
-    0x08005570   0x08005570   0x0000001a   Code   RO         4712    i.usart_interrupt_disable  gd32c10x_usart.o
-    0x0800558a   0x0800558a   0x0000001a   Code   RO         4713    i.usart_interrupt_enable  gd32c10x_usart.o
-    0x080055a4   0x080055a4   0x00000012   Code   RO         4714    i.usart_interrupt_flag_clear  gd32c10x_usart.o
-    0x080055b6   0x080055b6   0x00000038   Code   RO         4715    i.usart_interrupt_flag_get  gd32c10x_usart.o
-    0x080055ee   0x080055ee   0x00000010   Code   RO         4726    i.usart_parity_config  gd32c10x_usart.o
-    0x080055fe   0x080055fe   0x00000014   Code   RO         4728    i.usart_receive_config  gd32c10x_usart.o
-    0x08005612   0x08005612   0x00000010   Code   RO         4738    i.usart_stop_bit_set  gd32c10x_usart.o
-    0x08005622   0x08005622   0x00000014   Code   RO         4742    i.usart_transmit_config  gd32c10x_usart.o
-    0x08005636   0x08005636   0x00000010   Code   RO         4743    i.usart_word_length_set  gd32c10x_usart.o
-    0x08005646   0x08005646   0x00000002   PAD
-    0x08005648   0x08005648   0x00000008   Data   RO          312    .constdata          inquiredevmsg.o
-    0x08005650   0x08005650   0x00000021   Data   RO          964    .constdata          segger_rtt.o
-    0x08005671   0x08005671   0x00000010   Data   RO         1168    .constdata          segger_rtt_printf.o
-    0x08005681   0x08005681   0x00000007   Data   RO         1935    .constdata          gd32c10x_can.o
-    0x08005688   0x08005688   0x00000020   Data   RO         5454    Region$$Table       anon$$obj.o
+    0x0800206c   0x0800206c   0x000000c0   Code   RO          684    i.USART0_IRQHandler  usart0.o
+    0x0800212c   0x0800212c   0x00000084   Code   RO          765    i.USART1_IRQHandler  usart1.o
+    0x080021b0   0x080021b0   0x00000098   Code   RO          685    i.Uart0DMASendFunction  usart0.o
+    0x08002248   0x08002248   0x0000007c   Code   RO          686    i.Uart0DmaRxInit    usart0.o
+    0x080022c4   0x080022c4   0x0000008c   Code   RO          687    i.Uart0DmaTxInit    usart0.o
+    0x08002350   0x08002350   0x000001a8   Code   RO          688    i.Uart0Init         usart0.o
+    0x080024f8   0x080024f8   0x0000007c   Code   RO          767    i.Uart1DmaRxInit    usart1.o
+    0x08002574   0x08002574   0x00000090   Code   RO          768    i.Uart1DmaTxInit    usart1.o
+    0x08002604   0x08002604   0x000000cc   Code   RO          769    i.Uart1Init         usart1.o
+    0x080026d0   0x080026d0   0x00000004   Code   RO          247    i.UsageFault_Handler  gd32c10x_it.o
+    0x080026d4   0x080026d4   0x0000001c   Code   RO         1205    i.WS2812B_Init      ws2812b.o
+    0x080026f0   0x080026f0   0x0000007c   Code   RO         1206    i.WS2812_DMA_Init   ws2812b.o
+    0x0800276c   0x0800276c   0x000000b4   Code   RO         1207    i.WS2812_Update     ws2812b.o
+    0x08002820   0x08002820   0x00000070   Code   RO          958    i._DoInit           segger_rtt.o
+    0x08002890   0x08002890   0x0000001c   Code   RO          959    i._GetAvailWriteSpace  segger_rtt.o
+    0x080028ac   0x080028ac   0x000000ec   Code   RO         1165    i._PrintInt         segger_rtt_printf.o
+    0x08002998   0x08002998   0x000000ec   Code   RO         1166    i._PrintUnsigned    segger_rtt_printf.o
+    0x08002a84   0x08002a84   0x00000044   Code   RO         1167    i._StoreChar        segger_rtt_printf.o
+    0x08002ac8   0x08002ac8   0x00000076   Code   RO          961    i._WriteBlocking    segger_rtt.o
+    0x08002b3e   0x08002b3e   0x00000058   Code   RO          962    i._WriteNoCheck     segger_rtt.o
+    0x08002b96   0x08002b96   0x00000002   PAD
+    0x08002b98   0x08002b98   0x00000020   Code   RO         5436    i.__0printf         mc_w.l(printfa.o)
+    0x08002bb8   0x08002bb8   0x0000000e   Code   RO         5568    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x08002bc6   0x08002bc6   0x00000002   Code   RO         5569    i.__scatterload_null  mc_w.l(handlers.o)
+    0x08002bc8   0x08002bc8   0x0000000e   Code   RO         5570    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08002bd6   0x08002bd6   0x00000002   PAD
+    0x08002bd8   0x08002bd8   0x00000184   Code   RO         5443    i._fp_digits        mc_w.l(printfa.o)
+    0x08002d5c   0x08002d5c   0x000006b4   Code   RO         5444    i._printf_core      mc_w.l(printfa.o)
+    0x08003410   0x08003410   0x00000024   Code   RO         5445    i._printf_post_padding  mc_w.l(printfa.o)
+    0x08003434   0x08003434   0x0000002e   Code   RO         5446    i._printf_pre_padding  mc_w.l(printfa.o)
+    0x08003462   0x08003462   0x0000001c   Code   RO         1589    i._soft_delay_      system_gd32c10x.o
+    0x0800347e   0x0800347e   0x00000002   PAD
+    0x08003480   0x08003480   0x0000017c   Code   RO          506    i.can0_config       can0.o
+    0x080035fc   0x080035fc   0x0000003c   Code   RO          508    i.can0_gpio_config  can0.o
+    0x08003638   0x08003638   0x00000034   Code   RO         2019    i.can_deinit        gd32c10x_can.o
+    0x0800366c   0x0800366c   0x000000f4   Code   RO         2023    i.can_fd_init       gd32c10x_can.o
+    0x08003760   0x08003760   0x00000110   Code   RO         2025    i.can_filter_init   gd32c10x_can.o
+    0x08003870   0x08003870   0x00000108   Code   RO         2026    i.can_filter_mask_mode_init  gd32c10x_can.o
+    0x08003978   0x08003978   0x000001a4   Code   RO         2029    i.can_init          gd32c10x_can.o
+    0x08003b1c   0x08003b1c   0x00000008   Code   RO         2031    i.can_interrupt_enable  gd32c10x_can.o
+    0x08003b24   0x08003b24   0x000001c4   Code   RO         2034    i.can_message_receive  gd32c10x_can.o
+    0x08003ce8   0x08003ce8   0x00000274   Code   RO         2035    i.can_message_transmit  gd32c10x_can.o
+    0x08003f5c   0x08003f5c   0x000000e2   Code   RO         2039    i.can_struct_para_init  gd32c10x_can.o
+    0x0800403e   0x0800403e   0x00000002   PAD
+    0x08004040   0x08004040   0x0000002c   Code   RO         1477    i.crc16ForModbus    onchipflash.o
+    0x0800406c   0x0800406c   0x00000014   Code   RO          335    i.delay_1ms         systick.o
+    0x08004080   0x08004080   0x00000018   Code   RO          336    i.delay_decrement   systick.o
+    0x08004098   0x08004098   0x000000d4   Code   RO          337    i.delay_us          systick.o
+    0x0800416c   0x0800416c   0x00000032   Code   RO         2617    i.dma_channel_disable  gd32c10x_dma.o
+    0x0800419e   0x0800419e   0x00000032   Code   RO         2618    i.dma_channel_enable  gd32c10x_dma.o
+    0x080041d0   0x080041d0   0x00000032   Code   RO         2619    i.dma_circulation_disable  gd32c10x_dma.o
+    0x08004202   0x08004202   0x00000070   Code   RO         2621    i.dma_deinit        gd32c10x_dma.o
+    0x08004272   0x08004272   0x00000010   Code   RO         2622    i.dma_flag_clear    gd32c10x_dma.o
+    0x08004282   0x08004282   0x00000018   Code   RO         2623    i.dma_flag_get      gd32c10x_dma.o
+    0x0800429a   0x0800429a   0x0000012e   Code   RO         2624    i.dma_init          gd32c10x_dma.o
+    0x080043c8   0x080043c8   0x00000032   Code   RO         2626    i.dma_interrupt_enable  gd32c10x_dma.o
+    0x080043fa   0x080043fa   0x00000010   Code   RO         2627    i.dma_interrupt_flag_clear  gd32c10x_dma.o
+    0x0800440a   0x0800440a   0x00000082   Code   RO         2628    i.dma_interrupt_flag_get  gd32c10x_dma.o
+    0x0800448c   0x0800448c   0x00000024   Code   RO         2629    i.dma_memory_address_config  gd32c10x_dma.o
+    0x080044b0   0x080044b0   0x00000032   Code   RO         2632    i.dma_memory_to_memory_disable  gd32c10x_dma.o
+    0x080044e2   0x080044e2   0x00000002   PAD
+    0x080044e4   0x080044e4   0x00000018   Code   RO         2636    i.dma_periph_and_channel_check  gd32c10x_dma.o
+    0x080044fc   0x080044fc   0x00000026   Code   RO         2643    i.dma_transfer_number_config  gd32c10x_dma.o
+    0x08004522   0x08004522   0x00000022   Code   RO         2644    i.dma_transfer_number_get  gd32c10x_dma.o
+    0x08004544   0x08004544   0x00000058   Code   RO         1478    i.flash_opt_read    onchipflash.o
+    0x0800459c   0x0800459c   0x0000008c   Code   RO         1480    i.flash_program_words  onchipflash.o
+    0x08004628   0x08004628   0x00000014   Code   RO          896    i.flash_read_struct  flash.o
+    0x0800463c   0x0800463c   0x00000128   Code   RO         1481    i.flash_savepara    onchipflash.o
+    0x08004764   0x08004764   0x0000000c   Code   RO         2942    i.fmc_flag_clear    gd32c10x_fmc.o
+    0x08004770   0x08004770   0x00000014   Code   RO         2951    i.fmc_lock          gd32c10x_fmc.o
+    0x08004784   0x08004784   0x00000050   Code   RO         2953    i.fmc_page_erase    gd32c10x_fmc.o
+    0x080047d4   0x080047d4   0x00000022   Code   RO         2957    i.fmc_ready_wait    gd32c10x_fmc.o
+    0x080047f6   0x080047f6   0x00000002   PAD
+    0x080047f8   0x080047f8   0x00000040   Code   RO         2958    i.fmc_state_get     gd32c10x_fmc.o
+    0x08004838   0x08004838   0x00000024   Code   RO         2959    i.fmc_unlock        gd32c10x_fmc.o
+    0x0800485c   0x0800485c   0x00000040   Code   RO         2960    i.fmc_word_program  gd32c10x_fmc.o
+    0x0800489c   0x0800489c   0x0000007c   Code   RO         1483    i.fmc_write_data    onchipflash.o
+    0x08004918   0x08004918   0x00000024   Code   RO          773    i.fputc             usart1.o
+    0x0800493c   0x0800493c   0x00000050   Code   RO         5464    i.free              mc_w.l(malloc.o)
+    0x0800498c   0x0800498c   0x0000000c   Code   RO          852    i.get_adc_pa4_raw_value  adc.o
+    0x08004998   0x08004998   0x0000000c   Code   RO          853    i.get_adc_pa4_voltage_mv  adc.o
+    0x080049a4   0x080049a4   0x0000000c   Code   RO          641    i.get_system_tick   timer.o
+    0x080049b0   0x080049b0   0x00000004   Code   RO         3223    i.gpio_bit_reset    gd32c10x_gpio.o
+    0x080049b4   0x080049b4   0x00000004   Code   RO         3224    i.gpio_bit_set      gd32c10x_gpio.o
+    0x080049b8   0x080049b8   0x000000bc   Code   RO         3233    i.gpio_init         gd32c10x_gpio.o
+    0x08004a74   0x08004a74   0x00000010   Code   RO         3234    i.gpio_input_bit_get  gd32c10x_gpio.o
+    0x08004a84   0x08004a84   0x00000010   Code   RO         3236    i.gpio_output_bit_get  gd32c10x_gpio.o
+    0x08004a94   0x08004a94   0x00000090   Code   RO         3239    i.gpio_pin_remap_config  gd32c10x_gpio.o
+    0x08004b24   0x08004b24   0x00000288   Code   RO            3    i.main              main.o
+    0x08004dac   0x08004dac   0x0000006c   Code   RO         5465    i.malloc            mc_w.l(malloc.o)
+    0x08004e18   0x08004e18   0x000000ac   Code   RO         3575    i.nvic_irq_enable   gd32c10x_misc.o
+    0x08004ec4   0x08004ec4   0x00000014   Code   RO         3576    i.nvic_priority_group_set  gd32c10x_misc.o
+    0x08004ed8   0x08004ed8   0x00000018   Code   RO         3577    i.nvic_vector_table_set  gd32c10x_misc.o
+    0x08004ef0   0x08004ef0   0x00000184   Code   RO         3732    i.rcu_clock_freq_get  gd32c10x_rcu.o
+    0x08005074   0x08005074   0x00000020   Code   RO         3752    i.rcu_periph_clock_enable  gd32c10x_rcu.o
+    0x08005094   0x08005094   0x00000020   Code   RO         3755    i.rcu_periph_reset_disable  gd32c10x_rcu.o
+    0x080050b4   0x080050b4   0x00000020   Code   RO         3756    i.rcu_periph_reset_enable  gd32c10x_rcu.o
+    0x080050d4   0x080050d4   0x00000104   Code   RO         1591    i.system_clock_100m_hxtal  system_gd32c10x.o
+    0x080051d8   0x080051d8   0x00000008   Code   RO         1592    i.system_clock_config  system_gd32c10x.o
+    0x080051e0   0x080051e0   0x00000050   Code   RO          338    i.systick_config    systick.o
+    0x08005230   0x08005230   0x0000000a   Code   RO         4366    i.timer_auto_reload_shadow_enable  gd32c10x_timer.o
+    0x0800523a   0x0800523a   0x0000001a   Code   RO         4379    i.timer_channel_dma_request_source_select  gd32c10x_timer.o
+    0x08005254   0x08005254   0x000001ec   Code   RO         4383    i.timer_channel_output_config  gd32c10x_timer.o
+    0x08005440   0x08005440   0x0000005a   Code   RO         4384    i.timer_channel_output_fast_config  gd32c10x_timer.o
+    0x0800549a   0x0800549a   0x0000005a   Code   RO         4385    i.timer_channel_output_mode_config  gd32c10x_timer.o
+    0x080054f4   0x080054f4   0x00000026   Code   RO         4387    i.timer_channel_output_pulse_value_config  gd32c10x_timer.o
+    0x0800551a   0x0800551a   0x0000005a   Code   RO         4388    i.timer_channel_output_shadow_config  gd32c10x_timer.o
+    0x08005574   0x08005574   0x00000004   Code   RO         4395    i.timer_counter_value_config  gd32c10x_timer.o
+    0x08005578   0x08005578   0x00000184   Code   RO         4396    i.timer_deinit      gd32c10x_timer.o
+    0x080056fc   0x080056fc   0x0000000a   Code   RO         4397    i.timer_disable     gd32c10x_timer.o
+    0x08005706   0x08005706   0x00000008   Code   RO         4399    i.timer_dma_enable  gd32c10x_timer.o
+    0x0800570e   0x0800570e   0x0000000a   Code   RO         4401    i.timer_enable      gd32c10x_timer.o
+    0x08005718   0x08005718   0x00000008   Code   RO         4402    i.timer_event_software_generate  gd32c10x_timer.o
+    0x08005720   0x08005720   0x00000006   Code   RO         4408    i.timer_flag_clear  gd32c10x_timer.o
+    0x08005726   0x08005726   0x00000002   PAD
+    0x08005728   0x08005728   0x000000a4   Code   RO         4411    i.timer_init        gd32c10x_timer.o
+    0x080057cc   0x080057cc   0x00000008   Code   RO         4418    i.timer_interrupt_enable  gd32c10x_timer.o
+    0x080057d4   0x080057d4   0x00000830   Code   RO         1552    i.upgrade_fun       ota_485.o
+    0x08006004   0x08006004   0x00000090   Code   RO         4806    i.usart_baudrate_set  gd32c10x_usart.o
+    0x08006094   0x08006094   0x0000000a   Code   RO         4809    i.usart_data_receive  gd32c10x_usart.o
+    0x0800609e   0x0800609e   0x00000008   Code   RO         4810    i.usart_data_transmit  gd32c10x_usart.o
+    0x080060a6   0x080060a6   0x00000002   PAD
+    0x080060a8   0x080060a8   0x00000090   Code   RO         4811    i.usart_deinit      gd32c10x_usart.o
+    0x08006138   0x08006138   0x00000014   Code   RO         4813    i.usart_dma_receive_config  gd32c10x_usart.o
+    0x0800614c   0x0800614c   0x00000014   Code   RO         4814    i.usart_dma_transmit_config  gd32c10x_usart.o
+    0x08006160   0x08006160   0x0000000a   Code   RO         4815    i.usart_enable      gd32c10x_usart.o
+    0x0800616a   0x0800616a   0x0000001e   Code   RO         4817    i.usart_flag_get    gd32c10x_usart.o
+    0x08006188   0x08006188   0x00000014   Code   RO         4822    i.usart_hardware_flow_cts_config  gd32c10x_usart.o
+    0x0800619c   0x0800619c   0x00000014   Code   RO         4823    i.usart_hardware_flow_rts_config  gd32c10x_usart.o
+    0x080061b0   0x080061b0   0x0000001a   Code   RO         4824    i.usart_interrupt_disable  gd32c10x_usart.o
+    0x080061ca   0x080061ca   0x0000001a   Code   RO         4825    i.usart_interrupt_enable  gd32c10x_usart.o
+    0x080061e4   0x080061e4   0x00000012   Code   RO         4826    i.usart_interrupt_flag_clear  gd32c10x_usart.o
+    0x080061f6   0x080061f6   0x00000038   Code   RO         4827    i.usart_interrupt_flag_get  gd32c10x_usart.o
+    0x0800622e   0x0800622e   0x00000010   Code   RO         4838    i.usart_parity_config  gd32c10x_usart.o
+    0x0800623e   0x0800623e   0x00000014   Code   RO         4840    i.usart_receive_config  gd32c10x_usart.o
+    0x08006252   0x08006252   0x00000010   Code   RO         4850    i.usart_stop_bit_set  gd32c10x_usart.o
+    0x08006262   0x08006262   0x00000014   Code   RO         4854    i.usart_transmit_config  gd32c10x_usart.o
+    0x08006276   0x08006276   0x00000010   Code   RO         4855    i.usart_word_length_set  gd32c10x_usart.o
+    0x08006286   0x08006286   0x00000002   PAD
+    0x08006288   0x08006288   0x00000008   Data   RO          312    .constdata          inquiredevmsg.o
+    0x08006290   0x08006290   0x00000021   Data   RO          964    .constdata          segger_rtt.o
+    0x080062b1   0x080062b1   0x00000010   Data   RO         1168    .constdata          segger_rtt_printf.o
+    0x080062c1   0x080062c1   0x00000001   PAD
+    0x080062c2   0x080062c2   0x00000200   Data   RO         1485    .constdata          onchipflash.o
+    0x080064c2   0x080064c2   0x00000007   Data   RO         2047    .constdata          gd32c10x_can.o
+    0x080064c9   0x080064c9   0x00000003   PAD
+    0x080064cc   0x080064cc   0x00000020   Data   RO         5566    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080056a8, Size: 0x00004a18, Max: 0x00008000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080064ec, Size: 0x00004e48, Max: 0x00008000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x080056a8   0x00000043   Data   RW            5    .data               main.o
-    0x20000043   0x080056eb   0x00000001   PAD
-    0x20000044   0x080056ec   0x00000006   Data   RW          200    .data               canrxtxtaskpro.o
-    0x2000004a   0x080056f2   0x00000002   PAD
-    0x2000004c   0x080056f4   0x00000004   Data   RW          339    .data               systick.o
-    0x20000050   0x080056f8   0x00000014   Data   RW          389    .data               timer_pro.o
-    0x20000064   0x0800570c   0x00000002   Data   RW          436    .data               keyscan.o
-    0x20000066   0x0800570e   0x00000001   Data   RW          510    .data               can0.o
-    0x20000067   0x0800570f   0x00000001   PAD
-    0x20000068   0x08005710   0x00000005   Data   RW          642    .data               timer.o
-    0x2000006d   0x08005715   0x00000004   Data   RW          692    .data               usart0.o
-    0x20000071   0x08005719   0x00000003   PAD
-    0x20000074   0x0800571c   0x00000008   Data   RW          775    .data               usart1.o
-    0x2000007c   0x08005724   0x00000010   Data   RW          854    .data               adc.o
-    0x2000008c   0x08005734   0x00000001   Data   RW          965    .data               segger_rtt.o
-    0x2000008d   0x08005735   0x00000001   PAD
-    0x2000008e   0x08005736   0x0000000a   Data   RW         1209    .data               ws2812b.o
-    0x20000098   0x08005740   0x0000000e   Data   RW         1303    .data               rs485_slave.o
-    0x200000a6   0x0800574e   0x00000002   PAD
-    0x200000a8   0x08005750   0x00000004   Data   RW         1481    .data               system_gd32c10x.o
-    0x200000ac   0x08005754   0x00000004   Data   RW         5412    .data               mc_w.l(mvars.o)
-    0x200000b0   0x08005758   0x00000004   Data   RW         5413    .data               mc_w.l(mvars.o)
-    0x200000b4        -       0x00000100   Zero   RW          199    .bss                canrxtxtaskpro.o
-    0x200001b4        -       0x00000970   Zero   RW          562    .bss                can0_queue.o
-    0x20000b24        -       0x00000830   Zero   RW          691    .bss                usart0.o
-    0x20001354        -       0x00000898   Zero   RW          774    .bss                usart1.o
-    0x20001bec        -       0x000004b8   Zero   RW          963    .bss                segger_rtt.o
-    0x200020a4        -       0x00001680   Zero   RW         1208    .bss                ws2812b.o
-    0x20003724        -       0x000002f0   Zero   RW         1302    .bss                rs485_slave.o
-    0x20003a14   0x0800575c   0x00000004   PAD
-    0x20003a18        -       0x00000800   Zero   RW         5068    HEAP                startup_gd32c10x.o
-    0x20004218        -       0x00000800   Zero   RW         5067    STACK               startup_gd32c10x.o
+    0x20000000   0x080064ec   0x00000043   Data   RW            5    .data               main.o
+    0x20000043   0x0800652f   0x00000001   PAD
+    0x20000044   0x08006530   0x00000006   Data   RW          200    .data               canrxtxtaskpro.o
+    0x2000004a   0x08006536   0x00000002   PAD
+    0x2000004c   0x08006538   0x00000004   Data   RW          339    .data               systick.o
+    0x20000050   0x0800653c   0x00000014   Data   RW          389    .data               timer_pro.o
+    0x20000064   0x08006550   0x00000002   Data   RW          436    .data               keyscan.o
+    0x20000066   0x08006552   0x00000001   Data   RW          510    .data               can0.o
+    0x20000067   0x08006553   0x00000001   PAD
+    0x20000068   0x08006554   0x00000005   Data   RW          642    .data               timer.o
+    0x2000006d   0x08006559   0x00000004   Data   RW          692    .data               usart0.o
+    0x20000071   0x0800655d   0x00000003   PAD
+    0x20000074   0x08006560   0x00000008   Data   RW          775    .data               usart1.o
+    0x2000007c   0x08006568   0x00000010   Data   RW          854    .data               adc.o
+    0x2000008c   0x08006578   0x00000001   Data   RW          965    .data               segger_rtt.o
+    0x2000008d   0x08006579   0x00000001   PAD
+    0x2000008e   0x0800657a   0x0000000a   Data   RW         1209    .data               ws2812b.o
+    0x20000098   0x08006584   0x0000000e   Data   RW         1303    .data               rs485_slave.o
+    0x200000a6   0x08006592   0x00000002   PAD
+    0x200000a8   0x08006594   0x00000014   Data   RW         1554    .data               ota_485.o
+    0x200000bc   0x080065a8   0x00000004   Data   RW         1593    .data               system_gd32c10x.o
+    0x200000c0   0x080065ac   0x00000004   Data   RW         5524    .data               mc_w.l(mvars.o)
+    0x200000c4   0x080065b0   0x00000004   Data   RW         5525    .data               mc_w.l(mvars.o)
+    0x200000c8        -       0x00000100   Zero   RW          199    .bss                canrxtxtaskpro.o
+    0x200001c8        -       0x00000970   Zero   RW          562    .bss                can0_queue.o
+    0x20000b38        -       0x00000830   Zero   RW          691    .bss                usart0.o
+    0x20001368        -       0x00000898   Zero   RW          774    .bss                usart1.o
+    0x20001c00        -       0x000004b8   Zero   RW          963    .bss                segger_rtt.o
+    0x200020b8        -       0x00001680   Zero   RW         1208    .bss                ws2812b.o
+    0x20003738        -       0x000002f0   Zero   RW         1302    .bss                rs485_slave.o
+    0x20003a28        -       0x0000001c   Zero   RW         1484    .bss                onchipflash.o
+    0x20003a44        -       0x00000400   Zero   RW         1553    .bss                ota_485.o
+    0x20003e44   0x080065b4   0x00000004   PAD
+    0x20003e48        -       0x00000800   Zero   RW         5180    HEAP                startup_gd32c10x.o
+    0x20004648        -       0x00000800   Zero   RW         5179    STACK               startup_gd32c10x.o
 
 
 ==============================================================================
@@ -2767,6 +2865,7 @@ Image component sizes
         20          0          0          0          0        692   flash.o
       2566         34          7          0          0       9198   gd32c10x_can.o
        982          6          0          0          0      12042   gd32c10x_dma.o
+       310         44          0          0          0       4573   gd32c10x_fmc.o
        372          6          0          0          0       4679   gd32c10x_gpio.o
         40          0          0          0          0       4490   gd32c10x_it.o
        216         28          0          0          0       2228   gd32c10x_misc.o
@@ -2775,7 +2874,9 @@ Image component sizes
        640         16          0          0          0      13393   gd32c10x_usart.o
        104          6          8          0          0        653   inquiredevmsg.o
        100         16          0          2          0       1088   keyscan.o
-       648         56          0         67          0      80470   main.o
+       648         56          0         67          0      84702   main.o
+       692        122        512          0         28       6938   onchipflash.o
+      2096        132          0         20       1024       2792   ota_485.o
       2234        212          0         14        752      18614   rs485_slave.o
        722         54         33          1       1208      11445   segger_rtt.o
       1166         16         16          0          0       6193   segger_rtt_printf.o
@@ -2784,14 +2885,14 @@ Image component sizes
        376         24          0          4          0      28289   systick.o
        244         26          0          5          0       2894   timer.o
        212         36          0         20          0       3305   timer_pro.o
-      1048        108          0          4       2096       6097   usart0.o
+      1084        106          0          4       2096       6125   usart0.o
        692         72          0          8       2200       5901   usart1.o
       1340        146          0         10       5760       7602   ws2812b.o
 
     ----------------------------------------------------------------------
-     17846       1178        432        172      18788     256264   Object Totals
+     20982       1474        948        192      19840     274827   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        28          0          0         10          4          0   (incl. Padding)
+        30          0          4         10          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2848,15 +2949,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     21752       1304        432        180      18788     240004   Grand Totals
-     21752       1304        432        180      18788     240004   ELF Image Totals
-     21752       1304        432        180          0          0   ROM Totals
+     24888       1600        948        200      19840     257267   Grand Totals
+     24888       1600        948        200      19840     257267   ELF Image Totals
+     24888       1600        948        200          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                22184 (  21.66kB)
-    Total RW  Size (RW Data + ZI Data)             18968 (  18.52kB)
-    Total ROM Size (Code + RO Data + RW Data)      22364 (  21.84kB)
+    Total RO  Size (Code + RO Data)                25836 (  25.23kB)
+    Total RW  Size (RW Data + ZI Data)             20040 (  19.57kB)
+    Total ROM Size (Code + RO Data + RW Data)      26036 (  25.43kB)
 
 ==============================================================================
 

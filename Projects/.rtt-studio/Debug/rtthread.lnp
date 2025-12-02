@@ -18,6 +18,8 @@
 "./.rtt-studio/debug\segger_rtt_printf.o"
 "./.rtt-studio/debug\ws2812b.o"
 "./.rtt-studio/debug\rs485_slave.o"
+"./.rtt-studio/debug\onchipflash.o"
+"./.rtt-studio/debug\ota_485.o"
 "./.rtt-studio/debug\system_gd32c10x.o"
 "./.rtt-studio/debug\gd32c10x_adc.o"
 "./.rtt-studio/debug\gd32c10x_bkp.o"
