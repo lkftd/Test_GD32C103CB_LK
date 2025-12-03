@@ -3,7 +3,7 @@
 <title>Static Call Graph - [./.rtt-studio/Debug\rtthread.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ./.rtt-studio/Debug\rtthread.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Tue Dec 02 16:48:24 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Tue Dec 02 18:52:34 2025
 <BR><P>
 <H3>Maximum Stack Usage =        504 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1017,7 +1017,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[2f]"></a>USART0_IRQHandler</STRONG> (Thumb, 172 bytes, Stack size 8 bytes, usart0.o(i.USART0_IRQHandler))
+<P><STRONG><a name="[2f]"></a>USART0_IRQHandler</STRONG> (Thumb, 164 bytes, Stack size 8 bytes, usart0.o(i.USART0_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 504<LI>Call Chain = USART0_IRQHandler &rArr; upgrade_fun &rArr; flash_savepara &rArr; fmc_write_data &rArr; flash_program_words &rArr; fmc_word_program &rArr; fmc_ready_wait
 </UL>
 <BR>[Calls]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RS485A_RX_ENABLE
@@ -1823,7 +1823,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIM1_Init
 </UL>
 
-<P><STRONG><a name="[da]"></a>upgrade_fun</STRONG> (Thumb, 2020 bytes, Stack size 328 bytes, ota_485.o(i.upgrade_fun))
+<P><STRONG><a name="[da]"></a>upgrade_fun</STRONG> (Thumb, 2028 bytes, Stack size 328 bytes, ota_485.o(i.upgrade_fun))
 <BR><BR>[Stack]<UL><LI>Max Depth = 496<LI>Call Chain = upgrade_fun &rArr; flash_savepara &rArr; fmc_write_data &rArr; flash_program_words &rArr; fmc_word_program &rArr; fmc_ready_wait
 </UL>
 <BR>[Calls]<UL><LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Uart0DMASendFunction

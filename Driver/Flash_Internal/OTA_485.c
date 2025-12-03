@@ -49,6 +49,7 @@ void upgrade_fun(uint8_t *buff)
 	{
 		case VERSION:    //²éÑ¯°æ±¾ºÅ
 			inx = 4;
+			gb_para.run_para.soft_version = 0x26020117;
 			send_buff[inx++] = 0X80 + VERSION;
 			send_buff[inx++] = gb_para.run_para.soft_version >> 24 & 0XFF;
 			send_buff[inx++] = gb_para.run_para.soft_version >> 16 & 0XFF;
